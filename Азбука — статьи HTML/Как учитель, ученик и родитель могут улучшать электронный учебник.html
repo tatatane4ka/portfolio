@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Как учитель, ученик и родитель могут улучшать электронный учебник — Азбука</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1c1d1f;
+      --muted: #5c6066;
+      --border: #e6e4de;
+      --accent: #24473b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    article {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Spectral", Georgia, serif;
+      font-size: clamp(26px, 3.1vw, 35px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .byline {
+      margin: 0 0 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 22px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 11px;
+      font-family: "Spectral", Georgia, serif;
+      font-size: 21.5px;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .box {
+      margin: 15px 0;
+      padding: 13px 16px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    @media print {
+      body { background: #fff; font-size: 10.5pt; line-height: 1.38; }
+      article { max-width: none; padding: 0; }
+      section, .box { break-inside: avoid; }
+    }
+  </style>
+<style>.pf-article-return{max-width:760px;margin:35px auto;padding:20px 24px;border-top:1px solid #dce5f1;display:flex;flex-wrap:wrap;gap:16px;font:13px/1.5 Arial,sans-serif}.pf-article-return a{color:#456b9b;text-underline-offset:4px}@media print{.pf-article-return{display:none}}</style><style data-portfolio-global-menu="true">
+:root{--pf-bar-height:64px;--pf-nav-ink:#405c7b}
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgb(255 255 255 / .99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:var(--pf-nav-ink);font:14px/1.4 Arial,sans-serif}
+.pf-global-links{max-width:1480px;padding:11px 25px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:5px;list-style:none}
+.pf-global-links li{display:flex;min-width:0;flex:0 1 auto;margin:0;padding:0}
+.pf-global-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 11px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-link .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-link[aria-current="page"] .pf-global-num{color:#5b7eb9}
+.pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-link.pf-global-other .pf-global-num{color:#b29cc2}
+.pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-short{display:none}
+.pf-global-menu~.pf-current{padding-top:15px}
+@media(max-width:1250px){.pf-global-links{padding:9px 15px;gap:3px}.pf-global-link{padding:8px;font-size:12px;gap:5px}.pf-global-num{display:none!important}}
+@media(max-width:1000px){.pf-global-links{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 12px;gap:3px}.pf-global-links li{display:block}.pf-global-link{height:100%;font-size:11px;white-space:normal;text-align:center;line-height:1.3;padding:7px 5px}.pf-global-long{display:none}.pf-global-short{display:inline}}
+@media(max-width:700px){.pf-global-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:4px}.pf-global-link{min-height:32px;font-size:12px;padding:7px 6px}.pf-global-menu{box-shadow:0 4px 13px #20314c08}.pf-global-menu~.pf-current{padding-top:12px}}
+@media(max-width:380px){.pf-global-link{font-size:11px}}
+@media print{.pf-global-menu{display:none!important}}
+</style></head>
+<body><nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="../index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a class="pf-global-link" href="../%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="../email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a class="pf-global-link" href="../smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="../seo-organic-growth-v3.html" title="SEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO</span><span class="pf-global-short">SEO</span></a></li><li><a class="pf-global-link" href="../SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a class="pf-global-link pf-global-other" href="../nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a aria-current="page" class="pf-global-link pf-global-other" href="../Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li></ul></nav>
+<article>
+<div class="kicker">Азбука · Электронные учебники</div>
+<h1>Как учитель, ученик и родитель могут улучшать электронный учебник</h1>
+<p class="byline">Татьяна Прудинник. Азбука</p>
+<p class="lead">Электронный учебник не застывает на полке после выхода: его можно дорабатывать по ходу учебного года, превращая наблюдения из классов в понятные обновления.</p>
+<section>
+<p>В разговорах о цифровизации школы важно с самого начала разводить два слоя: книга — это текст, задания, схемы, медиафайлы и права доступа, а носитель — планшет, ноутбук «2 в 1», локальный сервер и окно программы. Когда они связаны в одной системе, замечать неточности, проверять логику упражнений и предлагать новые функции могут все, кто открывает страницы каждый день.</p>
+<p>У бумажного издания путь исправлений всегда растянут во времени: опечатка, неудачная формулировка или сбитая нумерация в таблице дожидаются следующего тиража. Электронный формат устроен иначе. Он позволяет собирать отклики прямо во время работы с материалом, не дожидаясь общешкольного совещания или конца четверти, и превращать их в конкретные задачи для команды платформы и издателей.</p>
+</section>
+<section>
+<h2>Отметили деталь — отправили в дело</h2>
+<p>Самые точные правки рождаются на уроке, когда ученик спотыкается о формулировку, а учитель сразу видит, где можно сделать понятнее. Для этого не нужно писать длинные письма в редакцию или тратить вечер на оформление служебной записки:</p>
+<ul>
+<li><strong>Выделить фрагмент и отправить.</strong> Подходит для опечаток, неточных подписей к схемам, съехавшей верстки, спорных вопросов в тестах и предложений по формулировкам.</li>
+<li><strong>Прислать голосовое сообщение.</strong> Удобно на перемене или после проверки тетрадей, когда проще надиктовать класс, устройство, номер страницы и суть вопроса, не отрываясь от расписания.</li>
+<li><strong>Написать из интерфейса или с сайта.</strong> Прямой путь в команду «Азбуки», если хочется предложить новую кнопку, тренажер, закладку, более удобный переход между главами или другой сценарий работы.</li>
+</ul>
+<p>Такие форматы снимают главный барьер между школой и платформой: человеку не приходится переводить живое впечатление на язык тикетов. Учитель может зафиксировать заминку на экране за секунду, ученик — отметить несостыковку между рисунком и условием задачи, а родитель — описать ситуацию, которая проявилась дома во время подготовки к контрольной.</p>
+</section>
+<section>
+<h2>Что происходит дальше с вашим письмом</h2>
+<p>Ни одно обращение не теряется в переписке и не растворяется в общих чатах. Внутри «Азбуки» выстроен рабочий маршрут, где каждый участник отвечает за свой участок:</p>
+<p>Сначала отклик читает служба поддержки. Специалисты уточняют детали, которые помогают отличить локальную неполадку от системной: модель устройства, версию операционной системы, название и редакцию издания, режим работы — в сети или с локальным кэшем. Если проблема связана с конкретным кабинетом или настройками учетной записи, поддержка сразу подсказывает, что проверить на месте.</p>
+<p>Потом к делу подключаются методисты. Они оценивают обращение с точки зрения логики урока, возрастных особенностей, структуры заданий и требований программы. Живой комментарий учителя или ученика превращается в четкую задачу: где нужно уточнить условие, где добавить пояснение, а где сама подача материала мешает понять тему.</p>
+<p>Если дело касается интерфейса, навигации, работы плеера, закладок или логики загрузки, задачу берут программисты. Они проверяют, как ведет себя экран на разных устройствах — от планшетов до трансформеров «2 в 1» — и готовят обновление без лишних костылей для пользователя.</p>
+<p>Когда вопрос затрагивает сам текст, иллюстрации, таблицы, метаданные в каталоге или лицензионные привязки, «Азбука» передает запрос напрямую издательствам. В этом контуре работают крупнейшие участники рынка учебной литературы — в том числе «Просвещение», «Дрофа», «Вентана-Граф» — а также зарубежное направление Pearson. Прямая связка избавляет от ручного перекладывания архивов между отделами: обновление увязывается с карточкой издания, тиражом и правами доступа.</p>
+</section>
+<section>
+<h2>Идеи, которые меняют урок</h2>
+<p>Улучшать учебник можно не только через исправление ошибок. На практике учителя и школьники часто первыми замечают мелочи, которые экономят время на подготовке и делают занятие живее:</p>
+<ul>
+<li>более удобный переход между параграфами и возврат к последнему открытому упражнению;</li>
+<li>подсказки и пошаговые разборы в тренажерах, когда класс разбирает сложную тему;</li>
+<li>наглядное сравнение редакций и частей одного курса, чтобы не путаться в рабочих тетрадях и практикумах;</li>
+<li>аккуратную работу с аудио, видео и интерактивными схемами при выгрузке материалов на урок.</li>
+</ul>
+<p>Такие предложения принимают прямо из интерфейса во время занятия либо через форму на сайте. Команда разбирает все отклики, а самых внимательных и активных учителей, учеников и родителей отмечает наградами и отдельными благодарностями.</p>
+<div class="box">Сильный электронный учебник складывается из практики: когда преподаватель поддерживает культуру соавторства, у класса появляется ответственность за общий инструмент, а у издателей — точная картина того, что работает на уроке.</div>
+</section>
+<section>
+<h2>Вместе с классом и семьей</h2>
+<p>В классе и дома у каждого своя оптика, и вместе они закрывают слепые зоны, которые сложно увидеть из одного кабинета:</p>
+<ul>
+<li><strong>Ученики.</strong> Быстрее всех находят опечатки, расхождения между текстом и рисунком, неудобные экраны и неочевидные кнопки. Игровые механики — звездочки, классный рейтинг, командные зачеты и сезонные призы — превращают внимательность в азартную игру, где хочется найти неточность первым и сделать материал понятнее для всех.</li>
+<li><strong>Родители.</strong> Видят то, что всплывает дома во время подготовки к контрольной или проекту: неудобный доступ после перевода в другой класс, расхождение в нумерации заданий или особенности открытия страниц на домашнем устройстве.</li>
+<li><strong>Учителя.</strong> Собирают наблюдения класса, объединяют повторяющиеся запросы, сверяют приоритеты с методистами и задают планку качества для всей школы.</li>
+</ul>
+</section>
+<section>
+<h2>Чек-лист: что может явно указывать на то, что учебнику нужны правки</h2>
+<ul>
+<li><strong>Чертеж и условие не помещаются рядом.</strong> Увеличь шрифт на планшете и проверь, не уехал ли чертеж за край и не приходится ли листать экран туда-сюда. Сигнал для редакции учебника — попросить продублировать ключевые числа на рисунке или развязать масштаб текста и иллюстрации.</li>
+<li><strong>Словарь или справка сбрасывают место чтения.</strong> Открой из середины параграфа определение или аудио, закрой и посмотри, вернуло ли тебя к тому же абзацу. Сигнал для разработчиков — если сбой во всех книгах, или для редакции — если сломана конкретная ссылка.</li>
+<li><strong>В видео не поймать нужный кадр.</strong> Попробуй остановить ролик за секунду до главного момента (опыта, схемы, разбора) и повторить только этот кусок без заставки. Сигнал для редактора и медиакоманды — разбивка на эпизоды или таймкоды.</li>
+<li><strong>Тренажер позволяет угадать ответ.</strong> Сделай две попытки: одну с типичной ошибкой (например, сложить дроби «в лоб»), другую наугад. Если система ограничивается формальным «попробуй еще» без встречного вопроса — это повод пересобирать логику с авторами тренажера.</li>
+<li><strong>Интерактив проходится без чтения.</strong> Закрой условие и проверь, можно ли собрать задание по цвету, форме ячеек и поведению карточек. Сигнал для авторов и методистов — проверить задание до зачета и добавить содержательную проверку связей.</li>
+<li><strong>Графики и таблицы теряют детали при масштабировании.</strong> Если при увеличении одного графика второй пропадает или ломается подпись, такой разворот требует доработки макета и навигации.</li>
+</ul>
+<div class="box">К короткой заметке для методиста или редакции лучше сразу приложить факт из практики: какое издание, какой экран, на каком шаге произошел сбой и что именно мешает ученику довести задачу до конца.</div>
+</section>
+<section>
+<h2>Как выстроить работу в школе без лишней суеты</h2>
+<p>Чтобы обратная связь приносила пользу каждую неделю, достаточно договориться о простых правилах внутри параллели:</p>
+<ol>
+<li><strong>Держать под рукой быстрый канал.</strong> Не копить замечания до конца четверти: если во время урока нашлась опечатка или возникла идея по интерфейсу, отправить ее можно сразу — выделением, голосом или через форму.</li>
+<li><strong>Собирать повторяющиеся наблюдения.</strong> Если сразу несколько учеников споткнулись об один и тот же пример, учителю проще передать это как общий запрос с указанием темы и класса.</li>
+<li><strong>Подключать родителей к проверке домашних сценариев.</strong> Вечер перед контрольной отлично показывает, насколько удобно листать разделы и возвращаться к пройденному.</li>
+<li><strong>Отмечать вклад участников.</strong> Небольшие поощрения для детей и благодарности для семей поддерживают интерес к развитию фонда намного лучше, чем сухие напоминания.</li>
+</ol>
+</section>
+<section>
+<h2>Четыре детали, которые ускоряют ответ</h2>
+<p>Чтобы правка или идея не потребовала лишних уточнений и быстрее прошла путь от поддержки до издательства и разработчиков, достаточно указать четыре ориентира:</p>
+<ul>
+<li><strong>Издание и часть</strong> — название, редакция, класс, номер страницы или упражнения.</li>
+<li><strong>Устройство и режим работы</strong> — модель, версия системы, работа в сети или с офлайн-кэшем.</li>
+<li><strong>Что именно хочется изменить</strong> — опечатка, неверный ответ, сбой медиа, предложение по улучшению или новая функция.</li>
+<li><strong>Канал связи</strong> — выделение в тексте, голосовое сообщение, заявка из интерфейса или обращение на сайте.</li>
+</ul>
+<p>Так школа перестает быть пассивным потребителем тиража и помогает делать электронный учебник точнее, удобнее и ближе к реальному уроку.</p>
+</section>
+</article>
+<nav aria-label="Вернуться в портфолио" class="pf-article-return"><a href="../Azbuka.html#articles">← К списку статей</a><a href="../index.html#portfolio-catalog">Все разделы портфолио</a></nav><script data-portfolio-global-menu="height">(()=>{const menu=document.querySelector('.pf-global-menu');function update(){document.documentElement.style.setProperty('--pf-bar-height',Math.ceil(menu.getBoundingClientRect().height)+'px')}update();if(window.ResizeObserver)new ResizeObserver(update).observe(menu);else addEventListener('resize',update);})();</script></body>
+</html>

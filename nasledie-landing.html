@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Nasledie Digital / Nadi и Сказочник - AI-продукты</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#1c2737;--muted:#66768a;--line:#e4e9f1;--green:#087d56;--green-bg:#e4f7ee;--pink:#cd4274;--blue:#2f62d8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+main{max-width:1280px;margin:auto;padding:44px 40px 64px}
+.eyebrow{display:flex;align-items:center;gap:11px;text-transform:uppercase;letter-spacing:.12em;color:#516680;font-weight:800;font-size:12px}
+.eyebrow:before{content:"";height:9px;width:9px;background:#2b64d7;border-radius:50%}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:13px 0 30px;flex-wrap:wrap}
+.top > div:first-child{min-width:0;max-width:860px}
+.top h1{margin:0;font-size:clamp(32px,4vw,52px);letter-spacing:-.05em;line-height:1.08;font-weight:850;color:#172d4a}
+.top p{font-size:17px;color:#4a5d75;margin:12px 0 0;line-height:1.55}
+.tag{font-weight:800;color:#fff;background:linear-gradient(90deg,#2558cc,#087d56);padding:9px 16px;border-radius:99px;white-space:nowrap;font-size:13px}
+.summary-box{background:linear-gradient(125deg,#e9f8f3 0%,#eff5ff 85%);border:1px solid #d5e9e0;border-radius:20px;padding:24px 28px;margin-bottom:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.summary-box h2{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#16715f}
+.summary-box p{margin:0;font-size:15px;color:#263b52;line-height:1.55}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{background:#fff;border:1px solid #d7e3f5;border-top:4px solid #2558cc;border-radius:16px;padding:20px 22px;box-shadow:0 8px 20px rgba(23,45,74,0.05);display:flex;flex-direction:column;gap:8px}
+.card.green{border-top-color:#087d56;background:linear-gradient(160deg,#f2fbf6 0%,#fff 65%)}
+.card.pink{border-top-color:#cd4274;background:linear-gradient(160deg,#fff5f9 0%,#fff 65%)}
+.card.amber{border-top-color:#d98200;background:linear-gradient(160deg,#fff9ec 0%,#fff 65%)}
+.card.violet{border-top-color:#6d4aff;background:linear-gradient(160deg,#f5f2ff 0%,#fff 65%)}
+.kicker{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;color:#516680}
+.card h3{margin:0;font-size:18px;line-height:1.25;color:#172d4a}
+.card p{margin:0;font-size:14.5px;line-height:1.55;color:#394b62}
+.section-head{margin:34px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:23px;letter-spacing:-.03em;color:#172d4a}
+.section-head span{font-size:13px;color:var(--muted);font-weight:650}
+.articles-box{margin-top:34px;padding:26px 28px;border:1px solid #c7d7f5;border-radius:20px;background:#fff;box-shadow:0 10px 28px rgba(47,98,216,0.08)}
+.articles-box h2{margin:0 0 6px;font-size:22px;color:#172d4a}
+.articles-box .sub{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.article-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.article-slot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px dashed #9cb4dc;border-radius:12px;background:#f7faff;text-decoration:none;color:#1d47a8;font-weight:700;font-size:14px;transition:background .15s}
+.article-slot:hover{background:#ebf2ff;border-style:solid}
+.article-slot .meta{display:block;font-size:12px;font-weight:500;color:#5c6f88;margin-top:2px}
+.article-slot .arrow{font-size:16px;flex-shrink:0}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.link-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid #d5e0f0;color:#244e84;font-size:14px;font-weight:750;text-decoration:none}
+.link-pill:hover{background:#eef4ff;border-color:#2f62d8}
+@media(max-width:960px){.grid-3{grid-template-columns:repeat(2,1fr)}.summary-box{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding:24px 16px 44px}.grid-2,.grid-3,.article-list{grid-template-columns:1fr}.top h1{font-size:30px}}
+
+.article-slot{min-height:58px}
+.card:hover{transform:translateY(-2px);transition:transform .16s ease}
+
+</style>
+<style data-nasledie-articles="cards">
+html{scroll-behavior:smooth}#articles{scroll-margin-top:24px}
+.articles-box{padding:26px;background:linear-gradient(145deg,#eef4ff,#fff 45%)}
+.articles-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}.articles-heading h2{margin:0;letter-spacing:-.025em}
+.articles-count{flex:none;background:#e4ecfc;color:#3158a2;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:750}
+.articles-box .sub{margin-bottom:22px;max-width:760px;line-height:1.6}
+.article-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.article-card{--article-accent:#2f62d8;display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid #d7e2f3;border-top:3px solid var(--article-accent);border-radius:14px;background:#fff;color:#172d4a;text-decoration:none;box-shadow:0 4px 16px #20314c04;transition:transform .16s,box-shadow .16s,border-color .16s}
+.article-card:nth-child(3n+2){--article-accent:#087d56}.article-card:nth-child(3n){--article-accent:#8c4ac7}
+.article-card:hover{border-color:var(--article-accent);transform:translateY(-3px);box-shadow:0 10px 24px #20314c10}.article-card:focus-visible{outline:3px solid #2f62d8;outline-offset:4px}
+.article-category{font-size:10px;line-height:1.4;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--article-accent);margin-bottom:12px}
+.article-card h3{margin:0 0 12px;font-size:19px;line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}
+.article-card p{margin:0 0 20px;font-size:14px;line-height:1.6;color:#607186;flex:1}
+.article-cta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid #e6ecf5;font-size:13px;font-weight:750;color:var(--article-accent)}
+.articles-jump{display:inline-flex;gap:12px;margin-top:18px;padding:11px 16px;border-radius:10px;background:#2f62d8;color:#fff;text-decoration:none;font-size:14px;font-weight:750}.articles-jump:hover{background:#2454c0}.articles-jump:focus-visible{outline:3px solid #2f62d8;outline-offset:4px}
+@media(max-width:640px){.articles-box{padding:20px 15px}.articles-heading{align-items:flex-start;flex-direction:column;gap:10px}.article-list{grid-template-columns:minmax(0,1fr);gap:13px}.article-card{padding:19px}.article-card h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card{transition:none}.article-card:hover{transform:none}}
+@media print{.article-card{break-inside:avoid;box-shadow:none}}
+</style>
+<style data-portfolio-shell="style">
+:root{--pf-ink:#223750;--pf-muted:#64778e;--pf-blue:#2f62d8;--pf-line:#dce5f1;--pf-bg:#f5f7fb;--pf-bar-height:65px}
+html{scroll-padding-top:calc(var(--pf-bar-height) + 18px)}
+.pf-sitebar,.pf-sitebar *,.pf-catalog,.pf-catalog *,.pf-pager,.pf-pager *{box-sizing:border-box}
+.pf-sitebar{position:sticky;top:0;z-index:1000;background:rgb(255 255 255 / .98);border-bottom:1px solid var(--pf-line);font:14px/1.4 Arial,sans-serif;color:var(--pf-ink);box-shadow:0 4px 16px #20314c07}
+.pf-bar-inner{max-width:1360px;margin:auto;padding:11px 35px;min-height:64px;display:flex;align-items:center;gap:22px}
+.pf-brand{display:grid;gap:2px;flex:none;color:#263e5d;text-decoration:none;line-height:1.2}.pf-brand strong{font-size:14px;font-weight:750}.pf-brand span{font-size:10px;letter-spacing:.065em;text-transform:uppercase;color:#8190a2}
+.pf-choice{display:flex;align-items:center;gap:10px;min-width:0;flex:1;max-width:470px}.pf-choice label{font-size:11px;color:#75879d;white-space:nowrap}.pf-choice select{font:650 13px/1.4 Arial,sans-serif;display:block;min-width:0;width:100%;height:41px;padding:8px 30px 8px 11px;background:#f4f7fc;border:1px solid #d6e1f1;border-radius:8px;color:#345b93;cursor:pointer}
+.pf-sitebar a:focus-visible,.pf-sitebar select:focus-visible,.pf-catalog a:focus-visible,.pf-pager a:focus-visible{outline:3px solid #2f62d8;outline-offset:3px}
+.pf-all{margin-left:auto;flex:none;color:#526f95;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;padding:8px 0}.pf-bar-next{display:inline-flex;align-items:center;gap:7px;flex:none;padding:8px 11px;background:#e9f0fd;color:#315eaa;border:1px solid #d7e3f7;border-radius:7px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+body>.pf-current{max-width:1360px;margin:0 auto;padding:13px 35px 0;display:flex;justify-content:space-between;gap:15px;font:12px/1.5 Arial,sans-serif;color:#8090a3}
+.pf-current a{color:#6883a5;text-decoration:none}.pf-current strong{font-weight:650;color:#527091}.pf-breadcrumb{display:flex;flex-wrap:wrap;gap:6px}
+.pf-catalog{max-width:1280px;margin:0 auto;padding:0 40px 32px;color:var(--pf-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;scroll-margin-top:80px}
+.pf-catalog-heading{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin:0 0 15px}.pf-catalog h2{margin:0;color:#203853;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:800}.pf-catalog-heading>span{font-size:12px;color:#73849a;white-space:nowrap}.pf-catalog-intro{margin:0 0 19px;font-size:14px;line-height:1.6;color:#64778e;max-width:900px}
+.pf-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pf-card{position:relative;display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:143px;padding:18px 19px 17px;background:#fff;border:1px solid #d9e3f1;border-radius:12px;color:#253e5c;text-decoration:none;box-shadow:0 5px 17px #20314c04;transition:border-color .15s,box-shadow .15s}
+.pf-card:hover{border-color:#7e9fd3;box-shadow:0 8px 24px #20314c0c}.pf-card[aria-current="page"]{border-color:#628ad5;background:#f4f7ff;box-shadow:inset 0 3px 0 #2f62d8}
+.pf-num{font-size:13px;font-weight:850;letter-spacing:.05em;color:#6588ba;line-height:1.6;flex:none}.pf-card-body{min-width:0;flex:1}.pf-card-project{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#8190a3;font-weight:700;margin:0 0 5px}.pf-card h3{margin:0 0 7px;color:#284366;font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:750}.pf-card p{margin:0;font-size:12px;line-height:1.5;color:#6d8098}.pf-card-action{display:block;margin-top:11px;font-size:11px;font-weight:750;color:#426dab}
+.pf-pager{max-width:1280px;padding:35px 40px 45px;margin:0 auto;font-family:Arial,sans-serif;color:var(--pf-ink)}.pf-pager-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#8a98a8;margin:0 0 12px}.pf-pager-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pf-page-link{display:block;border:1px solid #dce5f1;border-radius:12px;background:#fff;padding:19px 21px;text-decoration:none;color:#2a4771}.pf-page-link.pf-next{border-color:#c5d5f0;background:#edf3ff}.pf-page-link small{display:block;font-size:11px;font-weight:650;color:#7a8ca4;margin-bottom:7px}.pf-page-link strong{display:block;font-size:18px;font-weight:750;line-height:1.4}.pf-page-link:hover{border-color:#7497d0}.pf-pager-foot{display:flex;justify-content:space-between;gap:12px;margin-top:17px;font-size:12px}.pf-pager-foot a{color:#6b85a7;text-decoration:none}
+body>.nav,body>.resume-nav,body>.portfolio-nav,body>.case-nav,main>.nav,main>.portfolio-nav{top:var(--pf-bar-height)}
+.pf-article-return{margin:36px 0 0;padding:20px 0;border-top:1px solid #dce5f1;display:flex;flex-wrap:wrap;gap:16px;font:13px/1.5 Arial,sans-serif}.pf-article-return a{color:#456b9b;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.pf-bar-inner{gap:16px;padding-left:25px;padding-right:25px}.pf-choice{max-width:390px}.pf-choice label{display:none}.pf-brand strong{font-size:13px}.pf-bar-next{font-size:11px}.pf-catalog{padding-left:28px;padding-right:28px}.pf-card{padding:16px;gap:9px}.pf-card h3{font-size:16px}}
+@media(max-width:780px){:root{--pf-bar-height:63px}.pf-bar-inner{padding:10px 18px;gap:12px;min-height:62px}.pf-brand{display:none}.pf-choice{max-width:none}.pf-choice select{font-size:12px;height:41px}.pf-all{font-size:11px;margin-left:0}.pf-bar-next{display:none}body>.pf-current{padding:11px 20px 0;font-size:11px}.pf-catalog{padding:0 22px 26px}.pf-catalog h2{font-size:22px}.pf-catalog-heading{align-items:flex-start;gap:10px}.pf-catalog-heading>span{padding-top:4px;font-size:11px}.pf-catalog-intro{font-size:13px}.pf-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-card{min-height:157px;padding:14px;gap:9px}.pf-card h3{font-size:16px}.pf-card-project{font-size:8px}.pf-card p{font-size:11px}.pf-card-action{font-size:11px}.pf-num{font-size:11px}.pf-pager{padding:28px 22px 35px}.pf-page-link{padding:16px}.pf-page-link strong{font-size:16px}}
+@media(max-width:450px){.pf-bar-inner{padding-left:14px;padding-right:14px;gap:10px}.pf-catalog{padding-left:18px;padding-right:18px}.pf-catalog h2{font-size:21px}.pf-catalog-heading{display:block}.pf-catalog-heading>span{display:block;margin-top:4px}.pf-card-grid{grid-template-columns:minmax(0,1fr)}.pf-card{min-height:0;padding:15px 16px;gap:12px}.pf-card h3{font-size:18px;margin-bottom:6px}.pf-card p{font-size:12px}.pf-card-project{font-size:9px}.pf-card-action{margin-top:9px}.pf-num{font-size:12px}.pf-pager{padding-left:18px;padding-right:18px}.pf-pager-grid{grid-template-columns:minmax(0,1fr)}.pf-pager-foot{flex-wrap:wrap;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pf-card{transition:none}}
+@media print{.pf-sitebar,.pf-current,.pf-catalog,.pf-pager,.pf-article-return{display:none!important}}
+</style>
+<style data-portfolio-global-menu="true">
+:root{--pf-bar-height:64px;--pf-nav-ink:#405c7b}
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgb(255 255 255 / .99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:var(--pf-nav-ink);font:14px/1.4 Arial,sans-serif}
+.pf-global-links{max-width:1480px;padding:11px 25px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:5px;list-style:none}
+.pf-global-links li{display:flex;min-width:0;flex:0 1 auto;margin:0;padding:0}
+.pf-global-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 11px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-link .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-link[aria-current="page"] .pf-global-num{color:#5b7eb9}
+.pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-link.pf-global-other .pf-global-num{color:#b29cc2}
+.pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-short{display:none}
+.pf-global-menu~.pf-current{padding-top:15px}
+@media(max-width:1250px){.pf-global-links{padding:9px 15px;gap:3px}.pf-global-link{padding:8px;font-size:12px;gap:5px}.pf-global-num{display:none!important}}
+@media(max-width:1000px){.pf-global-links{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 12px;gap:3px}.pf-global-links li{display:block}.pf-global-link{height:100%;font-size:11px;white-space:normal;text-align:center;line-height:1.3;padding:7px 5px}.pf-global-long{display:none}.pf-global-short{display:inline}}
+@media(max-width:700px){.pf-global-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:4px}.pf-global-link{min-height:32px;font-size:12px;padding:7px 6px}.pf-global-menu{box-shadow:0 4px 13px #20314c08}.pf-global-menu~.pf-current{padding-top:12px}}
+@media(max-width:380px){.pf-global-link{font-size:11px}}
+@media print{.pf-global-menu{display:none!important}}
+</style></head>
+<body><nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a class="pf-global-link" href="%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a class="pf-global-link" href="smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="seo-organic-growth-v3.html" title="SEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO</span><span class="pf-global-short">SEO</span></a></li><li><a class="pf-global-link" href="SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a aria-current="page" class="pf-global-link pf-global-other" href="nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a class="pf-global-link pf-global-other" href="Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li></ul></nav><div class="pf-current" data-portfolio-shell="breadcrumb"><div class="pf-breadcrumb"><a href="index.html#portfolio-catalog">Портфолио</a><span>/</span><strong>07 · Nasledie Digital</strong></div><span>7 из 8</span></div>
+<main>
+<div class="eyebrow">Nasledie Digital / Nadi / Сказочник</div>
+<header class="top">
+<div>
+<h1>Перевела биографическую студию на AI-продукты</h1>
+<p>Участвовала в перестройке Nasledie Digital: от ручных интервью, редактуры и семейных книг к экосистеме AI-продуктов с AI-биографом Nadi и генеративным Сказочником.</p>
+<a class="articles-jump" href="#articles"><span>Смотреть статьи</span><span aria-hidden="true">↓</span></a></div>
+<div class="tag">Продукт + AI-архитектура</div>
+</header>
+<section aria-label="Контекст и сдвиг" class="summary-box">
+<div>
+<h2>Что было до AI</h2>
+<p>Каждый семейный архив и книга собирались вручную: 3-4 онлайн-интервью с историком, расшифровка, редактура, атрибуция фото и верстка. Качество держалось на команде, но модель не масштабировалась из-за часов специалистов.</p>
+</div>
+<div>
+<h2>Что изменилось</h2>
+<p>Мы перенесли методику живых интервью, память контекста и редакционные правила внутрь продукта. Один рассказ пользователя пополняет архив, хронологию и книгу, а себестоимость смещается с оплаты часов на переменную стоимость AI и инфраструктуры.</p>
+</div>
+</section>
+<div class="section-head">
+<h2>Моя зона ответственности</h2>
+<span>Стык продукта, AI и контента</span>
+</div>
+<section aria-label="Моя роль" class="grid-3">
+<article class="card">
+<div class="kicker">Контентная архитектура</div>
+<h3>Сценарии диалога в Nadi</h3>
+<p>Структурировала жизненные темы, логику уточняющих вопросов и форму биографического повествования, чтобы модель вела разговор по методике интервьюера.</p>
+</article>
+<article class="card green">
+<div class="kicker">Контекст-инжиниринг</div>
+<h3>Память и точность фактов</h3>
+<p>Задавала правила того, какие факты и связи сохранять между сессиями, где требуется уточнение и как запретить модели додумывать неизвестные детали.</p>
+</article>
+<article class="card pink">
+<div class="kicker">UX и визуал</div>
+<h3>Подача сложной системы</h3>
+<p>Продумывала визуальный слой, состояния интерфейса и подачу результата, чтобы человек пользовался AI-биографом без знаний о промптах и базах.</p>
+</article>
+<article class="card amber">
+<div class="kicker">Сказочник</div>
+<h3>Генеративный лид-магнит</h3>
+<p>Участвовала в запуске продукта с персонализацией по фото, редактурой текста, заменой иллюстраций и озвучкой для быстрого первого контакта с брендом.</p>
+</article>
+<article class="card violet">
+<div class="kicker">Вайбкодинг</div>
+<h3>Быстрые прототипы</h3>
+<p>Использовала AI-разработку для сборки проверяемых интерфейсов и визуальных гипотез, сокращая путь от идеи до демонстрации (без претензии на всю кодовую базу Nadi).</p>
+</article>
+<article class="card">
+<div class="kicker">Тексты и редактура</div>
+<h3>Статьи для проекта</h3>
+<p>Исследовательские, практические и психологические статьи по темам, близким проекту.</p>
+</article>
+</section>
+<section aria-labelledby="articles-title" class="articles-box" id="articles"><div class="articles-heading"><h2 id="articles-title">Мои статьи для Nasledie Digital</h2><span class="articles-count">10 материалов</span></div><p class="sub">Семейная память, язык, культура и связь поколений - авторские материалы для портфолио.</p><div class="article-list"><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9E%20%D1%87%D0%B5%D0%BC%20%D0%BC%D0%BE%D0%BB%D1%87%D0%B0%D0%BB%D0%B8%20%D0%BD%D0%B0%D1%88%D0%B8%20%D0%B1%D0%B0%D0%B1%D1%83%D1%88%D0%BA%D0%B8.%20%D0%9A%D0%B0%D0%BA%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%B5%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D1%8F%D1%82%D1%81%D1%8F%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%BC%D0%B8%20%D1%82%D0%B0%D0%B9%D0%BD%D0%B0%D0%BC%D0%B8.html" rel="noopener" target="_blank"><span class="article-category">Семейная история</span><h3>О чем молчали наши бабушки. Как большие исторические события становятся семейными тайнами</h3><p>Как документы и семейные рассказы сохраняют разные версии прошлого и почему молчание становится частью истории семьи.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9A%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D0%B4%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D1%85%20%D1%81%D0%BA%D0%B0%D0%B7%D0%BE%D0%BA.%20%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D0%98%D0%B2%D0%B0%D0%BD-%D0%B4%D1%83%D1%80%D0%B0%D0%BA%20%D0%BE%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D1%83%D0%BC%D0%BD%D0%B5%D0%B5%20%D0%B2%D1%81%D0%B5%D1%85.html" rel="noopener" target="_blank"><span class="article-category">Сказки и культура</span><h3>Культурный код русских сказок. Почему Иван-дурак оказывается умнее всех</h3><p>Что меняется в образе Ивана при сравнении разных записей сказок и почему за привычной моралью скрываются разные смыслы.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9D%D0%B0%20%D0%BA%D0%B0%D0%BA%D0%BE%D0%BC%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B5%20%D0%B6%D0%B8%D0%B2%D1%83%D1%82%20%D0%BD%D0%B0%D1%88%D0%B8%20%D0%B2%D0%BE%D1%81%D0%BF%D0%BE%D0%BC%D0%B8%D0%BD%D0%B0%D0%BD%D0%B8%D1%8F.html" rel="noopener" target="_blank"><span class="article-category">Язык и память</span><h3>На каком языке живут наши воспоминания</h3><p>Как слова возвращают нас к людям, местам и прежней жизни, даже когда привычная языковая среда остается далеко.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D0%BC%D1%8B%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%2C%20%D1%87%D1%82%D0%BE%D0%B1%D1%8B%20%D0%BD%D0%B0%D1%88%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%87%D0%B8%D1%82%D0%B0%D0%BB%D0%B8%20%D1%82%D0%B5%20%D0%B6%D0%B5%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8%2C%20%D1%87%D1%82%D0%BE%20%D0%B8%20%D0%BC%D1%8B.html" rel="noopener" target="_blank"><span class="article-category">Книги и отношения</span><h3>Почему мы хотим, чтобы наши дети прочитали те же книги, что и мы</h3><p>Какие надежды взрослые связывают с книгами своего детства и почему отказ ребенка может переживаться так лично.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BB%D0%B8%20%D1%83%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BD%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%B3%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BC%D0%B5%D1%81%D1%82%D1%83%2C%20%D0%B2%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%BC%20%D0%BD%D0%B8%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BD%D0%B5%20%D0%B6%D0%B8%D0%BB.html" rel="noopener" target="_blank"><span class="article-category">Память места</span><h3>Можно ли унаследовать ностальгию по месту, в котором никогда не жил</h3><p>Как семейные рассказы связывают потомков с незнакомым местом и что происходит при встрече унаследованной памяти с его историей.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9F%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D0%BD%D0%B5%20%D1%83%D0%B7%D0%BD%D0%B0%D0%B5%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%B5%D0%B5%D0%BC%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html" rel="noopener" target="_blank"><span class="article-category">Культурная преемственность</span><h3>Поколение, которое не узнает Пушкина. Что происходит, когда прерывается культурная преемственность</h3><p>Почему знакомая цитата не всегда понятна младшим и как общие культурные отсылки передаются между поколениями.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9E%D1%82%20%D0%B1%D0%B0%D0%B1%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B8%20%D0%B4%D0%BE%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BD%D0%B8%D0%B3.%20%D0%9A%D0%B0%D0%BA%20%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D1%82%D1%81%D1%8F%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B0%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F.html" rel="noopener" target="_blank"><span class="article-category">Семейное чтение</span><h3>От бабушкиной библиотеки до электронных книг. Как меняется семейная культура чтения</h3><p>Как семьи делятся вниманием к книгам и что сохраняется в читательской традиции при переходе от домашней библиотеки к экрану.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%A0%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%B2%20%D1%87%D0%B5%D0%BC%D0%BE%D0%B4%D0%B0%D0%BD%D0%B5.%20%D0%A7%D1%82%D0%BE%20%D0%BB%D1%8E%D0%B4%D0%B8%20%D1%83%D0%B2%D0%BE%D0%B7%D1%8F%D1%82%20%D1%81%20%D1%81%D0%BE%D0%B1%D0%BE%D0%B9%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D1%8E%D1%82%20%D1%80%D0%BE%D0%B4%D0%BD%D1%83%D1%8E%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%83.html" rel="noopener" target="_blank"><span class="article-category">Вещи и биографии</span><h3>Родина в чемодане. Что люди увозят с собой, когда покидают родную страну</h3><p>Как обстоятельства отъезда меняют содержимое багажа и какие истории сохраняются в вещах, увезенных из дома.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%9E%D1%82%20%C2%AB%D1%81%D0%BE%D0%BB%D0%BD%D1%8B%D1%88%D0%BA%D0%B0%C2%BB%20%D0%B4%D0%BE%20%C2%AB%D0%BA%D1%80%D0%BE%D0%B2%D0%B8%D0%BD%D1%83%D1%88%D0%BA%D0%B8%C2%BB.%20%D0%9A%D0%B0%D0%BA%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA%20%D1%83%D1%87%D0%B8%D1%82%20%D0%BD%D0%B0%D1%81%20%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B0%D1%82%D1%8C%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C.html" rel="noopener" target="_blank"><span class="article-category">Язык близости</span><h3>От "солнышка" до "кровинушки". Как русский язык учит нас выражать любовь</h3><p>Что меняют в отношениях ласковые имена, суффиксы и короткие бытовые реплики, в которых узнается забота.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a><a class="article-card" href="%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20Digital%20%E2%80%94%20HTML/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%BF%D0%BE%D1%82%D0%B5%D1%80%D1%8F%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F.%20%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D0%B2%D0%BD%D1%83%D0%BA%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D1%82%D0%B0%D1%8E%D1%82%20%D0%BF%D0%BE%D0%BD%D0%B8%D0%BC%D0%B0%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B8%D1%85%20%D0%B1%D0%B0%D0%B1%D1%83%D1%88%D0%B5%D0%BA.html" rel="noopener" target="_blank"><span class="article-category">Связь поколений</span><h3>Синдром потерянного поколения. Почему внуки перестают понимать своих бабушек</h3><p>Почему частое общение не всегда помогает узнать близкого человека и как увидеть за семейной ролью отдельную жизнь.</p><span class="article-cta"><span>Читать статью</span><span aria-hidden="true">↗</span></span></a></div></section>
+</main>
+<script data-portfolio-global-menu="height">(()=>{const menu=document.querySelector('.pf-global-menu');function update(){document.documentElement.style.setProperty('--pf-bar-height',Math.ceil(menu.getBoundingClientRect().height)+'px')}update();if(window.ResizeObserver)new ResizeObserver(update).observe(menu);else addEventListener('resize',update);})();</script>
+</body>
+</html>

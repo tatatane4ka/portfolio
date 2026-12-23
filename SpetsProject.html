@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Черная пятница - Ограбление века</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#1c2737;--muted:#66768a;--line:#e4e9f1;--blue:#2f62d8;--pink:#cd4274}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+button{font:inherit}
+.wrap{max-width:1480px;margin:0 auto;padding:0 54px}
+.intro{padding-top:38px}
+.eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#516680;font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+h1{max-width:1100px;margin:18px 0;font-size:clamp(35px,4.3vw,60px);line-height:1.07;letter-spacing:-.05em;font-weight:850}
+.intro-copy{max-width:1010px;margin:0;color:#607186;font-size:18px;line-height:1.65}
+.role{max-width:1000px;margin:18px 0 28px;color:#52647b;font-size:14px}
+.role strong{color:var(--ink)}
+.cover{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 9px 27px #20314c08}
+.cover img{display:block;width:100%;height:auto}
+.cover figcaption{padding:13px 20px;font-size:13px;color:var(--muted)}
+.case-nav{position:sticky;top:0;z-index:5;margin:26px 0 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgb(245 247 251 / .97)}
+.case-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.case-nav a{flex:none;padding:9px 14px;border-radius:9px;color:#3158a2;font-size:14px;font-weight:750;text-decoration:none;white-space:nowrap}
+.case-nav a:hover{background:#e7eefc}
+main{padding-bottom:48px}
+.case-section{margin:0 0 28px;scroll-margin-top:90px}
+.story{padding:27px 30px;border:1px solid #dbe4f3;border-left:4px solid var(--blue);border-radius:16px;background:linear-gradient(115deg,#edf4ff,#fff 76%)}
+.section-label{margin:0 0 7px;color:#385681;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h2{max-width:1050px;margin:0 0 15px;font-size:clamp(25px,2.8vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:800}
+h3{margin:0 0 10px;font-size:21px;line-height:1.3;letter-spacing:-.025em}
+p{margin:0 0 15px}
+.copy{max-width:1000px;color:#394b62;font-size:16px;line-height:1.7}
+.copy>:last-child{margin-bottom:0}
+.section-intro{max-width:1000px;margin:0 0 23px;color:#52647b;font-size:16px;line-height:1.65}
+.dictionary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.dictionary div{padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.dictionary span{display:block;margin-bottom:7px;color:var(--muted);font-size:13px;line-height:1.4}
+.dictionary strong{font-size:18px;line-height:1.3;letter-spacing:-.02em}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;margin-top:21px}
+.media-card{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 9px 27px #20314c05}
+.image-open{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.image-open img{display:block;width:100%;height:auto}
+.media-card figcaption{padding:19px 22px}
+.media-card figcaption p{margin:0 0 12px;color:#607186;font-size:14px;line-height:1.6}
+.media-card figcaption a{font-size:14px;font-weight:750}
+.brand-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;margin-bottom:9px}
+.brand-title::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--blue)}
+.brand-title.pochtoy::before{background:var(--pink)}
+.section-space{margin-top:40px}
+.film{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#20170f}
+.film-copy{padding:23px 26px;color:#394b62;font-size:15px;line-height:1.65}
+.film-copy p:last-child{margin-bottom:0}
+.film-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.film-scenes figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#fff}
+.film-scenes img{display:block;width:100%;height:auto}
+.film-scenes figcaption{padding:12px 15px;color:#607186;font-size:13px;line-height:1.45}
+.article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.article-card{padding:23px 25px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.article-card p{margin:0 0 16px;color:#607186;font-size:15px;line-height:1.65}
+.article-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.article-links a{font-size:14px;font-weight:750}
+.email-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:start;gap:28px;margin-top:23px}
+.email-copy{padding:23px 26px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.email-copy h3:not(:first-child){margin-top:25px}
+.email-copy p{color:#52647b;font-size:15px;line-height:1.7}
+.email-copy p:last-child{margin-bottom:0}
+.bottom-link{margin:34px 0 0;font-size:14px;font-weight:750}
+.preview{width:min(96vw,1550px);max-width:none;max-height:94vh;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink)}
+.preview::backdrop{background:rgb(15 25 40 / .75)}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.preview-head strong{font-size:17px}
+.preview-close{min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.preview-stage{max-height:calc(94vh - 100px);overflow:auto}
+.preview-stage img{display:block;width:100%;min-width:850px;height:auto}
+@media(max-width:1050px){.wrap{padding-right:24px;padding-left:24px}.dictionary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.gallery,.article-grid,.email-layout{grid-template-columns:minmax(0,1fr)}.film-scenes{grid-template-columns:minmax(0,1fr)}.film-scenes figure{display:grid;grid-template-columns:1fr 1fr;align-items:center}.film-scenes figcaption{padding:12px}}
+@media(max-width:630px){.wrap{padding-right:13px;padding-left:13px}.intro{padding-top:24px}.eyebrow{font-size:10px;letter-spacing:.07em}h1{margin-top:15px;font-size:clamp(31px,8.4vw,40px)}.intro-copy{font-size:16px;line-height:1.6}.role{font-size:13px}.cover,.media-card,.film{border-radius:15px}.cover figcaption{padding:11px 14px;font-size:12px}.case-nav{margin:20px 0 24px}.case-nav .wrap{gap:2px;padding-top:7px;padding-bottom:7px}.case-nav a{padding:9px 10px;font-size:13px}.story{padding:21px 18px}.case-section{margin-bottom:23px}.copy,.section-intro{font-size:15px;line-height:1.7}h2{font-size:26px}h3{font-size:20px}.dictionary{gap:9px}.dictionary div{padding:14px}.dictionary strong{font-size:16px}.dictionary span{font-size:12px}.media-card figcaption,.email-copy,.film-copy{padding:18px}.article-card{padding:20px}.section-space{margin-top:31px}.preview{padding:12px}.preview-head strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.case-nav,.preview,.bottom-link{display:none}.wrap{padding:0 10mm}body{background:#fff}.story,.media-card,.article-card{break-inside:avoid}}
+.project-links{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+.project-link{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid #cfdcf5;border-radius:10px;background:#fff;color:#3158a2;font-size:16px;line-height:1.35;font-weight:750;text-decoration:none;box-shadow:0 5px 18px #20314c05}
+.project-link::before{content:"";width:9px;height:9px;flex:none;border-radius:3px;background:var(--blue)}
+.project-link.pochtoy-link::before{background:var(--pink)}
+.project-link:hover{background:#edf3ff;border-color:#92afe9}
+@media(max-width:630px){.project-links{display:grid;grid-template-columns:1fr;gap:10px}.project-link{font-size:15px}}
+
+#content .article-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#content .article-card{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden}
+#content .article-main{display:flex;flex:1;flex-direction:column;color:var(--ink);text-decoration:none}
+#content .article-cover{height:220px;padding:18px;background:#f4ead8;border-bottom:1px solid var(--line)}
+#content .article-cover img{display:block;width:100%;height:100%;object-fit:contain}
+#content .article-card h3{margin:0;padding:18px 20px 0;font-size:19px;line-height:1.35;letter-spacing:-.02em}
+#content .article-main:hover h3{color:var(--blue)}
+#content .article-card .article-links{padding:17px 20px 21px;gap:8px 16px}
+@media(max-width:1050px){#content .article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#content .article-grid{grid-template-columns:minmax(0,1fr)}}
+
+.intro-subtitle{max-width:1080px;margin:22px 0 13px;font-size:clamp(23px,2.2vw,30px);line-height:1.25;letter-spacing:-.025em}
+.concept-points{margin:0;padding-left:22px}
+.concept-points li{padding-left:3px}
+.concept-points li+li{margin-top:17px}
+
+.production-pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:23px 0 0;padding:0;list-style:none}
+.production-pipeline li{min-width:0;padding:19px 17px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.pipeline-number{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-bottom:13px;border-radius:9px;background:#e7eefc;color:#3158a2;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.production-pipeline h3{margin:0 0 10px;font-size:18px;line-height:1.3}
+.production-pipeline p{margin:0;color:#52647b;font-size:14px;line-height:1.6}
+@media(max-width:1100px){.production-pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.production-pipeline{grid-template-columns:minmax(0,1fr);gap:11px}.production-pipeline li{padding:17px 18px}.pipeline-number{margin-bottom:10px}}
+
+#design .design-gallery{grid-template-columns:minmax(0,1fr)}
+</style>
+<style data-portfolio-shell="style">
+:root{--pf-ink:#223750;--pf-muted:#64778e;--pf-blue:#2f62d8;--pf-line:#dce5f1;--pf-bg:#f5f7fb;--pf-bar-height:65px}
+html{scroll-padding-top:calc(var(--pf-bar-height) + 18px)}
+.pf-sitebar,.pf-sitebar *,.pf-catalog,.pf-catalog *,.pf-pager,.pf-pager *{box-sizing:border-box}
+.pf-sitebar{position:sticky;top:0;z-index:1000;background:rgb(255 255 255 / .98);border-bottom:1px solid var(--pf-line);font:14px/1.4 Arial,sans-serif;color:var(--pf-ink);box-shadow:0 4px 16px #20314c07}
+.pf-bar-inner{max-width:1360px;margin:auto;padding:11px 35px;min-height:64px;display:flex;align-items:center;gap:22px}
+.pf-brand{display:grid;gap:2px;flex:none;color:#263e5d;text-decoration:none;line-height:1.2}.pf-brand strong{font-size:14px;font-weight:750}.pf-brand span{font-size:10px;letter-spacing:.065em;text-transform:uppercase;color:#8190a2}
+.pf-choice{display:flex;align-items:center;gap:10px;min-width:0;flex:1;max-width:470px}.pf-choice label{font-size:11px;color:#75879d;white-space:nowrap}.pf-choice select{font:650 13px/1.4 Arial,sans-serif;display:block;min-width:0;width:100%;height:41px;padding:8px 30px 8px 11px;background:#f4f7fc;border:1px solid #d6e1f1;border-radius:8px;color:#345b93;cursor:pointer}
+.pf-sitebar a:focus-visible,.pf-sitebar select:focus-visible,.pf-catalog a:focus-visible,.pf-pager a:focus-visible{outline:3px solid #2f62d8;outline-offset:3px}
+.pf-all{margin-left:auto;flex:none;color:#526f95;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;padding:8px 0}.pf-bar-next{display:inline-flex;align-items:center;gap:7px;flex:none;padding:8px 11px;background:#e9f0fd;color:#315eaa;border:1px solid #d7e3f7;border-radius:7px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+body>.pf-current{max-width:1360px;margin:0 auto;padding:13px 35px 0;display:flex;justify-content:space-between;gap:15px;font:12px/1.5 Arial,sans-serif;color:#8090a3}
+.pf-current a{color:#6883a5;text-decoration:none}.pf-current strong{font-weight:650;color:#527091}.pf-breadcrumb{display:flex;flex-wrap:wrap;gap:6px}
+.pf-catalog{max-width:1280px;margin:0 auto;padding:0 40px 32px;color:var(--pf-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;scroll-margin-top:80px}
+.pf-catalog-heading{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin:0 0 15px}.pf-catalog h2{margin:0;color:#203853;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:800}.pf-catalog-heading>span{font-size:12px;color:#73849a;white-space:nowrap}.pf-catalog-intro{margin:0 0 19px;font-size:14px;line-height:1.6;color:#64778e;max-width:900px}
+.pf-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pf-card{position:relative;display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:143px;padding:18px 19px 17px;background:#fff;border:1px solid #d9e3f1;border-radius:12px;color:#253e5c;text-decoration:none;box-shadow:0 5px 17px #20314c04;transition:border-color .15s,box-shadow .15s}
+.pf-card:hover{border-color:#7e9fd3;box-shadow:0 8px 24px #20314c0c}.pf-card[aria-current="page"]{border-color:#628ad5;background:#f4f7ff;box-shadow:inset 0 3px 0 #2f62d8}
+.pf-num{font-size:13px;font-weight:850;letter-spacing:.05em;color:#6588ba;line-height:1.6;flex:none}.pf-card-body{min-width:0;flex:1}.pf-card-project{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#8190a3;font-weight:700;margin:0 0 5px}.pf-card h3{margin:0 0 7px;color:#284366;font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:750}.pf-card p{margin:0;font-size:12px;line-height:1.5;color:#6d8098}.pf-card-action{display:block;margin-top:11px;font-size:11px;font-weight:750;color:#426dab}
+.pf-pager{max-width:1280px;padding:35px 40px 45px;margin:0 auto;font-family:Arial,sans-serif;color:var(--pf-ink)}.pf-pager-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#8a98a8;margin:0 0 12px}.pf-pager-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pf-page-link{display:block;border:1px solid #dce5f1;border-radius:12px;background:#fff;padding:19px 21px;text-decoration:none;color:#2a4771}.pf-page-link.pf-next{border-color:#c5d5f0;background:#edf3ff}.pf-page-link small{display:block;font-size:11px;font-weight:650;color:#7a8ca4;margin-bottom:7px}.pf-page-link strong{display:block;font-size:18px;font-weight:750;line-height:1.4}.pf-page-link:hover{border-color:#7497d0}.pf-pager-foot{display:flex;justify-content:space-between;gap:12px;margin-top:17px;font-size:12px}.pf-pager-foot a{color:#6b85a7;text-decoration:none}
+body>.nav,body>.resume-nav,body>.portfolio-nav,body>.case-nav,main>.nav,main>.portfolio-nav{top:var(--pf-bar-height)}
+.pf-article-return{margin:36px 0 0;padding:20px 0;border-top:1px solid #dce5f1;display:flex;flex-wrap:wrap;gap:16px;font:13px/1.5 Arial,sans-serif}.pf-article-return a{color:#456b9b;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.pf-bar-inner{gap:16px;padding-left:25px;padding-right:25px}.pf-choice{max-width:390px}.pf-choice label{display:none}.pf-brand strong{font-size:13px}.pf-bar-next{font-size:11px}.pf-catalog{padding-left:28px;padding-right:28px}.pf-card{padding:16px;gap:9px}.pf-card h3{font-size:16px}}
+@media(max-width:780px){:root{--pf-bar-height:63px}.pf-bar-inner{padding:10px 18px;gap:12px;min-height:62px}.pf-brand{display:none}.pf-choice{max-width:none}.pf-choice select{font-size:12px;height:41px}.pf-all{font-size:11px;margin-left:0}.pf-bar-next{display:none}body>.pf-current{padding:11px 20px 0;font-size:11px}.pf-catalog{padding:0 22px 26px}.pf-catalog h2{font-size:22px}.pf-catalog-heading{align-items:flex-start;gap:10px}.pf-catalog-heading>span{padding-top:4px;font-size:11px}.pf-catalog-intro{font-size:13px}.pf-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-card{min-height:157px;padding:14px;gap:9px}.pf-card h3{font-size:16px}.pf-card-project{font-size:8px}.pf-card p{font-size:11px}.pf-card-action{font-size:11px}.pf-num{font-size:11px}.pf-pager{padding:28px 22px 35px}.pf-page-link{padding:16px}.pf-page-link strong{font-size:16px}}
+@media(max-width:450px){.pf-bar-inner{padding-left:14px;padding-right:14px;gap:10px}.pf-catalog{padding-left:18px;padding-right:18px}.pf-catalog h2{font-size:21px}.pf-catalog-heading{display:block}.pf-catalog-heading>span{display:block;margin-top:4px}.pf-card-grid{grid-template-columns:minmax(0,1fr)}.pf-card{min-height:0;padding:15px 16px;gap:12px}.pf-card h3{font-size:18px;margin-bottom:6px}.pf-card p{font-size:12px}.pf-card-project{font-size:9px}.pf-card-action{margin-top:9px}.pf-num{font-size:12px}.pf-pager{padding-left:18px;padding-right:18px}.pf-pager-grid{grid-template-columns:minmax(0,1fr)}.pf-pager-foot{flex-wrap:wrap;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pf-card{transition:none}}
+@media print{.pf-sitebar,.pf-current,.pf-catalog,.pf-pager,.pf-article-return{display:none!important}}
+</style>
+<style data-portfolio-global-menu="true">
+:root{--pf-bar-height:64px;--pf-nav-ink:#405c7b}
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgb(255 255 255 / .99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:var(--pf-nav-ink);font:14px/1.4 Arial,sans-serif}
+.pf-global-links{max-width:1480px;padding:11px 25px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:5px;list-style:none}
+.pf-global-links li{display:flex;min-width:0;flex:0 1 auto;margin:0;padding:0}
+.pf-global-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 11px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-link .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-link[aria-current="page"] .pf-global-num{color:#5b7eb9}
+.pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-link.pf-global-other .pf-global-num{color:#b29cc2}
+.pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-short{display:none}
+.pf-global-menu~.pf-current{padding-top:15px}
+@media(max-width:1250px){.pf-global-links{padding:9px 15px;gap:3px}.pf-global-link{padding:8px;font-size:12px;gap:5px}.pf-global-num{display:none!important}}
+@media(max-width:1000px){.pf-global-links{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 12px;gap:3px}.pf-global-links li{display:block}.pf-global-link{height:100%;font-size:11px;white-space:normal;text-align:center;line-height:1.3;padding:7px 5px}.pf-global-long{display:none}.pf-global-short{display:inline}}
+@media(max-width:700px){.pf-global-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:4px}.pf-global-link{min-height:32px;font-size:12px;padding:7px 6px}.pf-global-menu{box-shadow:0 4px 13px #20314c08}.pf-global-menu~.pf-current{padding-top:12px}}
+@media(max-width:380px){.pf-global-link{font-size:11px}}
+@media print{.pf-global-menu{display:none!important}}
+</style>
+<style data-project-compact-layout="true">
+.project-description-grid{margin:28px 0 34px}
+.project-description-grid>.story{min-width:0;margin:0 0 32px;padding:0;border:0;border-radius:0;background:none}
+.project-description-grid h2{font-size:27px;line-height:1.22}
+.project-description-grid .copy{font-size:15px;line-height:1.65}
+#task .copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:none}
+#task .copy p{margin:0;padding:21px 23px;border:1px solid #dbe4f3;border-radius:14px;background:#fff}
+#idea .concept-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;list-style:none;padding:0;margin:0}
+#idea .concept-points li{margin:0;padding:17px 18px;border:1px solid #dbe4f3;border-radius:13px;background:#fff;font-size:14px;line-height:1.6}
+#idea .concept-points strong{display:block;margin-bottom:7px;color:#172d4a}
+#idea .dictionary{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:14px}
+#idea .dictionary div{padding:14px 16px}
+#idea .dictionary strong{font-size:16px}
+#production-pipeline.story{padding:0;margin:0 0 34px;border:0;background:none;border-radius:0}
+#production-pipeline h2{font-size:27px}
+#production-pipeline .production-pipeline{margin-top:18px}
+#channels .email-copy{padding:0;border:0;background:none;display:grid;gap:15px}
+#channels .email-copy>.project-channel-card{padding:20px 22px;border:1px solid #dbe4f3;border-radius:14px;background:#fff}
+#channels .email-copy h3{font-size:20px;margin:0 0 10px}
+@media(max-width:1000px){#idea .dictionary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.project-description-grid{gap:25px;margin:23px 0 29px}#task .copy p{padding:18px}#task .copy,#idea .concept-points{grid-template-columns:minmax(0,1fr);gap:13px}.project-description-grid h2,#production-pipeline h2{font-size:25px}#idea .concept-points li{padding:18px}#channels .email-copy>.project-channel-card{padding:18px}}
+</style>
+
+<style data-project-common-style="true">
+body{line-height:1.4}
+.wrap{max-width:1480px;padding-right:54px;padding-left:54px}
+header.intro{padding-top:44px}
+main.wrap{padding-top:0;padding-bottom:60px}
+.eyebrow{gap:11px;letter-spacing:.125em;font-size:12px;line-height:1.4}
+.eyebrow::before{width:9px;height:9px;background:#2b64d7}
+.intro h1{max-width:none;margin:13px 0 20px;font-size:clamp(34px,4vw,55px);font-weight:850;line-height:1.06;letter-spacing:-.057em}
+.project-opening{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:26px}
+.project-opening-copy{min-width:0}
+.intro .intro-subtitle{font-size:19px;font-weight:650;line-height:1.5;letter-spacing:0;color:#4f6784;margin:0 0 12px;max-width:none}
+.intro-copy{max-width:none;margin:0;font-size:16px;line-height:1.6;color:#465d77}
+.project-opening .role{margin:0;padding:20px 23px;border:1px solid #ecdce5;border-top:4px solid #cd4274;border-radius:16px;background:linear-gradient(155deg,#fff3f8,#fff 80%);font-size:14px;line-height:1.6;color:#3d536d}
+.project-opening .role strong{font-weight:750;color:#273e5d}
+h2,.project-description-grid h2,#production-pipeline h2{font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.035em;max-width:none;margin:0 0 15px}
+h3{font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.025em}
+.section-label{font-size:12px;font-weight:800;line-height:1.4;letter-spacing:.07em;color:#385681;margin-bottom:9px}
+.section-intro,.copy{font-size:15px;line-height:1.6;color:#394b62;max-width:1000px}
+.section-intro{margin-bottom:18px}
+.case-section{margin-bottom:28px;scroll-margin-top:12px}
+.section-space{margin-top:38px}
+.project-description-grid{margin:32px 0 36px}
+.project-description-grid>.story{margin-bottom:30px}
+#task .copy{gap:16px;max-width:none}
+#task .copy p,#idea .concept-points li{padding:22px 24px;border:1px solid #d5e2f7;border-top:4px solid #2f62d8;border-radius:16px;background:linear-gradient(155deg,#f4f8ff,#fff 65%);font-size:15px;line-height:1.6;box-shadow:0 8px 22px #1c2d4a07}
+#task .copy p:nth-child(2),#idea .concept-points li:nth-child(2){border-top-color:#cd4274;background:linear-gradient(155deg,#fff5f9,#fff 65%)}
+#idea .concept-points li:nth-child(3){border-top-color:#087d56;background:linear-gradient(155deg,#eefaf4,#fff 65%)}
+#idea .concept-points li:nth-child(4){border-top-color:#d98200;background:linear-gradient(155deg,#fff9ec,#fff 65%)}
+#idea .concept-points{gap:16px;max-width:none}
+#idea .copy{max-width:none}
+#idea .concept-points strong{font-size:17px;line-height:1.35;margin-bottom:10px}
+#idea .dictionary{margin-top:18px;gap:12px}
+#idea .dictionary div{padding:17px 18px;border-radius:15px}
+#idea .dictionary span{font-size:12px;line-height:1.4}
+#idea .dictionary strong{font-size:18px;line-height:1.3}
+#production-pipeline.story{margin-bottom:36px}
+#production-pipeline .production-pipeline{margin-top:16px;gap:14px}
+.production-pipeline li{padding:19px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.production-pipeline h3{font-size:18px;font-weight:800;line-height:1.3}
+.production-pipeline p{font-size:14px;line-height:1.6}
+.cover,.media-card,.film{border-radius:16px;border-color:var(--line);box-shadow:0 6px 20px #20314c06}
+.cover figcaption{padding:13px 18px;font-size:13px;line-height:1.5}
+.gallery{gap:18px;margin-top:18px}
+.media-card figcaption{padding:18px 20px}
+.media-card figcaption p{font-size:14px;line-height:1.6}
+.brand-title{font-size:19px;line-height:1.4}
+.film-copy{padding:18px 20px;font-size:14px;line-height:1.6}
+#content .article-grid{gap:18px}
+#content .article-card{border-radius:16px;border-color:var(--line);background:#fff}
+#content .article-card h3{font-size:19px;font-weight:800;line-height:1.35;padding:18px 20px 0}
+.article-links a,.media-card figcaption a{font-size:14px;font-weight:750}
+#channels .email-layout{gap:22px;margin-top:18px}
+#channels .email-copy{gap:16px}
+#channels .email-copy>.project-channel-card{border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+#channels .email-copy h3{font-size:20px;line-height:1.25}
+#channels .email-copy p{font-size:15px;line-height:1.6}
+@media(max-width:1050px){.wrap{padding-right:24px;padding-left:24px}header.intro{padding-top:34px}.project-opening{grid-template-columns:minmax(0,1fr)}.project-opening .role{max-width:none}}
+@media(max-width:700px){#idea .concept-points strong{font-size:16px}}
+@media(max-width:630px){.wrap{padding-right:13px;padding-left:13px}header.intro{padding-top:22px}main.wrap{padding-bottom:40px}.intro h1{font-size:clamp(29px,8vw,36px);margin:13px 0 17px}.intro .intro-subtitle{font-size:17px;line-height:1.5;margin-bottom:10px}.intro-copy{font-size:15px;line-height:1.6}.project-opening{gap:16px;margin-bottom:22px}.project-opening .role{padding:18px 20px;font-size:14px}.eyebrow{font-size:12px;letter-spacing:.125em}h2,.project-description-grid h2,#production-pipeline h2{font-size:22px;line-height:1.25}.project-description-grid{margin-top:30px;margin-bottom:30px}.section-space{margin-top:30px}.section-intro,.copy{font-size:15px;line-height:1.6}#task .copy p,#idea .concept-points li{padding:19px 20px}#task .copy,#idea .concept-points{gap:14px}#idea .dictionary{gap:10px}#idea .dictionary div{padding:14px}#idea .dictionary strong{font-size:16px}.media-card figcaption,.film-copy{padding:16px 18px}#channels .email-copy>.project-channel-card{padding:19px 20px}}
+</style>
+</head>
+<body id="top"><nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a class="pf-global-link" href="%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a class="pf-global-link" href="smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="seo-organic-growth-v3.html" title="SEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO</span><span class="pf-global-short">SEO</span></a></li><li><a aria-current="page" class="pf-global-link" href="SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a class="pf-global-link pf-global-other" href="nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a class="pf-global-link pf-global-other" href="Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li></ul></nav><div class="pf-current" data-portfolio-shell="breadcrumb"><div class="pf-breadcrumb"><a href="index.html#portfolio-catalog">Портфолио</a><span>/</span><strong>06 · Спецпроект "Черная пятница"</strong></div><span>6 из 8</span></div>
+<header class="intro wrap">
+<div class="eyebrow">Спецпроект · Prostobox и Pochtoy.com</div>
+<h1>Превратила Черную пятницу в "Ограбление века"</h1>
+<div class="project-opening"><div class="project-opening-copy"><h2 class="intro-subtitle">Черная пятница как приключение, а не витрина скидок.</h2>
+<p class="intro-copy">Собрала промо Prostobox и Pochtoy.com в единую киновселенную "Ограбления века" в эстетике Дикого Запада, где главную партию ведут рыжий кот-маскот и девушка-ковбой. Провела пользователя через весь контур - от первого экрана лендингов до статей, иллюстраций, видео, рассылок и соцсетей, превратив логистику и американский ритейл в цельную авантюру без потери продуктовой точности.</p>
+</div><p class="role">Роль в проекте <strong>Creative &amp; Content Lead (end-to-end):</strong> концепция и мир спецпроекта, персонажная драматургия, архитектура контента, тексты, арт-дирекшн, дизайн и верстка, видеопродакшн, кросс-канальная упаковка.</p></div>
+
+<figure class="cover">
+<button aria-label="Увеличить первый экран кампании Prostobox" class="image-open" data-title="Первый экран кампании Prostobox" type="button"><img alt="Первый экран лендинга Черной пятницы Prostobox" decoding="async" height="471" loading="eager" src="portfolio-assets/8b1ac49fe3b65c080e76.png" width="1412"/></button>
+<figcaption>Первый экран лендинга Prostobox - сюжет охоты за скидками, американские бренды и переход к покупке.</figcaption>
+</figure>
+</header>
+
+<main class="wrap">
+<div class="project-description-grid">
+<section class="case-section story" id="task">
+<div class="section-label">Задача</div>
+<h2>Выделить два сервиса в сезон распродаж</h2>
+<div class="copy">
+<p>Черная пятница - повод для клиента выбрать товары в США и решить, через какой сервис их купить и доставить. В кампании нужно было соединить интерес к скидкам с понятным предложением Prostobox и Pochtoy.com.</p>
+<p>Поставила задачу отстройки от конкурентов через собственную творческую концепцию. Она должна была привлекать внимание, связывать материалы между площадками и давать узнаваемый характер всей коммуникации. При этом каждому материалу требовалась практическая роль - помочь выбрать магазин, разобраться с предложением или перейти к заказу.</p>
+</div>
+</section>
+<section class="case-section story" id="idea">
+<div class="section-label">Креативная концепция</div>
+<h2>Концепция и режиссура исполнения</h2>
+<div class="copy"><ul class="concept-points"><li><strong>Драматургия вместо баннерной слепоты:</strong> вместо привычных плашек "-X%" задала жанровую механику налета - считываемые роли, саспенс и единый код добычи.</li><li><strong>Экранная химия дуэта:</strong> рыжий кот-маскот отвечает за узнаваемость и характер бренда, девушка-ковбой - за динамику, дерзость и человеческий масштаб. Вместе они держат кадр и склеивают лендинги, редакционные материалы, видео и цепочки писем в один сериал.</li><li><strong>Мультибрендовая синхронизация:</strong> два сервиса (Prostobox и Pochtoy.com) работают в одном сюжетном поле, но сохраняют собственную маршрутизацию, офферы и посадочные сценарии.</li><li><strong>Сквозной продакшн без потерь смысла:</strong> закрыла весь цикл - от идеи, структуры и копирайтинга до арт-дирекшена, визуальной системы, верстки, видеопродакшена и канальной адаптации. За счет этого концепция не распадается на стыке смыслов, дизайна и кода</li></ul></div>
+<div class="dictionary">
+<div><span>Регистрация в сервисе</span><strong>"Стать ковбоем"</strong></div>
+<div><span>Переход к покупке</span><strong>"Забрать добычу"</strong></div>
+<div><span>Тематические материалы</span><strong>"Карта сокровищ"</strong></div>
+<div><span>Ответы на вопросы</span><strong>"Вопросы шерифу"</strong></div>
+</div>
+</section>
+</div>
+<section aria-labelledby="production-pipeline-title" class="case-section story" id="production-pipeline">
+<h2 id="production-pipeline-title">AI-пайплайн и продакшн-контур</h2>
+<ol class="production-pipeline"><li><span aria-hidden="true" class="pipeline-number">01</span><h3>Лор и сценарии</h3><p>Сетка эпизодов, реплики персонажей, связка офферов под оба бренда.</p></li><li><span aria-hidden="true" class="pipeline-number">02</span><h3>Раскадровка и AI</h3><p>Генерация ключевых сцен, консистентность маскота и стиля, ручной арт-дирекшн.</p></li><li><span aria-hidden="true" class="pipeline-number">03</span><h3>Видео и монтаж</h3><p>Сборка роликов, титры, ритм под вертикальные и горизонтальные форматы.</p></li><li><span aria-hidden="true" class="pipeline-number">04</span><h3>Верстка и UI</h3><p>Адаптивные лендинги, модульные блоки, контроль типографики и CTA.</p></li><li><span aria-hidden="true" class="pipeline-number">05</span><h3>Дистрибуция</h3><p>Адаптация под рассылки, соцсети и редакционные спецразмещения.</p></li></ol>
+</section>
+<section class="case-section section-space" id="immersion">
+<div class="section-label">Погружение в сюжет</div>
+<h2>Создала стилистику и особый язык спецпроекта</h2>
+<p class="section-intro">Стилистика и особый язык спецпроекта использовались на всех этапах промокампании - в лендингах, статьях, иллюстрациях, видео, рассылках и соцсетях. Обычные разъяснения и SEO-тексты вынесла во вкладку FAQ.</p>
+<figure class="media-card">
+<button aria-label="Увеличить блок Наши правила на фронтире" class="image-open" data-title="Наши правила на фронтире - блок лендинга Prostobox" type="button">
+<img alt="Блок Наши правила на фронтире - шесть преимуществ Prostobox с текстами и иллюстрациями в стилистике Дикого Запада" decoding="async" height="782" loading="lazy" src="portfolio-assets/8e6f8297698cf9f275f8.png" width="1412">
+</img></button>
+<figcaption><p>Блок "Наши правила на фронтире" на опубликованном лендинге Prostobox.</p></figcaption>
+</figure>
+</section>
+<section class="case-section section-space" id="design">
+<div class="section-label">Визуальная система</div>
+<h2>Собрала собственный мир кампании</h2>
+<p class="section-intro">Задала палитру песочных и коричневых оттенков, бордовые акценты, фактуры дерева и бумаги, характерную типографику и систему образов. Ковбои, лассо, WANTED, вывески магазинов и рыжий кот связывали разные материалы в одну историю. Для двух брендов подготовила самостоятельные композиции внутри общей стилистики.</p>
+<div class="gallery design-gallery"><figure class="media-card"><button aria-label="Увеличить - Календарь распродаж" class="image-open" data-title="Календарь распродаж - лендинг Prostobox" type="button"><img alt="Календарь распродаж в стилистике Дикого Запада на лендинге Prostobox" decoding="async" height="996" loading="lazy" src="portfolio-assets/9dab5f62889251d2cb88.png" width="1412"/></button><figcaption><h3>Календарь распродаж</h3><p>Названия этапов, иллюстрации, даты и оформление карточек объединены в "Расписание рейдов".</p></figcaption></figure><figure class="media-card"><button aria-label="Увеличить - Товарные витрины" class="image-open" data-title="Товарные витрины - лендинг Prostobox" type="button"><img alt="Товарные витрины в стилистике Дикого Запада на лендинге Prostobox" decoding="async" height="476" loading="lazy" src="portfolio-assets/4d14a47b4b74e0556cae.png" width="1412"/></button><figcaption><h3>Товарные витрины</h3><p>Бренды, товары, скидки и кнопки оформлены в едином визуальном языке кампании.</p></figcaption></figure></div>
+</section>
+<section class="case-section section-space" id="landings">
+<div class="section-label">Структура, тексты и верстка</div>
+<h2>Развернула историю в двух лендингах</h2>
+<p class="section-intro">Разработала структуру, дизайн и тексты страниц Prostobox и Pochtoy.com. Собрала календарь распродаж, предложения магазинов, брендовые и товарные подборки, объяснение работы сервиса и FAQ. Продумала переходы от интереса к конкретному предложению, регистрации и выкупу, адаптировала страницы под разные экраны.</p>
+<div class="gallery">
+<figure class="media-card">
+<button aria-label="Увеличить лендинг Prostobox" class="image-open" data-title="Первый экран лендинга Prostobox" type="button"><img alt="Лендинг Черной пятницы Prostobox" decoding="async" height="471" loading="lazy" src="portfolio-assets/8b1ac49fe3b65c080e76.png" width="1412"/></button>
+<figcaption><div class="brand-title">Prostobox</div><p>Визуальный сюжет продолжается в календаре, каталоге предложений, тематических разделах и призывах к действию.</p><a href="https://www.prostobox.com/ru/p/black-friday-2026-pb" rel="noopener noreferrer" target="_blank">Открыть лендинг Prostobox ↗</a></figcaption>
+</figure>
+<figure class="media-card">
+<button aria-label="Увеличить лендинг Pochtoy.com" class="image-open" data-title="Первый экран лендинга Pochtoy.com" type="button"><img alt="Лендинг Черной пятницы Pochtoy.com" decoding="async" height="505" loading="lazy" src="portfolio-assets/0c5884411ae2b7619f09.png" width="1412"/></button>
+<figcaption><div class="brand-title pochtoy">Pochtoy.com</div><p>Для второго сервиса адаптировала визуальную подачу, тексты, брендовые переходы и коммерческие акценты.</p><a href="https://www.pochtoy.com/ru/p/black-friday-2026" rel="noopener noreferrer" target="_blank">Открыть лендинг Pochtoy.com ↗</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="case-section section-space" id="video">
+<div class="section-label">Видеопроизводство</div>
+<h2>Превратила концепцию в короткий вестерн</h2>
+<p class="section-intro">Развила "Ограбление века" в видеосюжет с котом-ковбоем, напарницей, погоней и добычей. Работала над сценарием, последовательностью сцен, внешностью персонажей и атмосферой. Собирала генерации в монтаж, корректировала длительности эпизодов и переходы.</p>
+<div class="film">
+<video aria-label="Видеомонтаж спецпроекта Ограбление века" controls="" playsinline="" poster="portfolio-assets/02ce40241c2d3b0764c1.jpg" preload="none"><source src="portfolio-assets/6444684264b5b8497a66.mp4" type="video/mp4"/>Ваш браузер не поддерживает воспроизведение видео.</video>
+<div class="film-copy"><p>Видео спецпроекта. Сюжет, персонажи, цветовая палитра и ритм продолжают общий мир кампании.</p></div>
+</div>
+
+</section>
+<section class="case-section section-space" id="content">
+<div class="section-label">Тематический контент</div>
+<h2>Собрала "Карту сокровищ" для разных покупательских интересов</h2>
+<p class="section-intro">Создала тематический контент для продвижения через соцсети, рассылки и баннеры. Подборки товаров, сравнения цен и истории брендов напоминали пользователям о выгоде покупок в США и поддерживали интерес к Черной пятнице. Для каждого материала подбирала товары, фотографии, цены и ссылки, адаптировала подачу под два бренда и продумывала дальнейший переход к предложению или заказу.</p>
+<div class="article-grid"><article class="article-card"><a class="article-main" href="https://prostobox.com/p/neyroseti-sales-2026-pb" rel="noopener noreferrer" target="_blank"><div class="article-cover"><img alt="ИИ, найди мне скидку! Как нейросеть сэкономит вам еще больше в Черную пятницу" decoding="async" height="702" loading="lazy" src="portfolio-assets/2fdb267f92958dd45073.webp" width="560"/></div><h3>ИИ, найди мне скидку! Как нейросеть сэкономит вам еще больше в Черную пятницу</h3></a><div class="article-links"><a href="https://prostobox.com/p/neyroseti-sales-2026-pb" rel="noopener noreferrer" target="_blank">Prostobox ↗</a><a href="https://www.pochtoy.com/ru/p/neyroseti-sales-2026" rel="noopener noreferrer" target="_blank">Pochtoy.com ↗</a></div></article><article class="article-card"><a class="article-main" href="https://prostobox.com/p/sales-autlety-ssha" rel="noopener noreferrer" target="_blank"><div class="article-cover"><img alt="Скидки на скидки: Черная пятница в американских аутлетах" decoding="async" height="419" loading="lazy" src="portfolio-assets/5ef5ad311d4379d61c75.webp" width="560"/></div><h3>Скидки на скидки: Черная пятница в американских аутлетах</h3></a><div class="article-links"><a href="https://prostobox.com/p/sales-autlety-ssha" rel="noopener noreferrer" target="_blank">Prostobox ↗</a><a href="https://www.pochtoy.com/ru/p/sales-autlety-ssha" rel="noopener noreferrer" target="_blank">Pochtoy.com ↗</a></div></article><article class="article-card"><a class="article-main" href="https://prostobox.com/p/sales-vygoda-ssha-pb" rel="noopener noreferrer" target="_blank"><div class="article-cover"><img alt="Levi's, Nike, Michael Kors: сравниваем цены на товары в США и РФ" decoding="async" height="319" loading="lazy" src="portfolio-assets/b3c7a9f1f1cc3c9bf714.webp" width="560"/></div><h3>Levi's, Nike, Michael Kors: сравниваем цены на товары в США и РФ</h3></a><div class="article-links"><a href="https://prostobox.com/p/sales-vygoda-ssha-pb" rel="noopener noreferrer" target="_blank">Prostobox ↗</a><a href="https://www.pochtoy.com/ru/p/sales-vygoda-ssha" rel="noopener noreferrer" target="_blank">Pochtoy.com ↗</a></div></article><article class="article-card"><a class="article-main" href="https://prostobox.com/p/sales-kultovye-veschi-ssha" rel="noopener noreferrer" target="_blank"><div class="article-cover"><img alt="10 брендовых вещей, которые нельзя пропустить в Черную пятницу" decoding="async" height="325" loading="lazy" src="portfolio-assets/440f4179b4d3ac7a93c6.webp" width="560"/></div><h3>10 брендовых вещей, которые нельзя пропустить в Черную пятницу</h3></a><div class="article-links"><a href="https://prostobox.com/p/sales-kultovye-veschi-ssha" rel="noopener noreferrer" target="_blank">Prostobox ↗</a><a href="https://www.pochtoy.com/ru/p/sales-kultovye-veschi-ssha" rel="noopener noreferrer" target="_blank">Pochtoy.com ↗</a></div></article><article class="article-card"><a class="article-main" href="https://prostobox.com/p/sales-brendy-ssha" rel="noopener noreferrer" target="_blank"><div class="article-cover"><img alt="Хиты Черной пятницы: 10 культовых американских брендов" decoding="async" height="414" loading="lazy" src="portfolio-assets/917b2b250485879cc0bb.webp" width="560"/></div><h3>Хиты Черной пятницы: 10 культовых американских брендов</h3></a><div class="article-links"><a href="https://prostobox.com/p/sales-brendy-ssha" rel="noopener noreferrer" target="_blank">Prostobox ↗</a><a href="https://www.pochtoy.com/ru/p/sales-brendy-ssha" rel="noopener noreferrer" target="_blank">Pochtoy.com ↗</a></div></article><article class="article-card"><a class="article-main" href="https://prostobox.com/p/brendovye-sumki-ssha" rel="noopener noreferrer" target="_blank"><div class="article-cover"><img alt="Уносите все: топ-12 брендов сумок до $150 в Черную пятницу" decoding="async" height="338" loading="lazy" src="portfolio-assets/7e7d865580ffccb8de9b.webp" width="560"/></div><h3>Уносите все: топ-12 брендов сумок до $150 в Черную пятницу</h3></a><div class="article-links"><a href="https://prostobox.com/p/brendovye-sumki-ssha" rel="noopener noreferrer" target="_blank">Prostobox ↗</a><a href="https://www.pochtoy.com/ru/p/dizaynerskie-sumki-ssha" rel="noopener noreferrer" target="_blank">Pochtoy.com ↗</a></div></article></div>
+</section>
+<section class="case-section section-space" id="channels">
+<div class="section-label">Адаптация под каналы</div>
+<h2>Провела сюжет через рассылки и соцсети</h2>
+<p class="section-intro">В каждой точке контакта сохраняла характер кампании и подбирала подходящую форму подачи. Через тексты, персонажей, оформление и ссылки связывала отдельные материалы с общим спецпроектом.</p>
+<div class="email-layout">
+<figure class="media-card"><button aria-label="Увеличить фрагмент письма Черной пятницы" class="image-open" data-title="Фрагмент email-рассылки Prostobox" type="button"><img alt="Фрагмент письма Prostobox к Черной пятнице" decoding="async" height="1160" loading="lazy" src="portfolio-assets/80a94300b276dc731aaf.png" width="800"/></button><figcaption><div class="brand-title">Email Prostobox</div><p>Фрагмент письма с котом-ковбоем, промокодом, сервисным предложением и товарной витриной.</p></figcaption></figure>
+<div class="email-copy">
+<div class="project-channel-card"><h3>Собрала письмо как продолжение кампании</h3>
+<p>Разработала адаптивную структуру с главным предложением, промокодом, карточками товаров и переходами на материалы. Сохранила стилистику в заголовках, кнопках, палитре и иллюстрациях. Коммерческие условия и цены встроила в последовательную подачу письма.</p>
+</div><div class="project-channel-card"><h3>Подготовила материалы для соцсетей</h3>
+<p>Для Telegram создавала анонсы, подборки магазинов и товаров, сообщения о ранних скидках и переходы к тематическим страницам. Для Instagram и VK адаптировала сюжеты, композиции, обложки и вертикальные форматы.</p>
+</div><div class="project-channel-card"><h3>Связала интерес с дальнейшим действием</h3>
+<p>Из короткой публикации пользователь мог перейти к подробному материалу, предложению магазина или странице сервиса. Для каждого формата продумывала свою точку входа в кампанию и следующий шаг.</p>
+<div class="article-links"><a href="https://t.me/prostoboxme/3282" rel="noopener noreferrer" target="_blank">Анонс спецпроекта ↗</a><a href="https://t.me/prostoboxme/3306" rel="noopener noreferrer" target="_blank">Продолжение кампании ↗</a></div>
+</div></div>
+</div>
+</section>
+<p class="bottom-link"><a href="#top">Вернуться к началу ↑</a></p>
+</main>
+<dialog aria-labelledby="preview-title" class="preview" id="media-preview"><div class="preview-head"><strong id="preview-title"></strong><button class="preview-close" type="button">Закрыть</button></div><div class="preview-stage"><img alt="" id="preview-image"/></div></dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('media-preview');
+  const preview = document.getElementById('preview-image');
+  const title = document.getElementById('preview-title');
+  document.querySelectorAll('.image-open').forEach(button => {
+    button.addEventListener('click', () => {
+      const image = button.querySelector('img');
+      preview.src = image.src;
+      preview.alt = image.alt;
+      title.textContent = button.dataset.title;
+      dialog.showModal();
+      dialog.querySelector('.preview-stage').scrollTo(0, 0);
+    });
+  });
+  dialog.querySelector('.preview-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
+</script>
+<script data-portfolio-global-menu="height">(()=>{const menu=document.querySelector('.pf-global-menu');function update(){document.documentElement.style.setProperty('--pf-bar-height',Math.ceil(menu.getBoundingClientRect().height)+'px')}update();if(window.ResizeObserver)new ResizeObserver(update).observe(menu);else addEventListener('resize',update);})();</script>
+</body>
+</html>

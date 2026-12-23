@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#110e20" name="theme-color"/>
+<meta content="Пиксельная аркада. Лови посылки, открывай супербонусы и побей свой рекорд." name="description"/>
+<title>Рыжий экспресс Prostobox</title>
+<style>
+:root{color-scheme:dark;--night:#110e20;--panel:#201831;--line:#433353;--cream:#fff0d0;--orange:#ffad5e;--pink:#fa8ab6;--muted:#cab6d6;--mint:#a0f2bf}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 46% 0,#352142 0,transparent 52%),var(--night);color:var(--cream);font-family:system-ui,sans-serif}button{cursor:pointer;font:inherit}button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}main{width:min(1080px,100% - 40px);margin:auto;padding:25px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.brand{display:flex;gap:12px;align-items:center}.mark{flex-shrink:0;width:40px;height:40px;background:#543043;border:1px solid #86546a;display:grid;place-items:center;font-size:23px}.brand strong,.metric strong,.label,.tag{font-family:ui-monospace,monospace}.brand strong{display:block;font-size:17px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:13px}.icon-btn{background:var(--panel);color:var(--cream);border:1px solid var(--line);padding:8px 12px;min-height:40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 246px;gap:17px}.cabinet{min-width:0;background:#1c152c;border:1px solid var(--line);box-shadow:0 10px 0 #0a0813,0 18px 36px #09061180}.scores{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 15px;gap:8px;border-bottom:1px solid #5d4165}.metric:nth-child(2){text-align:center}.metric:last-child{text-align:right}.label{display:block;font-size:12px;color:var(--muted);letter-spacing:.09em}.metric strong{font-size:20px;letter-spacing:.07em}.hearts{color:var(--pink);white-space:nowrap}.screen{position:relative;background:#392547;isolation:isolate;overflow:hidden;touch-action:none}canvas{width:100%;height:auto;display:block;image-rendering:pixelated}.screen:after{content:"";pointer-events:none;position:absolute;z-index:1;inset:0;background:repeating-linear-gradient(transparent 0 3px,#100a1b15 3px 4px)}.overlay{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;background:#20142b62;padding:10px}.overlay[hidden]{display:none}.intro{position:relative;margin-top:-4%;width:min(94%,550px)}.tag{display:inline-block;color:#fff2cf;background:#562f50;border:1px solid #a76282;padding:4px 8px;font-size:12px;letter-spacing:.12em}.intro h1{font-family:ui-monospace,monospace;font-size:clamp(27px,5.15vw,73px);font-weight:1000;line-height:.95;letter-spacing:-.09em;margin:10px 0 12px;color:var(--orange);text-wrap:balance;text-shadow:3px 3px #a74e62,6px 6px #2c1835}.intro p{font-size:clamp(13px,1.8vw,17px);margin:0 0 14px;color:#fff3e3;text-shadow:2px 2px #25152f}.primary{background:var(--orange);color:#261729;border:2px solid #fff2c9;box-shadow:4px 4px 0 #8e475c;padding:9px 20px;font-weight:900;text-transform:uppercase;letter-spacing:.07em}.primary:hover{background:#ffcb80}.primary:active{transform:translate(2px,2px);box-shadow:2px 2px #8e475c}.toast{position:absolute;z-index:1;top:10px;left:50%;transform:translateX(-50%);color:#1e142b;background:var(--mint);padding:5px 9px;font-weight:800;font-size:13px;white-space:nowrap}.toast[hidden]{display:none}.toast.reward{display:grid;gap:3px;top:8%;width:max-content;max-width:88%;padding:8px 14px;text-align:center;white-space:normal;color:var(--cream);background:#241733f5;border:2px solid var(--reward-color);box-shadow:4px 4px 0 #140e26}.toast.reward[hidden]{display:none}.reward-name{font:900 clamp(1.05rem,3vw,1.65rem)/1.05 ui-monospace,monospace;color:var(--reward-color)}.reward-detail{font-size:.8125rem;color:var(--cream)}
+@media(prefers-reduced-motion:no-preference){.toast.reward{animation:reward-pop .28s ease-out}@keyframes reward-pop{0%{transform:translate(-50%,-7px) scale(.88);opacity:.2}65%{transform:translateX(-50%) scale(1.035)}100%{transform:translateX(-50%) scale(1)}}}
+.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px 12px;min-height:54px}.controls div{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}.controls button{min-width:42px;font-weight:750;touch-action:none;padding:4px 10px;min-height:34px}#pause{display:grid;place-items:center}#pause:disabled{opacity:.5}.pause-icon{display:block;width:12px;height:14px;border-inline:4px solid currentColor}.pause-icon.resume{width:0;height:0;border:0;border-block:7px solid transparent;border-left:11px solid currentColor;margin-left:2px}.instructions{margin:0;color:var(--muted);font-size:13px;text-align:center}.aside{min-width:0}.aside h2{margin:0 0 10px;color:var(--orange);font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.06em;text-transform:uppercase}.bonus-list{display:grid;gap:8px}.bonus{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:center;padding:8px;background:var(--panel);border:1px solid var(--line)}.bonus i{height:40px;display:grid;place-items:center;font-size:23px;font-style:normal;background:#3d2c4a}.bonus strong{display:block;font-size:14px}.bonus small{display:block;color:var(--muted);font-size:12px}.aside p{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0 0}.aside b{color:var(--mint)}
+@media(max-width:740px){main{width:calc(100% - 24px);padding-top:12px}.layout{grid-template-columns:1fr;gap:20px}.bonus-list{grid-template-columns:1fr 1fr}.top{margin-bottom:10px}.intro{margin-top:0}.intro h1{font-size:clamp(29px,8vw,58px)}}
+@media(max-width:420px){.intro h1{font-size:clamp(24px,7.5vw,32px);margin:6px 0 8px}.intro p{margin-bottom:7px}.tag{font-size:10px;padding:2px 5px}.primary{padding:5px 12px}.controls{flex-wrap:wrap}.instructions{order:1;width:100%;text-align:left}.controls button{min-height:42px;min-width:50px}.scores{padding:7px 10px}.metric strong{font-size:17px}.label{font-size:10px}}
+</style>
+<style data-portfolio-global-menu="true">
+:root{--pf-bar-height:64px;--pf-nav-ink:#405c7b}
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgb(255 255 255 / .99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:var(--pf-nav-ink);font:14px/1.4 Arial,sans-serif}
+.pf-global-links{max-width:1480px;padding:11px 25px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:5px;list-style:none}
+.pf-global-links li{display:flex;min-width:0;flex:0 1 auto;margin:0;padding:0}
+.pf-global-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 11px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-link .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-link[aria-current="page"] .pf-global-num{color:#5b7eb9}
+.pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-link.pf-global-other .pf-global-num{color:#b29cc2}
+.pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-short{display:none}
+.pf-global-menu~.pf-current{padding-top:15px}
+@media(max-width:1250px){.pf-global-links{padding:9px 15px;gap:3px}.pf-global-link{padding:8px;font-size:12px;gap:5px}.pf-global-num{display:none!important}}
+@media(max-width:1000px){.pf-global-links{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 12px;gap:3px}.pf-global-links li{display:block}.pf-global-link{height:100%;font-size:11px;white-space:normal;text-align:center;line-height:1.3;padding:7px 5px}.pf-global-long{display:none}.pf-global-short{display:inline}}
+@media(max-width:700px){.pf-global-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:4px}.pf-global-link{min-height:32px;font-size:12px;padding:7px 6px}.pf-global-menu{box-shadow:0 4px 13px #20314c08}.pf-global-menu~.pf-current{padding-top:12px}}
+@media(max-width:380px){.pf-global-link{font-size:11px}}
+@media print{.pf-global-menu{display:none!important}}
+</style></head>
+<body><nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="../index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a aria-current="page" class="pf-global-link" href="../%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="../email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a class="pf-global-link" href="../smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="../seo-organic-growth-v3.html" title="SEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO</span><span class="pf-global-short">SEO</span></a></li><li><a class="pf-global-link" href="../SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a class="pf-global-link pf-global-other" href="../nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a class="pf-global-link pf-global-other" href="../Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li></ul></nav><main>
+<header class="top"><div class="brand"><span aria-hidden="true" class="mark">🐾</span><div><strong>Рыжий экспресс Prostobox</strong><small>Пиксельная аркада</small></div></div><button aria-pressed="false" class="icon-btn" id="sound">Звук выкл.</button></header>
+<div class="layout"><section aria-label="Игровой автомат" class="cabinet">
+<div class="scores"><div class="metric"><span class="label">СЧЕТ</span><strong id="score">00000</strong></div><div class="metric"><span class="label">РЕКОРД</span><strong id="record">00000</strong></div><div class="metric"><span class="label">ЖИЗНИ</span><strong class="hearts" id="lives">♥ ♥ ♥</strong></div></div>
+<div class="screen" id="screen"><canvas aria-label="Рыжий кот на крыше под падающими посылками" height="320" id="game" width="480"></canvas><div class="toast" hidden="" id="toast" role="status"></div><div class="overlay" id="overlay"><div class="intro"><span class="tag" id="tag">НОЧНАЯ ДОСТАВКА</span><h1 id="title">Рыжий экспресс Prostobox</h1><p id="subtitle">Лови посылки. Распаковывай супербонусы.</p><button class="primary" id="start">Играть</button></div></div></div>
+<div class="controls"><div><button aria-label="Двигаться влево" class="icon-btn" id="left">◀</button><button aria-label="Двигаться вправо" class="icon-btn" id="right">▶</button></div><p class="instructions">Управляй котом клавишами по стрелкам или веди его мышкой</p><button aria-label="Пауза" class="icon-btn" id="pause" title="Пауза"><span aria-hidden="true" class="pause-icon"></span></button></div>
+</section>
+<aside class="aside"><h2>Супербонусы</h2><div class="bonus-list">
+<div class="bonus"><i aria-hidden="true">👟</i><div><strong>Nike</strong><small>Турбобег на 9 сек.</small></div></div>
+<div class="bonus"><i aria-hidden="true">👖</i><div><strong>Levi’s</strong><small>Щит от одного промаха</small></div></div>
+<div class="bonus"><i aria-hidden="true">📱</i><div><strong>iPhone</strong><small>Замедляет падение</small></div></div>
+<div class="bonus"><i aria-hidden="true">🎧</i><div><strong>AirPods</strong><small>Двойные очки</small></div></div>
+<div class="bonus"><i aria-hidden="true">🕶️</i><div><strong>Ray-Ban</strong><small>Магнит для посылок на 8 сек.</small></div></div>
+<div class="bonus"><i aria-hidden="true">🫙</i><div><strong>Банка iHerb</strong><small>Возвращает одну жизнь</small></div></div>
+</div><p><b>Сияющая коробка</b> прячет товар. Поймай коробку, а затем и сам бонус.</p></aside>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const g=$('game').getContext('2d');
+const W=480,H=320,ground=282,catchY=249;
+const bonuses=[
+ {name:'Nike',icon:'👟',color:'#fabd72',effect:'Турбобег на 9 сек.'},
+ {name:'Levi’s',icon:'👖',color:'#99b8ff',effect:'Щит от одного промаха'},
+ {name:'iPhone',icon:'📱',color:'#b9f3ee',effect:'Медленное падение на 8 сек.'},
+ {name:'AirPods',icon:'🎧',color:'#ff9bc8',effect:'Двойные очки на 10 сек.'},
+ {name:'Ray-Ban',icon:'🕶️',color:'#fff19a',effect:'Магнит для посылок на 8 сек.'},
+ {name:'Банка iHerb',icon:'🫙',color:'#a0f2bf',effect:'+1 жизнь'}
+];
+const cat=[
+ '  OO                OO  ',
+ ' OooO              OooO ',
+ ' OopoO            OopoO ',
+ ' OopooOOOOOOOOOOOOoopoO ',
+ ' OooooooRRooooRRooooooO ',
+ 'OoooooooRRooooRRoooooooO',
+ 'OoooooRooooooooooRoooooO',
+ 'OooooooWoooooooWoooooooO',
+ 'OoooooWKWoooooWKWooooooO',
+ ' OooooWKWWoooWWKWoooooO ',
+ ' OooRooWWWWPWWWWooRooO  ',
+ '  OooooWWWWKWWWWooooO   ',
+ '   OooooWWWWWWWooooO    ',
+ '    OOOooWWWWWooOOO     ',
+ '    OoooowwwwwooooO     ',
+ '   OooooowwwwwoooooO    ',
+ '   OooooowwwwwoooooO    ',
+ '  OooOOooowwwooOOoooO   ',
+ '  OwwOOooooooooOOwwO    ',
+ '   OO OOO   OOO  OO     '
+];
+const palette={O:'#3c2041',o:'#fa944f',R:'#bd543f',p:'#ef89a0',P:'#d76d87',W:'#fff0ca',w:'#ffd18c',K:'#2a1737'};
+const sky=document.createElement('canvas'); sky.width=W;sky.height=H;
+let ctx=sky.getContext('2d');
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
+function makeScenery(){
+ const bands=['#302040','#392347','#472950','#543152','#633853','#734056','#83495a','#985461','#ab5f66','#bd6d70'];
+ bands.forEach((color,i)=>rect(0,i*28,W,28,color));
+ let seed=138;
+ const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+ for(let i=0;i<64;i++){
+  const x=rand()*W,y=rand()*192;
+  rect(x,y,i%8===0?3:1,i%8===0?2:1,i%3===0?'#f9b782':'#a86e9d');
+ }
+ for(let y=-35;y<=35;y++){
+  const half=Math.floor(Math.sqrt(35*35-y*y));
+  rect(387-half,78+y,2*half,1,y<7?'#ffd598':y%7<3?'#ec9e83':'#ffc490');
+ }
+ for(const [x,y,w] of [[20,110,82],[102,65,46],[348,105,100],[290,146,70],[75,150,57]]){
+  rect(x,y,w,3,'#b66b7b');rect(x+12,y-3,w-28,3,'#b66b7b');rect(x+18,y+3,w-25,2,'#945471');
+ }
+ for(let layer=0;layer<2;layer++){
+  let x=-4;
+  while(x<W){
+   const w=16+Math.floor(rand()*27), y=(layer?205:173)+Math.floor(rand()*54);
+   const color=layer?'#32213e':'#68405e';
+   rect(x,y,w,H-y,color);
+   rect(x+5,y-4,w-10,4,color);
+   if(rand()>.65){rect(x+w-9,y-16,2,12,color);rect(x+w-12,y-13,8,1,color);}
+   for(let wx=x+5;wx<x+w-3;wx+=8)for(let wy=y+8;wy<280;wy+=10){
+    if(rand()<.55)rect(wx,wy,3,4,layer?(rand()>.55?'#f4a770':'#664064'):'#9a596d');
+   }
+   x+=w+3;
+  }
+ }
+ rect(0,ground,W,38,'#21182e');rect(0,ground,W,3,'#ffb37a');rect(0,ground+3,W,5,'#87526e');rect(0,ground+8,W,2,'#4c3457');
+ for(let x=-9;x<W;x+=31){rect(x,298,28,2,'#513852');rect(x+12,313,28,2,'#513852');}
+}
+makeScenery();ctx=g;
+function catSprite(x,y,dir,walk,t,glasses){
+ const scale=2,bob=walk?Math.floor(t*12)%2:0;
+ const tail=[[0,18,8,4],[0,14,5,6],[-3,10,6,6],[-4,8,5,4]];
+ ctx.save();ctx.translate(Math.round(x),Math.round(y)+bob);ctx.scale(dir,1);
+ const tilt=walk?Math.floor(t*9)%2:0;
+ for(const [dx,dy,w,h] of tail){rect(-30+dx,-26+dy+tilt,w*2,h*2,palette.O);rect(-29+dx,-25+dy+tilt,w*2-2,h*2-2,palette.o);}
+ for(let i=0;i<cat.length;i++)for(let j=0;j<cat[i].length;j++){
+  const color=palette[cat[i][j]];if(color)rect(-24+j*scale,i*scale-38,scale,scale,color);
+ }
+ if(glasses){
+  rect(-15,-24,30,3,'#ffdd86');
+  for(const lens of [-14,3]){
+   rect(lens,-24,11,8,'#28182d');
+   rect(lens+1,-23,3,2,'#a98ec8');
+  }
+ }
+ ctx.restore();
+}
+function parcel(x,y,rare,t){
+ const side=rare?'#a24e90':'#8e4c50',top=rare?'#f889be':'#efaa69',face=rare?'#cf63a0':'#cd7b55',tape=rare?'#fff0a7':'#ffe1a0';
+ if(rare){const r=16+Math.floor(t*8)%4;ctx.strokeStyle='#ffd68485';ctx.strokeRect(Math.round(x-r),Math.round(y-r),2*r,2*r);}
+ rect(x-13,y-11,26,23,'#382339');rect(x-11,y-9,22,7,top);rect(x-11,y-2,22,12,face);rect(x+7,y-2,4,12,side);
+ rect(x-2,y-9,5,12,tape);rect(x-8,y+4,5,3,rare?'#ffe79a':'#914e51');
+}
+let record=0;
+try{record=Number(localStorage.getItem('ryzhiy-record'))||0;}catch{}
+let state='ready',score=0,lives=3,time=0,spawnIn=.3,count=0,previousDrop=W/2,shield=false,turbo=0,slow=0,double=0,magnet=0,combo=0,toastUntil=0,hitUntil=0;
+let muted=true,audio=null,direction=1,x=W/2,target=null,drag=null,last=0,itemList=[],particles=[],celebration=null;
+const keys=new Set(),held=new Set();
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const confettiColors=['#fff0ca','#ffad5e','#fa8ab6','#a0f2bf','#a7b3fe'];
+const pad=n=>String(n).padStart(5,'0');
+function hud(){
+ $('score').textContent=pad(score);$('record').textContent=pad(record);
+ $('lives').textContent='♥ '.repeat(lives)+'♡ '.repeat(3-lives);
+ $('lives').setAttribute('aria-label',lives+' из 3 жизней');
+}
+function points(n){
+ score+=n;
+ if(score>record){record=score;try{localStorage.setItem('ryzhiy-record',String(record));}catch{}}
+ hud();
+}
+function sound(notes){
+ if(muted||!audio)return;
+ for(const [i,hz] of notes.entries()){
+  const at=audio.currentTime+i*.065,o=audio.createOscillator(),a=audio.createGain();
+  o.type='square';o.frequency.value=hz;a.gain.setValueAtTime(.035,at);a.gain.exponentialRampToValueAtTime(.001,at+.095);
+  o.connect(a);a.connect(audio.destination);o.start(at);o.stop(at+.1);
+ }
+}
+function show(message){
+ const toast=$('toast');
+ if(!toast.hidden&&toast.classList.contains('reward'))return;
+ toast.classList.remove('reward');toast.textContent=message;toast.hidden=false;toastUntil=time+2.5;
+}
+function celebrate(item,bonus,detail){
+ const toast=$('toast'),name=document.createElement('strong'),effect=document.createElement('span');
+ name.className='reward-name';name.textContent=bonus.icon+' '+bonus.name;
+ effect.className='reward-detail';effect.textContent=detail;
+ toast.replaceChildren(name,effect);toast.style.setProperty('--reward-color',bonus.color);
+ toast.classList.add('reward');toast.hidden=false;toastUntil=time+2.5;
+ if(reducedMotion.matches)return;
+ celebration={x:item.x,y:item.y,color:bonus.color,started:time};
+ for(let i=0;i<48;i++){
+  const angle=Math.random()*Math.PI*2,speed=45+Math.random()*145;
+  particles.push({
+   x:item.x,y:item.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-95,
+   life:.65+Math.random()*.65,color:i%3===0?bonus.color:confettiColors[i%confettiColors.length],
+   width:i%3===0?7:4,height:i%2===0?3:5
+  });
+ }
+}
+function drawCelebration(){
+ if(!celebration)return;
+ const {x,y,color,started}=celebration,progress=(time-started)/.48;
+ if(progress>=1){celebration=null;return;}
+ ctx.save();ctx.globalAlpha=1-progress;ctx.strokeStyle=color;ctx.lineWidth=2;
+ const radius=12+progress*57;
+ ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.stroke();
+ for(let i=0;i<12;i++){
+  const angle=i*Math.PI/6,c=Math.cos(angle),s=Math.sin(angle);
+  ctx.beginPath();ctx.moveTo(x+c*(radius+5),y+s*(radius+5));
+  ctx.lineTo(x+c*(radius+16),y+s*(radius+16));ctx.stroke();
+ }
+ ctx.restore();
+}
+function burst(px,py,color){
+ for(let i=0;i<12;i++)particles.push({x:px,y:py,vx:(Math.random()-.5)*100,vy:-20-Math.random()*90,life:.3+Math.random()*.35,color});
+}
+function modal(mode){
+ state=mode;$('overlay').hidden=mode==='play';
+ const pauseButton=$('pause'),pauseLabel=mode==='pause'?'Продолжить':'Пауза';
+ pauseButton.setAttribute('aria-label',pauseLabel);
+ pauseButton.title=pauseLabel;
+ pauseButton.firstElementChild.classList.toggle('resume',mode==='pause');
+ pauseButton.disabled=mode==='ready'||mode==='over';
+ if(mode==='pause'){
+  $('tag').textContent='Рыжий экспресс Prostobox';$('title').textContent='Пауза';$('subtitle').textContent='Посылки подождут.';$('start').textContent='Продолжить';
+ }
+ if(mode==='over'){
+  $('tag').textContent='СМЕНА ОКОНЧЕНА';$('title').textContent='Мяу!';$('subtitle').textContent='Счет: '+score+' · Рекорд: '+record;$('start').textContent='Еще раз';
+ }
+ if(mode==='over')$('start').focus();
+}
+function activate(){
+ if(state==='play')return;
+ if(state!=='pause'){
+  score=0;lives=3;time=0;spawnIn=.25;count=0;previousDrop=W/2;shield=false;turbo=0;slow=0;double=0;magnet=0;combo=0;hitUntil=0;
+  x=W/2;direction=1;target=null;drag=null;itemList=[];particles=[];celebration=null;$('toast').hidden=true;hud();sound([330,440,660]);
+ }
+ modal('play');
+ $('start').blur();
+}
+function togglePause(){
+ if(state==='play'){keys.clear();held.clear();drag=null;target=null;modal('pause');}
+ else if(state==='pause')activate();
+}
+function spawn(){
+ count++;
+ const rare=count===3||count%6===0;
+ const reach=235*Math.max(.49,1.38-time*.013);
+ const min=Math.max(27,previousDrop-reach),max=Math.min(W-27,previousDrop+reach);
+ previousDrop=min+Math.random()*(max-min);
+ itemList.push({x:previousDrop,y:-20,v:85+Math.min(time*.95,100),rare,kind:-1,bonus:count===3?0:Math.floor(count/6)%bonuses.length});
+}
+function collect(item){
+ if(item.kind<0){
+  combo++;
+  points((item.rare?25:10)*(double>time?2:1));
+  burst(item.x,item.y,item.rare?'#ffe398':'#f7ad76');sound(item.rare?[392,587,784]:[440,660]);
+  if(item.rare){
+   const kind=item.bonus;
+   itemList.push({x:Math.max(25,Math.min(W-25,item.x+(item.x<W/2?37:-37))),y:item.y-73,v:61,kind});
+   show(bonuses[kind].name+' в воздухе. Лови!');
+  }else if(combo%5===0)show('Серия: '+combo+' посылок!');
+  return;
+ }
+ points(50*(double>time?2:1));
+ switch(item.kind){
+  case 0:turbo=time+9;break;
+  case 1:shield=true;break;
+  case 2:slow=time+8;break;
+  case 3:double=time+10;break;
+  case 4:magnet=time+8;break;
+  case 5:if(lives<3)lives++;else points(50);break;
+ }
+ const bonus=bonuses[item.kind];
+ hud();celebrate(item,bonus,item.kind===5&&item.full?'+50 очков':bonus.effect);
+ sound([523,659,784,1047,1319]);
+}
+function update(dt){
+ time+=dt;spawnIn-=dt;
+ if(spawnIn<=0){spawn();spawnIn=Math.max(.49,1.38-time*.013);}
+ if(time>=toastUntil)$('toast').hidden=true;
+ const left=keys.has('ArrowLeft')||keys.has('KeyA')||held.has('left'),right=keys.has('ArrowRight')||keys.has('KeyD')||held.has('right');
+ let move=Number(right)-Number(left);
+ if(move)target=null;
+ const speed=turbo>time?365:240;
+ if(target!==null){const range=target-x;move=Math.sign(range);x+=move*Math.min(Math.abs(range),speed*dt);}
+ else x+=move*speed*dt;
+ if(move)direction=move;
+ x=Math.min(W-22,Math.max(22,x));
+ for(let i=itemList.length-1;i>=0;i--){
+  const item=itemList[i],before=item.y;
+  item.y+=item.v*dt*(slow>time?.55:1);
+  const distance=x-item.x;
+  if(magnet>time&&item.kind<0&&item.y>catchY-82&&item.y<catchY+17&&Math.abs(distance)<95){
+   item.x+=Math.sign(distance)*Math.min(Math.abs(distance),185*dt);
+  }
+  if(item.y>=catchY-6&&before<=catchY+17&&Math.abs(item.x-x)<28){
+   itemList.splice(i,1);item.full=lives===3;collect(item);
+  }else if(item.y>ground+9){
+   itemList.splice(i,1);
+   if(item.kind<0){
+    combo=0;burst(item.x,ground,'#df8099');hitUntil=time+.35;
+    if(shield){shield=false;show('Levi’s · щит спас посылку');sound([340,510]);}
+    else {lives--;hud();sound([245,154]);if(!lives){modal('over');break;}}
+   }
+  }
+ }
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=145*dt;p.life-=dt;}
+ particles=particles.filter(p=>p.life>0);
+ return !!move;
+}
+function frame(now){
+ const dt=Math.min(.033,(now-last)/1000);last=now;
+ const walk=state==='play'&&update(dt);
+ ctx.drawImage(sky,0,0);
+ if(state==='ready'){
+  parcel(67,90,true,now/1000);parcel(401,142,false,now/1000);parcel(111,204,false,now/1000);parcel(421,56,true,now/1000);
+ }else{
+  for(const item of itemList){
+   if(item.kind<0)parcel(item.x,item.y,item.rare,time);
+   else{
+    const b=bonuses[item.kind];rect(item.x-13,item.y-13,26,26,'#392445');
+    ctx.strokeStyle=b.color;ctx.strokeRect(Math.round(item.x-13),Math.round(item.y-13),26,26);
+    ctx.font='17px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.icon,item.x,item.y+1);
+   }
+  }
+ }
+ drawCelebration();
+ ctx.fillStyle='#120e236f';ctx.beginPath();ctx.ellipse(x,ground+1,24,4,0,0,Math.PI*2);ctx.fill();
+ if(shield){ctx.strokeStyle='#a3c8ff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,ground-18,29,23,0,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1;}
+ if(turbo>time&&walk){rect(x-direction*37,ground-10,13,2,'#ffba82');rect(x-direction*43,ground-4,11,2,'#e88883');}
+ if(hitUntil<=time||Math.floor(time*18)%2===0)catSprite(x,ground,direction,walk,now/1000,magnet>time);
+ for(const p of particles){ctx.globalAlpha=Math.min(1,p.life*3);rect(p.x,p.y,p.width??3,p.height??3,p.color);}
+ ctx.globalAlpha=1;
+ requestAnimationFrame(frame);
+}
+$('start').addEventListener('click',activate);
+$('pause').addEventListener('click',togglePause);
+$('sound').addEventListener('click',()=>{
+ muted=!muted;
+ if(!muted){try{audio??=new AudioContext();audio.resume().catch(()=>{});}catch{}sound([523,659]);}
+ $('sound').textContent=muted?'Звук выкл.':'Звук вкл.';$('sound').setAttribute('aria-pressed',String(!muted));
+});
+window.addEventListener('keydown',e=>{
+ const movement=['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(e.code);
+ if(movement){e.preventDefault();keys.add(e.code);}
+ if(e.repeat)return;
+ if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();togglePause();}
+ if(e.code==='Enter'&&e.target.tagName!=='BUTTON'&&state!=='play'){e.preventDefault();activate();}
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{keys.clear();held.clear();if(state==='play')togglePause();});
+for(const id of ['left','right']){
+ const button=$(id);
+ button.addEventListener('pointerdown',e=>{if(state!=='play')return;e.preventDefault();button.setPointerCapture(e.pointerId);held.add(id);});
+ button.addEventListener('lostpointercapture',()=>held.delete(id));
+ button.addEventListener('keydown',e=>{if(['Space','Enter'].includes(e.code))held.add(id);});
+ button.addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code))held.delete(id);});
+ button.addEventListener('blur',()=>held.delete(id));
+}
+function aim(e){
+ const r=$('screen').getBoundingClientRect();
+ target=Math.max(22,Math.min(W-22,(e.clientX-r.left)*W/r.width));
+}
+$('screen').addEventListener('pointerdown',e=>{if(state!=='play'||drag!==null)return;drag=e.pointerId;e.currentTarget.setPointerCapture(drag);aim(e);});
+$('screen').addEventListener('pointermove',e=>{if(e.pointerId===drag)aim(e);});
+$('screen').addEventListener('lostpointercapture',e=>{if(e.pointerId===drag)drag=null;});
+hud();modal('ready');requestAnimationFrame(frame);
+</script><script data-portfolio-global-menu="height">(()=>{const menu=document.querySelector('.pf-global-menu');function update(){document.documentElement.style.setProperty('--pf-bar-height',Math.ceil(menu.getBoundingClientRect().height)+'px')}update();if(window.ResizeObserver)new ResizeObserver(update).observe(menu);else addEventListener('resize',update);})();</script></body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>«Покажи, где ты передумал». Как электронный учебник возвращает в урок ход мысли</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Spectral:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1c1d1f;
+      --muted: #5c6066;
+      --border: #e6e4de;
+      --accent: #24473b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    article {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 24px 68px;
+    }
+
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Spectral", Georgia, serif;
+      font-size: clamp(26px, 3.1vw, 34px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .byline {
+      margin: 0 0 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: "Spectral", Georgia, serif;
+      font-size: 21px;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0 0 11px;
+    }
+
+    .box {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 15px;
+      line-height: 1.46;
+    }
+
+    @media print {
+      body { background: #fff; font-size: 10.5pt; line-height: 1.38; }
+      article { max-width: none; padding: 0; }
+      section, .box { break-inside: avoid; }
+    }
+  </style>
+<style>.pf-article-return{max-width:760px;margin:35px auto;padding:20px 24px;border-top:1px solid #dce5f1;display:flex;flex-wrap:wrap;gap:16px;font:13px/1.5 Arial,sans-serif}.pf-article-return a{color:#456b9b;text-underline-offset:4px}@media print{.pf-article-return{display:none}}</style><style data-portfolio-global-menu="true">
+:root{--pf-bar-height:64px;--pf-nav-ink:#405c7b}
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgb(255 255 255 / .99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:var(--pf-nav-ink);font:14px/1.4 Arial,sans-serif}
+.pf-global-links{max-width:1480px;padding:11px 25px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:5px;list-style:none}
+.pf-global-links li{display:flex;min-width:0;flex:0 1 auto;margin:0;padding:0}
+.pf-global-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 11px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-link .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-link[aria-current="page"] .pf-global-num{color:#5b7eb9}
+.pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-link.pf-global-other .pf-global-num{color:#b29cc2}
+.pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-short{display:none}
+.pf-global-menu~.pf-current{padding-top:15px}
+@media(max-width:1250px){.pf-global-links{padding:9px 15px;gap:3px}.pf-global-link{padding:8px;font-size:12px;gap:5px}.pf-global-num{display:none!important}}
+@media(max-width:1000px){.pf-global-links{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 12px;gap:3px}.pf-global-links li{display:block}.pf-global-link{height:100%;font-size:11px;white-space:normal;text-align:center;line-height:1.3;padding:7px 5px}.pf-global-long{display:none}.pf-global-short{display:inline}}
+@media(max-width:700px){.pf-global-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:4px}.pf-global-link{min-height:32px;font-size:12px;padding:7px 6px}.pf-global-menu{box-shadow:0 4px 13px #20314c08}.pf-global-menu~.pf-current{padding-top:12px}}
+@media(max-width:380px){.pf-global-link{font-size:11px}}
+@media print{.pf-global-menu{display:none!important}}
+</style></head>
+<body><nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="../index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a class="pf-global-link" href="../%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="../email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a class="pf-global-link" href="../smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="../seo-organic-growth-v3.html" title="SEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO</span><span class="pf-global-short">SEO</span></a></li><li><a class="pf-global-link" href="../SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a class="pf-global-link pf-global-other" href="../nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a aria-current="page" class="pf-global-link pf-global-other" href="../Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li></ul></nav>
+<article>
+<div class="kicker">Азбука · Электронные учебники · 2014</div>
+<h1>«Покажи, где ты передумал». Как электронный учебник возвращает в урок ход мысли</h1>
+<p class="byline">Татьяна Прудинник. Азбука</p>
+<p class="lead">На проверке учитель видит итог, но почти никогда — точку сомнения. Без нее разговор на уроке часто сводится к разбору ошибок по готовому ключу.</p>
+<section>
+<p>Семиклассник записывает решение, засомневался, смотрит на доску, аккуратно стирает три строчки, смахивает серые катышки и сдает страницу, на которой все выглядит безупречно. В каком месте он остановился, что его убедило и убедило ли вообще, по чистому листу уже не понять.</p>
+<p>В 2014 году, когда в российских школах только начинают массово обкатывать планшеты и электронные учебники, этот вопрос звучит особенно остро. У родителей и учителей есть понятное опасение: дети и дома проводят вечера у экранов, а теперь им предлагают принести планшеты еще и в класс. Если устройство работает как витрина для правильных ответов или как замена бумажной тетради с теми же галочками в журнале, оно только добавляет дистанцию. Но если в книге появляется место для черновика, заметок и истории версий, меняется сам предмет разговора: учитель видит не только финал, но и то, как ученик передумал.</p>
+</section>
+<section>
+<h2>Один ответ — разные маршруты</h2>
+<p>В классе тридцать человек, и у каждого свой темп. Самый заметный во время самостоятельной работы — тот, кто тянет руку и сразу зовет учителя. Рядом может сидеть человек, который аккуратно выводит линейкой поля и ждет, пока до него дойдет очередь. Когда разговор заходит об индивидуальном подходе, у педагога есть все основания умножить объем работы на тридцать и решить, что в будничном расписании это невозможно.</p>
+<p>Автоматическая проверка в электронном учебнике снимает часть рутины, но сама по себе не объясняет, что происходит в голове у ученика. Классический пример — задача про велосипедиста, который едет в гору со скоростью 10 км/ч, а обратно спускается со скоростью 30 км/ч. Навскидку многие называют 20 км/ч. Но за этой цифрой скрываются разные логики: кто-то механически взял среднее арифметическое от вчерашней темы, а кто-то рассуждал о симметрии двух половин пути.</p>
+<div class="box">Если добавить конкретное расстояние — скажем, 30 километров до вершины, — становится видно, что на подъем ушло три часа, на спуск один, а средняя скорость равна 15 км/ч.</div>
+<p>Та же логика работает и в бытовых задачах на проценты вроде скидки и наценки: совпадение итоговой цифры не означает, что ученик понял условие. Для учителя важнее не красный или зеленый маркер, а первая точка, в которой рассуждение свернуло.</p>
+</section>
+<section>
+<h2>Пауза до первого ответа</h2>
+<p>На обычном уроке обсуждение часто задает темп самый быстрый. Пока остальные подбирают слова, у доски уже складывается готовая версия, и тем, кто думает медленнее, остается только согласиться или сказать «я тоже так думаю, только…».</p>
+<p>Короткая заметка рядом с условием задачи меняет порядок событий. Сначала каждый фиксирует свою догадку — пусть даже неполную, с вопросительным знаком у сомнительного слова. Потом начинается общий разговор, и у педагога появляется повод спросить не «почему ты так решил», а «какая строчка в условии заставила тебя выбрать именно это число».</p>
+<p>В этот момент важно, чтобы заметка не превращалась в еще один публичный экзамен. Если ученик знает, что черновик сразу уйдет в общий список, он напишет осторожную формулировку под отметку. Право оставить первую версию у себя или показать ее только выбранному собеседнику снижает цену ошибки.</p>
+</section>
+<section>
+<h2>Среда без зоопарка программ</h2>
+<p>В 2014 году главная проблема школьного цифрового контента — разрозненность. У разных издательств свои оболочки, свои правила навигации и свои способы хранить пометки, поэтому учителю приходится тратить силы не на методику, а на сборку материалов из обрывков.</p>
+<p>В «Азбуке» мы работаем с крупными российскими издательствами — среди них «Просвещение», «Дрофа» и «Вентана-Граф» — и собираем их курсы в единой системе дистрибуции. Вместе с Intel мы создали «Азбука Браузер», первый в России браузер для образования, где заметку к учебному материалу или странице из разрешенного списка можно адресовать всему классу или конкретному ученику.</p>
+<p>Для практики это означает простую вещь: не нужно придумывать обходной сценарий для каждого кабинета. Педагог может оставить короткий вопрос одному человеку, пока остальные продолжают работу, и вернуться к нему на следующем уроке без необходимости заново восстанавливать контекст.</p>
+</section>
+<section>
+<h2>Память через три недели и право на поля</h2>
+<p>Разница между бумагой и заметкой в электронном учебнике особенно заметна не в день решения, а спустя несколько недель. Листок успевает затеряться в рюкзаке, а запись, закрепленная рядом с параграфом, встречает читателя там, где он остановился.</p>
+<p>Из этого вырастает другой формат работы с прошлым материалом: открыть старую задачу, перечитать собственную гипотезу и сформулировать подсказку для самого себя — без спойлеров и дежурного «читай внимательнее». На полях можно поставить закладку на спорном вопросе, чтобы вернуться к нему в понедельник, когда появится время додумать.</p>
+<p>При этом у любопытства взрослых есть предел. Если превратить каждую пометку на полях в обязательный отчет или требовать по три вопроса к каждому параграфу, ученики быстро научатся имитировать формальность. Настоящая ценность заметок — в возможности заглянуть в них по приглашению и в диалоге, где задача перестает быть чужим текстом из учебника.</p>
+<p>Когда на вопрос «откуда эта задача?» можно ответить не номером страницы, а «мы с Леной придумали», электронный учебник перестает быть лишним экраном. Он остается инструментом для разговора — того самого, который обычно не успевает начаться до звонка.</p>
+</section>
+</article>
+<nav aria-label="Вернуться в портфолио" class="pf-article-return"><a href="../Azbuka.html#articles">← К списку статей</a><a href="../index.html#portfolio-catalog">Все разделы портфолио</a></nav><script data-portfolio-global-menu="height">(()=>{const menu=document.querySelector('.pf-global-menu');function update(){document.documentElement.style.setProperty('--pf-bar-height',Math.ceil(menu.getBoundingClientRect().height)+'px')}update();if(window.ResizeObserver)new ResizeObserver(update).observe(menu);else addEventListener('resize',update);})();</script></body>
+</html>

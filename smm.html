@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SMM: AI-автоматизация, Telegram, Instagram</title>
+<style id="portfolio-shared-theme">:root {
+  --bg: #f5f7fb;
+  --ink: #1c2737;
+  --secondary: #66768a;
+  --line: #e4e9f1;
+  --accent: #2f62d8;
+  --pink: #cd4274;
+  --blue: #2f62d8;
+  --green: #087d56;
+  --light: #f7f9fc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 54px; }
+
+.site-header { padding: 32px 0 0; }
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: #516680;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.topline > span:first-child { display: flex; align-items: center; gap: 11px; }
+.topline > span:first-child::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+body > .hero { padding: 20px 0 28px; }
+.hero h1 {
+  max-width: 1160px;
+  margin: 0 0 15px;
+  font-size: clamp(34px, 4vw, 55px);
+  line-height: 1.08;
+  font-weight: 850;
+  letter-spacing: -.05em;
+}
+.hero .dek { max-width: 1020px; margin: 0; color: #607186; font-size: 17px; line-height: 1.6; }
+
+.channel-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.matrix-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 20px #20314c06;
+}
+.matrix-card .matrix-role {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.matrix-card.ai .matrix-role { background: #e7f6f1; color: #087454; }
+.matrix-card.tg .matrix-role { background: #e9efff; color: #2a54b8; }
+.matrix-card.ig .matrix-role { background: #fdeaf1; color: #b53061; }
+.matrix-card strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.matrix-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--secondary);
+}
+
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 30px;
+  background: rgb(245 247 251 / .97);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.portfolio-nav .wrap { display: flex; gap: 10px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+.portfolio-nav a {
+  display: block;
+  flex: none;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #516079;
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.portfolio-nav a:hover { background: #edf2fa; }
+.portfolio-nav a[aria-current="page"] { background: #e7eefc; border-color: #d7e2f8; color: #3158a2; }
+
+.panel { padding-bottom: 60px; }
+.panel[hidden] { display: none !important; }
+.panel, .panel [id] { scroll-margin-top: 90px; }
+.panel-layout { display: block; }
+.prose { min-width: 0; overflow-wrap: anywhere; }
+.prose h2 { margin: 0 0 13px; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.18; letter-spacing: -.035em; font-weight: 800; }
+.prose h3 { margin: 0 0 12px; font-size: 23px; line-height: 1.25; letter-spacing: -.025em; font-weight: 800; }
+.prose h4 { margin: 26px 0 12px; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+.prose p { margin: 0 0 15px; }
+.prose .lead { max-width: 960px; margin-bottom: 18px; color: #52647b; font-size: 17px; line-height: 1.55; font-weight: 600; }
+.prose ul { margin: 0; padding-left: 22px; }
+.prose li + li { margin-top: 13px; }
+
+.stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.stack-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7e2f8;
+  background: #edf3ff;
+  color: #26488d;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.portfolio-case-block {
+  margin-top: 16px;
+  padding: 24px 26px;
+  border: 1px solid #dbe4f3;
+  border-left: 4px solid var(--blue);
+  border-radius: 14px;
+  background: linear-gradient(115deg, #edf4ff, #fff 76%);
+}
+.portfolio-case-block.guardrails {
+  border-color: #d6ebe3;
+  border-left-color: var(--green);
+  background: linear-gradient(115deg, #effaf5, #fff 78%);
+}
+.portfolio-case-block h3 { color: #172d4a; }
+.portfolio-case-block h4:first-of-type { margin-top: 18px; }
+.portfolio-case-block p, .portfolio-case-block li { color: #394b62; font-size: 15px; line-height: 1.6; }
+.portfolio-case-block > :last-child { margin-bottom: 0; }
+.portfolio-case-result { margin-top: 30px; }
+.portfolio-case-result > h3 { margin-bottom: 17px; }
+
+.pipeline-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.pipeline-step {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px #20314c06;
+}
+.pipeline-step .step-num {
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.pipeline-step strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.pipeline-step span {
+  display: block;
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+
+.sources-table-wrap {
+  margin: 16px 0 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.sources-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.sources-table th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #516680;
+  background: #f5f8fd;
+  border-bottom: 1px solid var(--line);
+}
+.sources-table td {
+  padding: 11px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid #eef2f7;
+  color: #394b62;
+}
+.sources-table tr:last-child td { border-bottom: none; }
+.sources-table td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+  width: 34%;
+}
+
+.sources-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.sources-meta-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.sources-meta-card strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 850;
+  color: var(--blue);
+  letter-spacing: -.03em;
+  margin-bottom: 4px;
+}
+.sources-meta-card span {
+  display: block;
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.4;
+}
+
+.mail-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mail-summary.three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mail-intro { color: var(--secondary); font-size: 14px; }
+.mail-brand-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 9px 27px #20314c08;
+}
+.mail-brand-card.pochtoy { --mail-brand: var(--pink); --mail-tint: #fdeaf1; }
+.mail-brand-card.prostobox { --mail-brand: var(--blue); --mail-tint: #e9efff; }
+.mail-brand-card.system { --mail-brand: var(--green); --mail-tint: #e7f6f1; }
+.mail-brand-card::after { content: ""; position: absolute; z-index: -1; right: -60px; top: -105px; width: 280px; height: 280px; border-radius: 50%; background: var(--mail-tint); }
+.prose .mail-brand-card h4 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 19px; line-height: 1.35; font-weight: 850; }
+.mail-brand-card h4::before { content: ""; width: 10px; height: 10px; flex: none; border-radius: 3px; background: var(--mail-brand); }
+.result-growth { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 19px 0 20px; }
+.result-growth > strong { color: #087454; font-size: clamp(34px, 3.3vw, 46px); line-height: 1.1; font-weight: 850; letter-spacing: -.045em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.result-growth > span { color: #53657a; font-size: 14px; line-height: 1.35; font-weight: 650; }
+.result-volume { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 9px; margin: 0 0 17px; }
+.result-volume > strong { font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.result-volume > span { color: var(--secondary); font-size: 13px; line-height: 1.35; }
+.mail-bars { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 8px 9px; color: var(--secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mail-bars strong { text-align: right; white-space: nowrap; }
+.mail-bar-track { overflow: hidden; border-radius: 20px; background: #edf1f6; }
+.mail-bar { height: 7px; border-radius: 20px; background: var(--mail-brand); }
+.mail-bar.old { opacity: .42; }
+.mail-brand-card p { margin: 14px 0 0; font-size: 14px; color: #394b62; }
+.telegram-visits .result-growth { margin-bottom: 10px; }
+.mail-comparison > h4:first-child { margin-top: 0; }
+.estimate-note {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid #e4e9f1;
+  background: #f8fafd;
+  color: #52647b;
+  font-size: 13.5px;
+}
+
+.ig-total { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; margin-top: 20px; padding: 25px 26px; border: 1px solid #d8ece6; border-radius: 20px; background: linear-gradient(125deg, #e9f8f3, #f0f6ff 67%, #f8faff); }
+.ig-total-growth, .ig-total-volume { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.ig-total-growth strong { color: #087454; font-size: 46px; line-height: 1.1; font-weight: 850; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.ig-total-volume strong { font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.ig-total span { color: #53657a; font-size: 14px; line-height: 1.4; }
+.post-grid, .telegram-post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 18px; }
+.post-card, .telegram-post { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.post-card iframe { display: block; width: 100%; height: 500px; border: 0; background: #fff; }
+.post-card iframe:not([src]) { height: 0; }
+.post-caption {
+  padding: 12px 16px 0;
+  font-size: 13px;
+  color: #52647b;
+  line-height: 1.45;
+}
+.post-card > a, .telegram-original { display: block; min-height: 45px; padding: 11px 16px 13px; font-size: 13px; font-weight: 700; }
+.telegram-embed { min-width: 0; max-width: 100%; }
+.telegram-embed iframe { display: block; width: 100%; min-width: 0 !important; max-width: 100%; border: 0; }
+
+@media (max-width: 1050px) {
+  .wrap { padding-right: 24px; padding-left: 24px; }
+  .mail-brand-card { padding: 21px 20px; }
+  .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .channel-matrix, .mail-summary.three-col, .sources-meta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 630px) {
+  .wrap { padding-right: 13px; padding-left: 13px; }
+  .site-header { padding-top: 22px; }
+  .topline { font-size: 10px; gap: 8px; letter-spacing: .08em; }
+  body > .hero { padding-top: 16px; padding-bottom: 23px; }
+  .hero h1 { font-size: clamp(29px, 8vw, 36px); line-height: 1.1; }
+  .hero .dek { font-size: 15px; line-height: 1.55; }
+  .portfolio-nav { margin-bottom: 23px; }
+  .portfolio-nav .wrap { gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+  .portfolio-nav a { padding: 9px 10px; font-size: 13px; }
+  .prose h2 { font-size: 26px; }
+  .prose h3 { font-size: 21px; }
+  .prose .lead { margin-bottom: 16px; font-size: 16px; }
+  .portfolio-case-block { padding: 19px 16px; }
+  .pipeline-strip, .mail-summary, .post-grid, .telegram-post-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .mail-brand-card { padding: 20px 18px; }
+  .result-growth > strong { font-size: clamp(34px, 10vw, 42px); }
+  .result-volume > strong { font-size: 26px; }
+  .ig-total { grid-template-columns: 1fr; gap: 22px; padding: 21px 20px; }
+  .ig-total-growth strong { font-size: 42px; }
+  .post-card iframe { height: 510px; }
+  .panel { padding-bottom: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { background: #fff; }
+  .portfolio-nav, .site-header { display: none; }
+  .panel[hidden] { display: block !important; }
+  .panel-layout { display: block; }
+  .panel { break-before: page; }
+  .wrap { max-width: none; padding: 0 10mm; }
+  .portfolio-case-block, .mail-brand-card, .matrix-card { break-inside: avoid; }
+}
+</style>
+<style data-smm-layout="compact">
+#smm-automation .prose>h2{max-width:960px}
+#smm-automation .prose>.lead{max-width:1030px;font-size:16px;line-height:1.65}
+#smm-automation .pipeline-strip{gap:10px;margin-bottom:22px}
+#smm-automation .pipeline-step{padding:15px;border-radius:13px}
+#smm-automation .smm-context-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+#smm-automation .smm-context-grid .portfolio-case-block{margin:0;padding:21px 23px;border-left:1px solid #dbe4f3;border-top:3px solid #2f62d8;background:#fff}
+#smm-automation .smm-context-grid .portfolio-case-block:last-child{border-top-color:#087d56;background:linear-gradient(145deg,#f0faf5,#fff 75%)}
+#smm-automation .smm-context-grid h3{font-size:20px}
+#smm-automation .smm-workflow>h3{margin-bottom:16px}
+#smm-automation .smm-workflow-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:16px;align-items:start}
+#smm-automation .smm-source-card,#smm-automation .smm-operation-card{min-width:0;padding:22px;border:1px solid #dbe4f3;border-radius:15px;background:#fff}
+#smm-automation .smm-source-card{background:linear-gradient(150deg,#edf4ff,#fff 45%)}
+#smm-automation .smm-source-card h4,#smm-automation .smm-operation-card h4{margin:0 0 12px;font-size:18px;line-height:1.35;color:#172d4a}
+#smm-automation .smm-source-card p,#smm-automation .smm-operation-card p{font-size:14px;line-height:1.65;color:#394b62}
+#smm-automation .smm-source-card>:last-child,#smm-automation .smm-operation-card>:last-child{margin-bottom:0}
+#smm-automation .smm-steps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#smm-automation .smm-operation-card{border-top:3px solid #2f62d8;padding:20px}
+#smm-automation .smm-operation-card:nth-child(2){border-top-color:#cd4274}
+#smm-automation .smm-operation-card:nth-child(3){border-top-color:#087d56}
+#smm-automation .smm-operation-card:nth-child(4){border-top-color:#d99a1a}
+#smm-automation .sources-meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:17px}
+#smm-automation .sources-meta-card{padding:12px 10px}
+#smm-automation .sources-meta-card strong{font-size:26px;white-space:nowrap}
+#smm-automation .sources-meta-card span{font-size:11px;line-height:1.45}
+#smm-automation .smm-source-details{margin:16px 0;border:1px solid #dbe4f3;border-radius:10px;background:#f7faff;overflow:hidden}
+#smm-automation .smm-source-details summary{padding:12px 14px;cursor:pointer;font-size:14px;font-weight:750;color:#3158a2}
+#smm-automation .smm-source-details summary:focus-visible{outline:2px solid #2f62d8;outline-offset:-3px}
+#smm-automation .smm-source-catalogue{padding:0 14px 4px}
+#smm-automation .smm-source-legend{font-size:11px;color:#66768a;margin:0 0 8px}
+#smm-automation .smm-source-item{padding:12px 0;border-top:1px solid #dfe7f2}
+#smm-automation .smm-source-item strong{font-size:13px;line-height:1.4;display:block;margin-bottom:5px}
+#smm-automation .smm-source-item p{font-size:12px;margin:0;color:#66768a}
+#smm-automation .guardrails{padding:0;border:0;background:none;margin-top:28px}
+#smm-automation .guardrails h3{font-size:21px;margin-bottom:16px}
+#smm-automation .guardrails ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+#smm-automation .guardrails li{margin:0;padding:19px 20px;border:1px solid #d6e9e0;border-radius:14px;background:#f1f9f5;font-size:14px;line-height:1.65}
+#smm-automation .guardrails li strong{display:block;color:#226147;margin-bottom:8px}
+#smm-automation .portfolio-case-result{margin-top:28px}
+#smm-automation .mail-summary.three-col{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#smm-automation .mail-brand-card{padding:21px;border-radius:15px}
+#smm-automation .mail-brand-card h4{font-size:17px}
+#smm-automation .result-growth{margin:16px 0}
+#smm-automation .result-growth>strong{font-size:38px}
+#smm-automation .estimate-note{max-width:1060px;font-size:12px;background:transparent;border:0;padding:0;line-height:1.6}
+@media(max-width:1150px){#smm-automation .smm-workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#smm-automation .smm-steps-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){#smm-automation .pipeline-strip{grid-template-columns:repeat(3,minmax(0,1fr))}#smm-automation .guardrails ul{grid-template-columns:minmax(0,1fr)}#smm-automation .mail-summary.three-col{grid-template-columns:minmax(0,1fr)}#smm-automation .smm-source-card,#smm-automation .smm-operation-card{padding:18px}#smm-automation .sources-meta{grid-template-columns:minmax(0,1fr)}#smm-automation .sources-meta-card{display:flex;gap:12px;align-items:center}#smm-automation .sources-meta-card span{font-size:12px}#smm-automation .sources-meta-card strong{min-width:85px;flex-shrink:0;margin:0}}
+@media(max-width:630px){#smm-automation .smm-context-grid,#smm-automation .smm-workflow-grid{grid-template-columns:minmax(0,1fr)}#smm-automation .smm-context-grid{gap:12px;margin-bottom:24px}#smm-automation .pipeline-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#smm-automation .pipeline-step{padding:12px}#smm-automation .smm-context-grid .portfolio-case-block{padding:18px}#smm-automation .result-growth>strong{font-size:36px}}
+</style>
+<style data-section-navigation="three-sections">
+.section-picker-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px 28px;margin-top:28px}
+.section-picker-heading h2{font-size:22px;letter-spacing:-.025em;line-height:1.25;margin:0}
+.section-picker-heading p{font-size:14px;color:#607186;margin:0}
+.channel-matrix{margin-top:15px}
+a.matrix-card{--section-color:#087454;display:flex;flex-direction:column;position:relative;padding:20px 22px;border:1px solid #d8e3ef;border-top:4px solid var(--section-color);border-radius:15px;color:var(--ink);text-decoration:none;transition:box-shadow .16s,border-color .16s,transform .16s}
+a.matrix-card.tg{--section-color:#2f62d8}a.matrix-card.ig{--section-color:#bd3566}
+a.matrix-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #20314c13;border-color:var(--section-color)}
+a.matrix-card[aria-current="page"]{box-shadow:0 0 0 2px var(--section-color);background:#fff}
+.section-number{position:absolute;right:19px;top:16px;color:var(--section-color);font-size:28px;font-weight:850;letter-spacing:-.05em;line-height:1}
+a.matrix-card .matrix-role{align-self:flex-start;max-width:calc(100% - 38px);margin-bottom:13px;font-size:10px}
+a.matrix-card strong{font-size:19px;line-height:1.3;margin-bottom:9px;padding-right:10px}
+a.matrix-card p{line-height:1.55;flex:1}
+.section-card-cta{display:flex;align-items:center;justify-content:space-between;padding-top:15px;margin-top:16px;border-top:1px solid #e4e9f1;font-size:14px;font-weight:800;color:var(--section-color)}
+.portfolio-nav{margin-bottom:30px;padding:11px 0 13px;box-shadow:0 8px 22px #20314c08}
+.portfolio-nav .wrap{display:block;overflow:visible;padding-top:0;padding-bottom:0}
+.section-nav-label{display:flex;justify-content:space-between;gap:14px;color:#53657e;font-size:11px;font-weight:800;letter-spacing:.065em;text-transform:uppercase;margin-bottom:8px}
+#section-position{color:#3158a2;font-variant-numeric:tabular-nums}
+.section-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.portfolio-nav .section-tabs a{display:flex;align-items:center;gap:12px;min-width:0;white-space:normal;background:#fff;border:1px solid #d8e2ef;padding:13px 16px;font-size:16px;color:#38516f;border-radius:10px}
+.tab-index{font-weight:850;font-size:13px;opacity:.6}
+.tab-state{display:none;font-size:10px;margin-left:auto;padding:3px 7px;border:1px solid #ffffff70;border-radius:5px}
+.portfolio-nav .section-tabs a[aria-current="page"]{background:#2f62d8;border-color:#2f62d8;color:#fff;box-shadow:0 4px 12px #2f62d826}
+.portfolio-nav a[aria-current="page"] .tab-state{display:inline-block}
+@media(max-width:1050px){.channel-matrix{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}a.matrix-card{padding:17px}a.matrix-card strong{font-size:17px}.section-picker-heading{display:block}.section-picker-heading p{margin-top:7px}.section-number{font-size:24px;right:13px}.portfolio-nav .section-tabs a{font-size:14px;padding:12px}.tab-state{display:none!important}}
+@media(max-width:700px){.channel-matrix{grid-template-columns:minmax(0,1fr);gap:12px}a.matrix-card{padding:16px 18px}a.matrix-card .matrix-role{margin-bottom:7px}a.matrix-card strong{font-size:18px;margin-bottom:6px}.section-card-cta{padding-top:10px;margin-top:10px}.section-picker-heading{margin-top:22px}.section-picker-heading h2{font-size:21px}.section-tabs{gap:6px}.portfolio-nav .section-tabs a{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 9px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}.tab-index{font-size:10px}.section-nav-label{font-size:10px}.portfolio-nav{padding:9px 0 10px}}
+@media(prefers-reduced-motion:reduce){a.matrix-card{transition:none}a.matrix-card:hover{transform:none}}
+</style>
+<style data-portfolio-shell="style">
+:root{--pf-ink:#223750;--pf-muted:#64778e;--pf-blue:#2f62d8;--pf-line:#dce5f1;--pf-bg:#f5f7fb;--pf-bar-height:65px}
+html{scroll-padding-top:calc(var(--pf-bar-height) + 18px)}
+.pf-sitebar,.pf-sitebar *,.pf-catalog,.pf-catalog *,.pf-pager,.pf-pager *{box-sizing:border-box}
+.pf-sitebar{position:sticky;top:0;z-index:1000;background:rgb(255 255 255 / .98);border-bottom:1px solid var(--pf-line);font:14px/1.4 Arial,sans-serif;color:var(--pf-ink);box-shadow:0 4px 16px #20314c07}
+.pf-bar-inner{max-width:1360px;margin:auto;padding:11px 35px;min-height:64px;display:flex;align-items:center;gap:22px}
+.pf-brand{display:grid;gap:2px;flex:none;color:#263e5d;text-decoration:none;line-height:1.2}.pf-brand strong{font-size:14px;font-weight:750}.pf-brand span{font-size:10px;letter-spacing:.065em;text-transform:uppercase;color:#8190a2}
+.pf-choice{display:flex;align-items:center;gap:10px;min-width:0;flex:1;max-width:470px}.pf-choice label{font-size:11px;color:#75879d;white-space:nowrap}.pf-choice select{font:650 13px/1.4 Arial,sans-serif;display:block;min-width:0;width:100%;height:41px;padding:8px 30px 8px 11px;background:#f4f7fc;border:1px solid #d6e1f1;border-radius:8px;color:#345b93;cursor:pointer}
+.pf-sitebar a:focus-visible,.pf-sitebar select:focus-visible,.pf-catalog a:focus-visible,.pf-pager a:focus-visible{outline:3px solid #2f62d8;outline-offset:3px}
+.pf-all{margin-left:auto;flex:none;color:#526f95;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;padding:8px 0}.pf-bar-next{display:inline-flex;align-items:center;gap:7px;flex:none;padding:8px 11px;background:#e9f0fd;color:#315eaa;border:1px solid #d7e3f7;border-radius:7px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+body>.pf-current{max-width:1360px;margin:0 auto;padding:13px 35px 0;display:flex;justify-content:space-between;gap:15px;font:12px/1.5 Arial,sans-serif;color:#8090a3}
+.pf-current a{color:#6883a5;text-decoration:none}.pf-current strong{font-weight:650;color:#527091}.pf-breadcrumb{display:flex;flex-wrap:wrap;gap:6px}
+.pf-catalog{max-width:1280px;margin:0 auto;padding:0 40px 32px;color:var(--pf-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;scroll-margin-top:80px}
+.pf-catalog-heading{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin:0 0 15px}.pf-catalog h2{margin:0;color:#203853;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:800}.pf-catalog-heading>span{font-size:12px;color:#73849a;white-space:nowrap}.pf-catalog-intro{margin:0 0 19px;font-size:14px;line-height:1.6;color:#64778e;max-width:900px}
+.pf-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pf-card{position:relative;display:flex;align-items:flex-start;gap:12px;min-width:0;min-height:143px;padding:18px 19px 17px;background:#fff;border:1px solid #d9e3f1;border-radius:12px;color:#253e5c;text-decoration:none;box-shadow:0 5px 17px #20314c04;transition:border-color .15s,box-shadow .15s}
+.pf-card:hover{border-color:#7e9fd3;box-shadow:0 8px 24px #20314c0c}.pf-card[aria-current="page"]{border-color:#628ad5;background:#f4f7ff;box-shadow:inset 0 3px 0 #2f62d8}
+.pf-num{font-size:13px;font-weight:850;letter-spacing:.05em;color:#6588ba;line-height:1.6;flex:none}.pf-card-body{min-width:0;flex:1}.pf-card-project{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#8190a3;font-weight:700;margin:0 0 5px}.pf-card h3{margin:0 0 7px;color:#284366;font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:750}.pf-card p{margin:0;font-size:12px;line-height:1.5;color:#6d8098}.pf-card-action{display:block;margin-top:11px;font-size:11px;font-weight:750;color:#426dab}
+.pf-pager{max-width:1280px;padding:35px 40px 45px;margin:0 auto;font-family:Arial,sans-serif;color:var(--pf-ink)}.pf-pager-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#8a98a8;margin:0 0 12px}.pf-pager-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pf-page-link{display:block;border:1px solid #dce5f1;border-radius:12px;background:#fff;padding:19px 21px;text-decoration:none;color:#2a4771}.pf-page-link.pf-next{border-color:#c5d5f0;background:#edf3ff}.pf-page-link small{display:block;font-size:11px;font-weight:650;color:#7a8ca4;margin-bottom:7px}.pf-page-link strong{display:block;font-size:18px;font-weight:750;line-height:1.4}.pf-page-link:hover{border-color:#7497d0}.pf-pager-foot{display:flex;justify-content:space-between;gap:12px;margin-top:17px;font-size:12px}.pf-pager-foot a{color:#6b85a7;text-decoration:none}
+body>.nav,body>.resume-nav,body>.portfolio-nav,body>.case-nav,main>.nav,main>.portfolio-nav{top:var(--pf-bar-height)}
+.pf-article-return{margin:36px 0 0;padding:20px 0;border-top:1px solid #dce5f1;display:flex;flex-wrap:wrap;gap:16px;font:13px/1.5 Arial,sans-serif}.pf-article-return a{color:#456b9b;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.pf-bar-inner{gap:16px;padding-left:25px;padding-right:25px}.pf-choice{max-width:390px}.pf-choice label{display:none}.pf-brand strong{font-size:13px}.pf-bar-next{font-size:11px}.pf-catalog{padding-left:28px;padding-right:28px}.pf-card{padding:16px;gap:9px}.pf-card h3{font-size:16px}}
+@media(max-width:780px){:root{--pf-bar-height:63px}.pf-bar-inner{padding:10px 18px;gap:12px;min-height:62px}.pf-brand{display:none}.pf-choice{max-width:none}.pf-choice select{font-size:12px;height:41px}.pf-all{font-size:11px;margin-left:0}.pf-bar-next{display:none}body>.pf-current{padding:11px 20px 0;font-size:11px}.pf-catalog{padding:0 22px 26px}.pf-catalog h2{font-size:22px}.pf-catalog-heading{align-items:flex-start;gap:10px}.pf-catalog-heading>span{padding-top:4px;font-size:11px}.pf-catalog-intro{font-size:13px}.pf-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-card{min-height:157px;padding:14px;gap:9px}.pf-card h3{font-size:16px}.pf-card-project{font-size:8px}.pf-card p{font-size:11px}.pf-card-action{font-size:11px}.pf-num{font-size:11px}.pf-pager{padding:28px 22px 35px}.pf-page-link{padding:16px}.pf-page-link strong{font-size:16px}}
+@media(max-width:450px){.pf-bar-inner{padding-left:14px;padding-right:14px;gap:10px}.pf-catalog{padding-left:18px;padding-right:18px}.pf-catalog h2{font-size:21px}.pf-catalog-heading{display:block}.pf-catalog-heading>span{display:block;margin-top:4px}.pf-card-grid{grid-template-columns:minmax(0,1fr)}.pf-card{min-height:0;padding:15px 16px;gap:12px}.pf-card h3{font-size:18px;margin-bottom:6px}.pf-card p{font-size:12px}.pf-card-project{font-size:9px}.pf-card-action{margin-top:9px}.pf-num{font-size:12px}.pf-pager{padding-left:18px;padding-right:18px}.pf-pager-grid{grid-template-columns:minmax(0,1fr)}.pf-pager-foot{flex-wrap:wrap;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pf-card{transition:none}}
+@media print{.pf-sitebar,.pf-current,.pf-catalog,.pf-pager,.pf-article-return{display:none!important}}
+</style>
+<style data-portfolio-global-menu="true">
+:root{--pf-bar-height:64px;--pf-nav-ink:#405c7b}
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgb(255 255 255 / .99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:var(--pf-nav-ink);font:14px/1.4 Arial,sans-serif}
+.pf-global-links{max-width:1480px;padding:11px 25px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:5px;list-style:none}
+.pf-global-links li{display:flex;min-width:0;flex:0 1 auto;margin:0;padding:0}
+.pf-global-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 11px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-link .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-link[aria-current="page"] .pf-global-num{color:#5b7eb9}
+.pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-link.pf-global-other .pf-global-num{color:#b29cc2}
+.pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-short{display:none}
+.pf-global-menu~.pf-current{padding-top:15px}
+@media(max-width:1250px){.pf-global-links{padding:9px 15px;gap:3px}.pf-global-link{padding:8px;font-size:12px;gap:5px}.pf-global-num{display:none!important}}
+@media(max-width:1000px){.pf-global-links{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:9px 12px;gap:3px}.pf-global-links li{display:block}.pf-global-link{height:100%;font-size:11px;white-space:normal;text-align:center;line-height:1.3;padding:7px 5px}.pf-global-long{display:none}.pf-global-short{display:inline}}
+@media(max-width:700px){.pf-global-links{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:4px}.pf-global-link{min-height:32px;font-size:12px;padding:7px 6px}.pf-global-menu{box-shadow:0 4px 13px #20314c08}.pf-global-menu~.pf-current{padding-top:12px}}
+@media(max-width:380px){.pf-global-link{font-size:11px}}
+@media print{.pf-global-menu{display:none!important}}
+</style>
+<style data-smm-navigation-update="true">
+a.matrix-card{cursor:pointer;min-width:0;border-width:1px;border-top-width:4px;box-shadow:0 3px 0 #20314c0b;background:#eef7f3}
+a.matrix-card.tg{background:#eef3ff}a.matrix-card.ig{background:#fff0f5}
+a.matrix-card strong{font-size:22px;line-height:1.3}
+a.matrix-card p{font-size:14px;margin-bottom:0;color:#52647b}
+a.matrix-card .section-card-cta{width:100%;min-height:52px;border:0;border-radius:10px;margin-top:20px;padding:12px 15px;background:var(--section-color);color:#fff;font-size:16px;line-height:1.3;gap:12px}
+a.matrix-card .section-card-cta>span{font-size:26px;line-height:1}
+a.matrix-card:hover{box-shadow:0 9px 22px #20314c20;filter:brightness(.98)}
+a.matrix-card:active{transform:translateY(0)}
+a.matrix-card:focus-visible{outline:3px solid var(--section-color);outline-offset:5px}
+a.matrix-card .section-number{font-size:23px;opacity:.65}
+main>.panel{scroll-margin-top:12px}
+#panel-7>.wrap>.panel-layout>.prose>.portfolio-case-result{margin:22px 0 24px}
+.telegram-description-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.telegram-description-grid>.portfolio-case-block{margin:0;border:1px solid #dbe4f3;border-top:3px solid #2f62d8;padding:22px 24px;background:#fff}
+.telegram-description-grid>.portfolio-case-block h3{font-size:21px}
+.telegram-description-grid>[aria-labelledby="p7-how"]{grid-column:1/-1;border:0;background:none;padding:4px 0 0}
+.telegram-description-grid>[aria-labelledby="p7-how"] ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:18px;padding:0}
+.telegram-description-grid>[aria-labelledby="p7-how"] li{margin:0;padding:22px 24px;border:1px solid #dbe4f3;border-radius:14px;background:#fff}
+.telegram-description-grid>[aria-labelledby="p7-how"] li strong{display:block;margin-bottom:8px;color:#172d4a}
+.telegram-examples{margin-top:28px}
+@media(max-width:1050px){a.matrix-card strong{font-size:19px}a.matrix-card .section-card-cta{font-size:14px;padding:11px 12px}}
+@media(max-width:700px){a.matrix-card{padding:18px}a.matrix-card strong{font-size:21px}a.matrix-card .section-card-cta{font-size:16px;margin-top:15px}.telegram-description-grid,.telegram-description-grid>[aria-labelledby="p7-how"] ul{grid-template-columns:minmax(0,1fr);gap:14px}.telegram-description-grid>.portfolio-case-block,.telegram-description-grid>[aria-labelledby="p7-how"] li{padding:19px}.telegram-description-grid>[aria-labelledby="p7-how"]{padding:4px 0 0}}
+</style>
+
+<style data-instagram-layout="true">
+#instagram>.wrap>.panel-layout>.prose>.portfolio-case-result{margin:22px 0 24px}
+.instagram-description-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.instagram-description-grid>.portfolio-case-block{margin:0;border:1px solid #dbe4f3;border-top:3px solid #bd3566;padding:22px 24px;background:#fff}
+.instagram-description-grid>.portfolio-case-block h3{font-size:21px}
+.instagram-description-grid>[aria-labelledby="ig-how"]{grid-column:1/-1;border:0;background:none;padding:4px 0 0}
+.instagram-description-grid>[aria-labelledby="ig-how"] ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:18px;padding:0}
+.instagram-description-grid>[aria-labelledby="ig-how"] li{margin:0;padding:22px 24px;border:1px solid #dbe4f3;border-radius:14px;background:#fff}
+.instagram-description-grid>[aria-labelledby="ig-how"] li strong{display:block;margin-bottom:8px;color:#172d4a}
+.instagram-examples{margin-top:28px}
+@media(max-width:700px){.instagram-description-grid,.instagram-description-grid>[aria-labelledby="ig-how"] ul{grid-template-columns:minmax(0,1fr);gap:14px}.instagram-description-grid>.portfolio-case-block,.instagram-description-grid>[aria-labelledby="ig-how"] li{padding:19px}.instagram-description-grid>[aria-labelledby="ig-how"]{padding:4px 0 0}}
+</style>
+</head>
+<body><nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a class="pf-global-link" href="%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a aria-current="page" class="pf-global-link" href="smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="seo-organic-growth-v3.html" title="SEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO</span><span class="pf-global-short">SEO</span></a></li><li><a class="pf-global-link" href="SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a class="pf-global-link pf-global-other" href="nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a class="pf-global-link pf-global-other" href="Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li></ul></nav><div class="pf-current" data-portfolio-shell="breadcrumb"><div class="pf-breadcrumb"><a href="index.html#portfolio-catalog">Портфолио</a><span>/</span><strong>04 · SMM</strong></div><span>4 из 8</span></div>
+<header class="site-header"><div class="wrap"><div class="topline"><span>Prostobox · Pochtoy.com</span><span>Результаты маркетинга · 2026</span></div></div></header>
+<section class="hero"><div class="wrap">
+<h1>SMM: AI-автоматизация, Telegram, Instagram</h1>
+<p class="dek">Проектирую контент-системы под экономику каналов: сначала вручную нахожу форматы и офферы, которые дают переходы и покупки, затем переношу рабочие правила в AI-конвейер. Разделяю автоматизацию рутины и редакторский контроль там, где решается конверсия.</p>
+<div class="section-picker-heading"><h2>Три направления SMM</h2><p>AI-автоматизация, Telegram и Instagram - процессы и результаты.</p></div><div aria-label="Выбор одного из трех разделов портфолио" class="channel-matrix">
+<a class="matrix-card ai" href="#smm-automation"><span aria-hidden="true" class="section-number">01</span>
+<span class="matrix-role">Присутствие и охваты</span>
+<strong>SMM-пульт (AI-автоматизация)</strong>
+<p>Масштабирование рабочих механик: 112 магазинов и брендов, 58 RSS-источников, дедупликация и пакетное ревью в Telegram-боте.</p>
+<span class="section-card-cta">Перейти к AI-автоматизации<span aria-hidden="true">→</span></span>
+</a>
+<a class="matrix-card tg" href="#panel-7"><span aria-hidden="true" class="section-number">02</span>
+<span class="matrix-role">Тест гипотез и конверсия</span>
+<strong>Telegram (формат → система)</strong>
+<p>На этапе роста вручную нашла рабочие связки офферов и CTA, после чего перенесла логику отбора и подачи в AI-конвейер.</p>
+<span class="section-card-cta">Перейти к Telegram<span aria-hidden="true">→</span></span>
+</a>
+<a class="matrix-card ig" href="#instagram"><span aria-hidden="true" class="section-number">03</span>
+<span class="matrix-role">Реактивация и бренд</span>
+<strong>Instagram (визуальная система)</strong>
+<p>Товарные подборки, шаблоны каруселей и Stories, сквозная интеграция с рассылками и сезонными кампаниями.</p>
+<span class="section-card-cta">Перейти к Instagram<span aria-hidden="true">→</span></span>
+</a>
+</div>
+</div></section>
+
+<main>
+<section aria-label="AI-автоматизация" class="panel" id="smm-automation"><div class="wrap"><div class="panel-layout"><div class="prose">
+<h2 id="smm-heading">SMM-пульт - AI-автоматизация контента для двух брендов</h2>
+<p class="lead">Собрала управляемый конвейер для площадок присутствия и роста охватов: парсинг скидок и акций топ-магазинов, мониторинг 58 RSS-лент, дедупликация, генерация под формат канала, ревью в Telegram-боте и публикация с UTM-контролем.</p>
+<div aria-label="Стек" class="stack-pills">
+<span class="stack-pill">Claude</span>
+<span class="stack-pill">ChatGPT</span>
+<span class="stack-pill">Higgsfield</span>
+<span class="stack-pill">Telegram-бот</span>
+<span class="stack-pill">UTM</span>
+</div>
+<div aria-label="Архитектура конвейера" class="pipeline-strip">
+<div class="pipeline-step"><div class="step-num">01 · Сбор</div><strong>Обходчик источников</strong><span>112 магазинов и брендов + 58 RSS-лент</span></div>
+<div class="pipeline-step"><div class="step-num">02 · Фильтр</div><strong>Дедупликация</strong><span>Приоритет по статистике покупок, снятие дублей</span></div>
+<div class="pipeline-step"><div class="step-num">03 · Ревью</div><strong>Отбор тем</strong><span>Пакетное одобрение под задачи бренда</span></div>
+<div class="pipeline-step"><div class="step-num">04 · Генерация</div><strong>LLM + визуал</strong><span>Claude / ChatGPT + Higgsfield</span></div>
+<div class="pipeline-step"><div class="step-num">05 · Выпуск</div><strong>Бот и UTM</strong><span>Аппрув в Telegram, расписание, трекинг</span></div>
+</div>
+<div class="smm-context-grid"><section aria-labelledby="smm-before" class="portfolio-case-block"><h3 id="smm-before">Что было</h3>
+<p>Регулярное ведение соцсетей для двух брендов требовало постоянного ручного цикла: мониторинг скидок и релизов, проверка фактов и цен, верстка карточек, адаптация под площадки и публикация. При ограниченном ресурсе команды это приводило к просадкам ритма и "тихим окнам".</p>
+</section><section aria-labelledby="smm-channels" class="portfolio-case-block"><h3 id="smm-channels">Что сделала</h3>
+<p><strong>Отработанные вручную форматы и критерии отбора перенесла в SMM-пульт.</strong> Рутину сбора, очистки и черновой сборки передала конвейеру, оставив за собой редакторский отбор, tone of voice и финальный контроль качества в Telegram-боте.</p>
+</section></div>
+<section aria-labelledby="smm-how" class="smm-workflow"><h3 id="smm-how">Как устроен конвейер</h3>
+<div class="smm-workflow-grid"><section aria-labelledby="smm-collection" class="smm-source-card"><h4 id="smm-collection">1. Сбор информации и приоритизация</h4>
+<p>В первую очередь это обходчик скидок, распродаж и акций топ-100 магазинов и брендов по данным статистики заказов и покупок. Дополнительно работает мониторинг новостей, культуры, товаров и покупательских интересов.</p>
+<div aria-label="Конфигурация источников" class="sources-meta">
+<div class="sources-meta-card"><strong>112</strong><span>магазинов и брендов в конфигурации обходчика</span></div>
+<div class="sources-meta-card"><strong>58</strong><span>RSS-источников новостей и трендов в коде</span></div>
+<div class="sources-meta-card"><strong>196 тем</strong><span>в сохраненной подборке (57 - поп-культура, 20 - игрушки и коллекционное)</span></div>
+</div>
+<p><strong>Предметные данные с сайтов магазинов:</strong> товары, цены, скидки и прямые ссылки - среди них Amazon, iHerb, eBay, Nike, adidas, New Balance, Coach, LEGO, Sephora, американские аутлеты и другие.</p>
+<details class="smm-source-details"><summary>Источники по темам</summary><div class="smm-source-catalogue"><p class="smm-source-legend">Темы · Примеры источников</p>
+<div class="smm-source-item"><strong>Кроссовки, дропы, возвращение моделей, коллаборации</strong><p>Sneaker News, Nice Kicks, Hypebeast, Highsnobiety, KicksOnFire, House of Heat, Sneaker Bar Detroit, SneakerFiles</p></div><div class="smm-source-item"><strong>Техника, гаджеты, новые устройства и технологии</strong><p>The Verge, Engadget, 9to5Google, 9to5Mac, MacRumors, TechCrunch, Wired, TechRadar</p></div><div class="smm-source-item"><strong>Мода, одежда, коллекции и тренды</strong><p>Cosmopolitan, Elle, Harper’s Bazaar, Vogue, Glossy, Modern Retail</p></div><div class="smm-source-item"><strong>Игрушки, LEGO, коллекционные вещи и мерч</strong><p>Brickset, The Brothers Brick, The Toy Book, The Pop Insider</p></div><div class="smm-source-item"><strong>Кино, сериалы, игры, комиксы и поп-культура</strong><p>IGN, ComicBook, Collider, Polygon, Kotaku, Variety, Deadline</p></div><div class="smm-source-item"><strong>Красота, уход, здоровье и темы для iHerb</strong><p>Allure, mindbodygreen</p></div><div class="smm-source-item"><strong>Покупательские подборки и обзоры</strong><p>BuzzFeed Shopping, Good Housekeeping</p></div><div class="smm-source-item"><strong>Новости торговли и магазинов</strong><p>Retail Dive</p></div><div class="smm-source-item"><strong>Акции, промокоды и выгодные предложения</strong><p>Slickdeals, DealNews, Ben’s Bargains, Hip2Save, The Krazy Coupon Lady</p></div><div class="smm-source-item"><strong>Сезонные события и подарочные поводы</strong><p>Хэллоуин, Черная пятница, праздники, идеи подарков</p></div></div></details>
+<p>Культурные поводы предусмотрены специально: премьера фильма, анонс игры или выход коллекционной серии становятся темой через интерес аудитории к персонажам, мерчу и коллекционным товарам. Дубли и отработанные поводы отсекаются до генерации.</p>
+</section><div class="smm-steps-grid"><section aria-labelledby="smm-selection" class="smm-operation-card"><h4 id="smm-selection">2. Пакетный отбор инфоповодов</h4>
+<p>Вместо ручного поиска по вкладкам я получаю готовый шорт-лист и утверждаю темы, которые совпадают с календарем акций и позиционированием Prostobox и Pochtoy.com.</p>
+</section><section aria-labelledby="smm-production" class="smm-operation-card"><h4 id="smm-production">3. Адаптация под форматы и связка моделей</h4>
+<p>Связка Claude / ChatGPT и Higgsfield собирает тексты и визуалы по правилам бренда с опорой на исходные цены и ссылки. Для Instagram и VK формируются карусели, для коротких видео тестируются отдельные генеративные инструменты с оценкой качества и себестоимости кадра.</p>
+</section><section aria-labelledby="smm-publishing" class="smm-operation-card"><h4 id="smm-publishing">4. Ревью в Telegram-боте и UTM-учет</h4>
+<p>Черновики приходят в Telegram-бот для аппрува, возврата на доработку или отклонения. Согласованные посты уходят по расписанию с сохранением истории выпусков и UTM-разметкой.</p>
+</section><section aria-labelledby="smm-identity" class="smm-operation-card"><h4 id="smm-identity">5. Креативный контур и единая айдентика</h4>
+<p>Собираю визуальные системы под задачу: иллюстрации, анимацию, карусели, веб-истории и лендинги. Синхронизирую типографику, сетку и интонацию между соцсетями, рассылками и посадочными страницами.</p>
+</section></div></div></section>
+<section aria-labelledby="smm-guardrails" class="portfolio-case-block guardrails"><h3 id="smm-guardrails">Ограничения и контроль качества</h3>
+<ul>
+<li><strong>Никакой автопубликации без человека.</strong> Ни один пост не уходит в эфир без моего аппрува в Telegram-боте - критичные формулировки, офферы и визуалы проходят финальную проверку.</li>
+<li><strong>Факты только из исходника.</strong> Цены, ссылки и детали распродаж подтягиваются из собранных страниц магазинов, чтобы исключить выдуманные скидки и галлюцинации моделей.</li>
+<li><strong>Защита от повторов.</strong> История публикаций и фильтр дедупликации отсекают уже отработанные инфоповоды и неподходящие товары еще до этапа генерации.</li>
+</ul>
+</section>
+<section aria-labelledby="smm-outcome" class="portfolio-case-result"><h3 id="smm-outcome">Оценка эффекта и параметры конвейера</h3>
+<div class="mail-summary three-col">
+<article class="mail-brand-card system">
+<h4>База источников</h4>
+<div class="result-growth"><strong>112 + 58</strong><span>магазинов/брендов и RSS-лент</span></div>
+<div class="result-volume"><strong>196 тем</strong><span>в сохраненной подборке</span></div>
+<p>Топ-магазины по статистике заказов плюс культурные и сезонные поводы.</p>
+</article>
+<article class="mail-brand-card system">
+<h4>Роль автоматизации</h4>
+<div class="result-growth"><strong>≈ 70-80%</strong><span>оценка снятой рутины</span></div>
+<div class="result-volume"><strong>1 точка</strong><span>пакетное ревью в Telegram-боте</span></div>
+<p>Сбор, дедупликация и черновики без ручного копипаста.</p>
+</article>
+<article class="mail-brand-card system">
+<h4>Скорость и экономика</h4>
+<div class="result-growth"><strong>В разы</strong><span>быстрее цикл тестов</span></div>
+<div class="result-volume"><strong>Контроль</strong><span>себестоимости генерации</span></div>
+<p>Проверка связок Claude / ChatGPT + Higgsfield до масштабирования.</p>
+</article>
+</div>
+
+</section>
+</div></div></div></section>
+<section aria-label="Telegram" class="panel" id="panel-7"><div class="wrap"><div class="panel-layout"><div class="prose">
+<h2>Telegram - от формального SMM к системе доверия и продаж</h2>
+<section aria-labelledby="p7-outcome" class="portfolio-case-result"><h3 id="p7-outcome">Результат</h3>
+<div class="mail-comparison telegram-comparison">
+<h4 id="p7-views">Просмотры публикаций</h4>
+<p class="mail-intro">1 апреля - 23 ноября каждого года</p>
+<div class="mail-summary">
+<article class="mail-brand-card prostobox">
+<h4>Prostobox</h4>
+<div class="result-growth"><strong>+73,4%</strong><span>рост просмотров</span></div>
+<div class="result-volume"><strong>615 156</strong><span>просмотров в 2026 году</span></div>
+<div class="mail-bars"><span>2025</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar old" style="width:57.656%"></div></div><strong>354 676</strong><span>2026</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar" style="width:100.000%"></div></div><strong>615 156</strong></div>
+</article><article class="mail-brand-card pochtoy">
+<h4>Pochtoy.com</h4>
+<div class="result-growth"><strong>+72,9%</strong><span>рост просмотров</span></div>
+<div class="result-volume"><strong>538 991</strong><span>просмотров в 2026 году</span></div>
+<div class="mail-bars"><span>2025</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar old" style="width:50.668%"></div></div><strong>311 687</strong><span>2026</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar" style="width:87.619%"></div></div><strong>538 991</strong></div>
+</article>
+
+</div>
+<h4 id="p7-results">Переходы на сайт (1 апреля - 23 ноября)</h4>
+<div aria-labelledby="p7-results" class="mail-summary telegram-visits">
+<article class="mail-brand-card prostobox">
+<h4>Prostobox</h4>
+<div class="result-growth"><strong>×7,4</strong><span>рост переходов на сайт</span></div>
+<div class="result-volume"><strong>≈7 890</strong><span>переходов в 2026 году</span></div>
+<div class="mail-bars"><span>2025</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar old" style="width:13.56%"></div></div><strong>≈1 070</strong><span>2026</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar" style="width:100%"></div></div><strong>≈7 890</strong></div>
+</article><article class="mail-brand-card pochtoy">
+<h4>Pochtoy.com</h4>
+<div class="result-growth"><strong>×18,5</strong><span>рост переходов на сайт</span></div>
+<div class="result-volume"><strong>≈7 220</strong><span>переходов в 2026 году</span></div>
+<div class="mail-bars"><span>2025</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar old" style="width:5.4%"></div></div><strong>≈390</strong><span>2026</span><div aria-hidden="true" class="mail-bar-track"><div class="mail-bar" style="width:100%"></div></div><strong>≈7 220</strong></div>
+</article>
+
+</div>
+</div>
+</section>
+
+<p class="lead">Перестроила Telegram Prostobox и Pochtoy.com из формальной ленты без коммерческого фокуса в канал, который одновременно удерживает эмоциональную связь с брендом и дает максимум поводов перейти на сайт за покупкой. Результат за сопоставимые периоды (1 апреля - 23 ноября, 2025 vs 2026): рост просмотров на <strong>+73,4%</strong> и <strong>+72,9%</strong>, а переходов на сайт - в <strong>7,4 раза</strong> и <strong>18,5 раза</strong>.</p>
+<div class="telegram-description-grid">
+<section aria-labelledby="p7-before" class="portfolio-case-block"><h3 id="p7-before">Что было</h3>
+<p>До пересборки каналы работали формально и не вели к покупке: публикации закрывали сам факт присутствия, но слабо отрабатывали выгоду и мотивацию к клику. За период 1 апреля - 23 ноября 2025 года Prostobox набрал 354 676 просмотров (≈1 070 переходов), Pochtoy.com - 311 687 просмотров (≈390 переходов).</p>
+</section>
+<section aria-labelledby="p7-work" class="portfolio-case-block"><h3 id="p7-work">Что сделала</h3>
+<p>Соединила два слоя - человеческий контакт и коммерческую плотность:</p>
+<ul>
+<li>Сформировала эмоциональную связь с аудиторией: живой тон, понятные сценарии, контекст бренда без канцелярита и "отчетных" постов</li>
+<li>Нарастила плотность выгодных предложений: подборки товаров, акции, экономика доставки, прозрачная выгода и четкие причины перейти на сайт именно сейчас</li>
+<li>Замкнула редакционный цикл на метрики переходов и регулярную сверку реакции аудитории с фактическим поведением</li>
+</ul>
+</section>
+<section aria-labelledby="p7-how" class="portfolio-case-block"><h3 id="p7-how">Этапы: от живых связок к AI-системе</h3>
+<ul>
+<li><strong>Этап 1. Коммерческие и эмоциональные гипотезы вручную.</strong> Проверяла на живой аудитории, какие связки "эмоция + оффер + CTA" дают максимум переходов и отклика, а формальный и неконвертящий контент убирала.</li>
+<li><strong>Этап 2. Перенос логики в AI-конвейер.</strong> Зафиксировала правила отбора тем, баланс выгоды и тональности, структуру подачи и ограничения по фактам, чтобы масштабировать продажи и охваты без потери доверия.</li>
+</ul>
+</section>
+</div>
+<section class="telegram-examples" aria-labelledby="p7-posts"><h4 id="p7-posts">Примеры публикаций</h4>
+<div class="telegram-post-grid">
+<article aria-label="Публикация Prostobox в Telegram" class="telegram-post">
+<div class="telegram-embed"><script async="" data-color="315AC3" data-telegram-post="prostoboxme/3306" data-width="100%" src="https://telegram.org/js/telegram-widget.js?22"></script></div>
+<div class="post-caption">Prostobox · пост №3306 (если виджет заблокирован в браузере, используйте ссылку ниже)</div>
+<a class="telegram-original" href="https://t.me/prostoboxme/3306" rel="noopener noreferrer" target="_blank">Открыть пост в Telegram ↗</a>
+</article>
+<article aria-label="Публикация Prostobox в Telegram" class="telegram-post">
+<div class="telegram-embed"><script async="" data-color="315AC3" data-telegram-post="prostoboxme/3282" data-width="100%" src="https://telegram.org/js/telegram-widget.js?22"></script></div>
+<div class="post-caption">Prostobox · пост №3282 (если виджет заблокирован в браузере, используйте ссылку ниже)</div>
+<a class="telegram-original" href="https://t.me/prostoboxme/3282" rel="noopener noreferrer" target="_blank">Открыть пост в Telegram ↗</a>
+</article>
+<article aria-label="Публикация Pochtoy.com в Telegram" class="telegram-post">
+<div class="telegram-embed"><script async="" data-color="B93667" data-telegram-post="pochtoycom/4702" data-width="100%" src="https://telegram.org/js/telegram-widget.js?22"></script></div>
+<div class="post-caption">Pochtoy.com · пост №4702 (если виджет заблокирован в браузере, используйте ссылку ниже)</div>
+<a class="telegram-original" href="https://t.me/pochtoycom/4702" rel="noopener noreferrer" target="_blank">Открыть пост в Telegram ↗</a>
+</article>
+<article aria-label="Публикация Pochtoy.com в Telegram" class="telegram-post">
+<div class="telegram-embed"><script async="" data-color="B93667" data-telegram-post="pochtoycom/4708" data-width="100%" src="https://telegram.org/js/telegram-widget.js?22"></script></div>
+<div class="post-caption">Pochtoy.com · пост №4708 (если виджет заблокирован в браузере, используйте ссылку ниже)</div>
+<a class="telegram-original" href="https://t.me/pochtoycom/4708" rel="noopener noreferrer" target="_blank">Открыть пост в Telegram ↗</a>
+</article>
+</div>
+</section>
+</div></div></div></section>
+<section aria-label="Instagram" class="panel" id="instagram"><div class="wrap"><div class="panel-layout"><div class="prose">
+<h2>Instagram - от формального присутствия к охватам и спросу</h2>
+<section aria-labelledby="ig-impact" class="portfolio-case-result"><h3 id="ig-impact">Результат</h3>
+<p>За период с 1 октября по 28 ноября 2026 года два аккаунта набрали 101 015 просмотров - совокупный рост в 14,5 раза к предыдущему сравнительному периоду.</p>
+<h4 id="ig-results">Просмотры публикаций</h4>
+<p class="mail-intro">1 октября - 28 ноября 2026 года • сравнение с предыдущим периодом по статистике Instagram</p>
+<div class="mail-summary">
+<article class="mail-brand-card prostobox"><h4>Prostobox</h4><div class="result-growth"><strong>+622,7%</strong><span>рост просмотров</span></div><div class="result-volume"><strong>25 640</strong><span>просмотров за период</span></div><div class="mail-bars"><span>До</span><div class="mail-bar-track"><div class="mail-bar old" style="width:4.71%"></div></div><strong>≈3 548</strong><span>После</span><div class="mail-bar-track"><div class="mail-bar" style="width:34.02%"></div></div><strong>25 640</strong></div><p><a href="https://www.instagram.com/prostoboxme/" rel="noopener noreferrer" target="_blank">@prostoboxme ↗</a></p></article><article class="mail-brand-card pochtoy"><h4>Pochtoy.com</h4><div class="result-growth"><strong>+2 103,9%</strong><span>рост просмотров</span></div><div class="result-volume"><strong>75 375</strong><span>просмотров за период</span></div><div class="mail-bars"><span>До</span><div class="mail-bar-track"><div class="mail-bar old" style="width:4.54%"></div></div><strong>≈3 420</strong><span>После</span><div class="mail-bar-track"><div class="mail-bar" style="width:100%"></div></div><strong>75 375</strong></div><p><a href="https://www.instagram.com/pochtoy.usa/" rel="noopener noreferrer" target="_blank">@pochtoy.usa ↗</a></p></article>
+
+</div>
+<div class="ig-total">
+<div class="ig-total-growth"><strong>×14,5</strong><span>рост просмотров двух аккаунтов к предыдущему сравнительному периоду</span></div>
+<div class="ig-total-volume"><strong>101 015</strong><span>просмотров двух аккаунтов за период</span></div>
+</div>
+</section>
+
+<p class="lead">Пересобрала @prostoboxme и @pochtoy.usa из формальных аккаунтов в точку касания, которая удерживает эмоциональную связь с брендом и дает максимум поводов перейти на сайт за покупкой: за 1 октября - 28 ноября 2026 просмотры выросли в <strong>14,5 раза</strong> (до 101 015), а по отдельным аккаунтам - на <strong>+622,7%</strong> и <strong>+2 103,9%</strong>.</p>
+<div class="instagram-description-grid">
+<section aria-labelledby="ig-task" class="portfolio-case-block"><h3 id="ig-task">Что было</h3>
+<p>Аккаунты простаивали на уровне ≈3,4-3,5 тыс. просмотров за сравнительный период и работали формально: не выстраивали живой контакт с покупающей в США аудиторией и не вели к целевому действию.</p>
+</section>
+<section aria-labelledby="ig-work" class="portfolio-case-block"><h3 id="ig-work">Что сделала</h3>
+<p>Соединила узнаваемый эмоциональный тон с плотной коммерческой логикой и сквозным маркетингом:</p>
+<ul>
+<li>Сместила подачу с общих новостей на выгодные сценарии: подборки брендов, промо, экономию на доставке и ясные причины кликнуть на сайт</li>
+<li>Собрала единую визуальную систему каруселей и Stories под характер каждого бренда, чтобы контент считывался с первого экрана</li>
+<li>Встроила Instagram в общий контур продаж - от рассылок и лендингов до пиковых кампаний</li>
+</ul>
+</section>
+<section aria-labelledby="ig-how" class="portfolio-case-block"><h3 id="ig-how">Ключевые решения</h3>
+<ul>
+<li><strong>Товарный и промо-фокус.</strong> Каждая публикация отрабатывает конкретную выгоду и сценарий покупки, а не просто закрывает сетку.</li>
+<li><strong>Визуальная система.</strong> Шаблоны каруселей и Stories держат баланс эмоций и читаемости без "дизайнерского шума".</li>
+<li><strong>Кампании под пики спроса.</strong> Для Черной пятницы выстроила единую сюжетную и визуальную рамку, синхронизированную с рассылками и лендингами.</li>
+</ul>
+</section>
+</div>
+<section class="instagram-examples" aria-labelledby="ig-posts"><h4 id="ig-posts">Примеры публикаций</h4>
+<div class="post-grid">
+<article class="post-card"><iframe allowfullscreen="" data-src="https://www.instagram.com/p/Dg9_MCTjwvb/embed/" loading="lazy" referrerpolicy="no-referrer" title="Публикация Instagram 1"></iframe><div class="post-caption">Пример публикации №1 (если встроенный плеер не грузится, откройте оригинал)</div><a href="https://www.instagram.com/p/Dg9_MCTjwvb/" rel="noopener noreferrer" target="_blank">Открыть оригинал в Instagram ↗</a></article>
+<article class="post-card"><iframe allowfullscreen="" data-src="https://www.instagram.com/p/DgpKhk4jRkL/embed/" loading="lazy" referrerpolicy="no-referrer" title="Публикация Instagram 2"></iframe><div class="post-caption">Пример публикации №2 (если встроенный плеер не грузится, откройте оригинал)</div><a href="https://www.instagram.com/p/DgpKhk4jRkL/" rel="noopener noreferrer" target="_blank">Открыть оригинал в Instagram ↗</a></article>
+<article class="post-card"><iframe allowfullscreen="" data-src="https://www.instagram.com/p/DgrvUoGHJTw/embed/" loading="lazy" referrerpolicy="no-referrer" title="Публикация Instagram 3"></iframe><div class="post-caption">Пример публикации №3 (если встроенный плеер не грузится, откройте оригинал)</div><a href="https://www.instagram.com/p/DgrvUoGHJTw/" rel="noopener noreferrer" target="_blank">Открыть оригинал в Instagram ↗</a></article>
+<article class="post-card"><iframe allowfullscreen="" data-src="https://www.instagram.com/p/DfrY07fiCuR/embed/" loading="lazy" referrerpolicy="no-referrer" title="Публикация Instagram 4"></iframe><div class="post-caption">Пример публикации №4 (если встроенный плеер не грузится, откройте оригинал)</div><a href="https://www.instagram.com/p/DfrY07fiCuR/" rel="noopener noreferrer" target="_blank">Открыть оригинал в Instagram ↗</a></article>
+</div>
+</section>
+</div></div></div></section>
+</main>
+
+<script>(()=>{const frames=[...document.querySelectorAll('.post-card iframe[data-src]')];if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;observer.unobserve(e.target)}}),{rootMargin:'300px'});frames.forEach(f=>observer.observe(f));}else frames.forEach(f=>f.src=f.dataset.src);})();</script><script data-portfolio-global-menu="height">(()=>{const menu=document.querySelector('.pf-global-menu');function update(){document.documentElement.style.setProperty('--pf-bar-height',Math.ceil(menu.getBoundingClientRect().height)+'px')}update();if(window.ResizeObserver)new ResizeObserver(update).observe(menu);else addEventListener('resize',update);})();</script>
+</body>
+</html>
