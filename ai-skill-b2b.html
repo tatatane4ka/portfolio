@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>AI-скилл для экспертного B2B-контента | Татьяна Прудинник</title>
+<style>
+:root{
+ --paper:#f5f7fb;--white:#fff;--ink:#1c2737;--text:#394b62;--muted:#4f6784;--nav:#536e90;--line:#e4e9f1;
+ --blue:#2f62d8;--blue-light:#f4f8ff;--blue-line:#d5e2f7;
+ --rose:#bf3b70;--rose-light:#fff6fa;--rose-line:#edd8e3;
+ --green:#087e60;--green-light:#f0faf6;--green-line:#d4e9df;
+ --purple:#7352e9;--purple-light:#f7f5ff;--purple-line:#e2dcfb;
+ --amber:#d98700;--amber-light:#fff9ef;--amber-line:#f1e1c9;
+ --shadow:0 8px 22px rgba(28,45,74,.027);--max:1440px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.pf-global-menu{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px rgba(32,49,76,.024);font-family:Arial,sans-serif;color:#405c7b}
+.pf-global-menu ul{display:flex;align-items:center;justify-content:center;gap:5px;list-style:none;margin:0;padding:10px 14px;overflow-x:auto;scrollbar-width:thin}
+.pf-global-menu li{flex:0 0 auto;margin:0;padding:0}
+.pf-global-menu a{display:flex;align-items:center;gap:7px;padding:8px 11px;text-decoration:none;border:1px solid transparent;border-radius:7px;color:var(--nav);font-size:13px;font-weight:650;line-height:1.35;white-space:nowrap}
+.pf-global-menu a .pf-num{color:#8ea1bb;font-size:10px;font-weight:600}
+.pf-global-menu a[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px var(--blue)}
+.pf-global-menu a[aria-current="page"] .pf-num{color:#6688c4}
+.pf-global-menu a.other{background:#faf7fc;color:#795a8d}
+.pf-global-menu a.other .pf-num{color:#af9cbb}
+.pf-global-menu a:hover{background:#f1f5ff;color:#2856a5}
+.breadcrumbs{max-width:var(--max);margin:auto;padding:16px clamp(18px,4vw,54px) 0;font-size:12px;color:#8192aa;line-height:1.5}
+.breadcrumbs .trail{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px}.trail a{text-decoration:none;color:#69819e}.trail a:hover{color:var(--blue)}.trail b{color:#536e90;font-weight:650}
+main{max-width:var(--max);margin:0 auto;padding:28px clamp(18px,4vw,54px) 60px}
+.hero{display:block;padding:0;margin:0;background:none;color:var(--ink)}
+.hero h1{font-size:clamp(34px,4.05vw,64px);font-weight:850;line-height:1.06;letter-spacing:-.057em;margin:0;max-width:1240px;color:var(--ink)}
+.hero p{font-size:19px;font-weight:650;line-height:1.5;color:var(--muted);margin:15px 0 0;max-width:1140px}
+.page-toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.page-toc a{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;background:var(--white);border:1px solid #d9e3f1;color:#405c7b;font-size:13px;font-weight:650;text-decoration:none;box-shadow:0 2px 6px rgba(28,45,74,.03);transition:border-color .15s,color .15s,background .15s}
+.page-toc a:hover{background:var(--blue-light);border-color:var(--blue-line);color:var(--blue)}
+.hero .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.hero-module{--accent:var(--blue);--tint:var(--blue-light);--colorline:var(--blue-line);background:linear-gradient(155deg,var(--tint) 0%,white 64%);border:1px solid var(--colorline);border-top:4px solid var(--accent);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+.hero-module:last-child{--accent:var(--rose);--tint:var(--rose-light);--colorline:var(--rose-line)}
+.hero-module strong{display:block;color:#172d4a;font-size:25px;line-height:1.24;font-weight:800;letter-spacing:-.035em;margin:0 0 9px}
+.hero-module span{display:block;font-size:15px;line-height:1.6;color:var(--text)}
+.hero-module a{display:block;text-decoration:none}.hero-module a:hover strong{color:var(--accent)}
+.impact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 0}
+.impact-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.impact-card strong{display:block;font-size:17px;font-weight:800;color:#172d4a;letter-spacing:-.02em;margin:0 0 6px}
+.impact-card p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+section{margin-top:38px}.section-header{margin:0 0 18px;max-width:1190px}.section-header h2{font-size:clamp(24px,2.2vw,31px);font-weight:800;line-height:1.25;letter-spacing:-.035em;margin:0 0 12px;color:var(--ink)}.section-header p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;background:transparent;border:0;border-radius:0}
+.flow-node{--accent:var(--blue);--tint:var(--blue-light);--colorline:var(--blue-line);position:relative;min-width:0;min-height:114px;padding:17px 14px;background:linear-gradient(155deg,var(--tint) 0%,white 70%);border:1px solid var(--colorline);border-top:3px solid var(--accent);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
+.flow-node:nth-child(2){--accent:var(--rose);--tint:var(--rose-light);--colorline:var(--rose-line)}.flow-node:nth-child(3){--accent:var(--purple);--tint:var(--purple-light);--colorline:var(--purple-line)}.flow-node:nth-child(4){--accent:var(--amber);--tint:var(--amber-light);--colorline:var(--amber-line)}.flow-node:nth-child(5){--accent:var(--blue);--tint:var(--blue-light);--colorline:var(--blue-line)}.flow-node:last-child{--accent:var(--green);--tint:var(--green-light);--colorline:var(--green-line)}
+.flow-node:not(:last-child)::after{content:"›";position:absolute;right:-18px;top:calc(50% - 12px);width:21px;height:22px;line-height:18px;z-index:1;text-align:center;background:var(--paper);border-radius:50%;color:#8099c0;font-size:23px;font-weight:700}
+.flow-node strong{font-size:16px;font-weight:800;line-height:1.25;color:#172d4a;letter-spacing:-.02em}.flow-node span{font-size:13px;color:var(--muted);line-height:1.45}
+.note{font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+.module{background:transparent;border:0;border-radius:0;padding:0}
+.module-head{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:0 0 18px}
+.module-head>div:first-child{align-self:center}
+.module-head h2{font-size:clamp(28px,3vw,37px);font-weight:800;line-height:1.15;letter-spacing:-.035em;margin:0 0 9px;color:var(--ink)}
+.module-head p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.summary{background:linear-gradient(155deg,var(--blue-light) 0%,white 70%);border:1px solid var(--blue-line);border-top:4px solid var(--blue);border-radius:16px;padding:20px 22px;font-size:15px;line-height:1.6;color:#263c59;font-weight:650;display:flex;align-items:center}
+.interview .module-head{grid-template-columns:1fr}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.step,.output,.panel,.mode,.question,.loop-unit{
+ --accent:var(--blue);--tint:var(--blue-light);--colorline:var(--blue-line);
+ background:linear-gradient(155deg,var(--tint) 0%,white 65%);border:1px solid var(--colorline);border-top:4px solid var(--accent);border-radius:16px;box-shadow:var(--shadow);
+}
+.step{padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.step h3,.step h4,.panel h3,.panel h4{font-size:22px;line-height:1.22;font-weight:800;letter-spacing:-.025em;color:#172d4a;margin:0 0 3px}
+.step p,.panel p{margin:0;color:var(--text);font-size:15px;line-height:1.6}
+.step ul,.panel ul,.mode ul{padding-left:19px;margin:0;color:var(--text)}
+li{margin:5px 0;padding-left:1px}.step li,.panel li{font-size:15px;line-height:1.55}
+.step .result{border-top:1px solid var(--colorline);padding-top:11px;margin-top:auto;color:var(--accent);font-weight:700;font-size:14px;line-height:1.45}
+.two-col>.step:nth-child(4n+2){--accent:var(--amber);--tint:var(--amber-light);--colorline:var(--amber-line)}
+.two-col>.step:nth-child(4n+3){--accent:var(--rose);--tint:var(--rose-light);--colorline:var(--rose-line)}
+.two-col>.step:nth-child(4n+4){--accent:var(--purple);--tint:var(--purple-light);--colorline:var(--purple-line)}
+.interview .two-col>.step:nth-child(4n+1){--accent:var(--green);--tint:var(--green-light);--colorline:var(--green-line)}
+.subhead{margin:31px 0 16px;font-size:clamp(22px,2vw,27px);font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.intro{color:var(--muted);font-size:16px;margin:0 0 16px;max-width:1170px;line-height:1.6}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mode{padding:18px 20px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.mode h3{font-size:17px;line-height:1.3;letter-spacing:-.02em;color:#263c59;font-weight:800;margin:0 0 8px}
+.mode p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+.loop{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:14px;align-items:stretch}
+.loop-unit{padding:20px 22px;--accent:var(--blue);--tint:var(--blue-light);--colorline:var(--blue-line)}
+.loop-unit h3{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.3;margin:0 0 10px;color:#172d4a}
+.loop-unit p,.loop-unit li{font-size:15px;line-height:1.5;color:var(--text)}
+.loop-unit p{margin:0}.loop-unit.middle{--accent:var(--purple);--tint:var(--purple-light);--colorline:var(--purple-line)}
+.loop-unit.middle ul{padding-left:18px;margin:0}.loop-unit:last-child{--accent:var(--green);--tint:var(--green-light);--colorline:var(--green-line)}
+.return{margin-top:12px;border:1px solid var(--green-line);background:#f0faf6;border-radius:12px;padding:12px 16px;color:#087e60;font-size:14px;font-weight:700;text-align:center}
+.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.question{padding:16px 20px;border:1px solid var(--line);background:var(--white);border-radius:14px}
+.question strong{display:block;font-size:16px;font-weight:800;color:#263c59;margin-bottom:5px}
+.question p{font-size:15px;line-height:1.55;color:var(--text);margin:0}
+.example{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;background:none}
+.conversation,.observations{padding:22px 24px;border-radius:16px;border:1px solid var(--blue-line);background:white;box-shadow:var(--shadow);border-top:4px solid var(--blue)}
+.observations{border-color:var(--green-line);border-top-color:var(--green);background:linear-gradient(155deg,var(--green-light),white 70%)}
+.conversation h3,.observations h3{font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:800;color:#172d4a;margin:0 0 13px}
+.message{padding:13px 15px;background:#f4f7fb;border:1px solid #e6ebf3;border-radius:10px;margin-bottom:9px;font-size:15px;line-height:1.5;color:var(--text)}
+.message:last-child{margin-bottom:0}.message.answer{background:#edf4ff;border-color:#d5e2f7;margin-left:24px}
+.message b{display:block;color:#2856a5;font-size:12px;font-weight:750;margin:0 0 5px}
+.observations ul{margin:0;padding-left:18px;color:var(--text);font-size:15px;line-height:1.6}
+.compare-box{margin-top:16px;border-top:1px solid var(--green-line);padding-top:14px;display:grid;gap:10px}
+.compare-item{padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.55;color:var(--text)}
+.compare-item.bad{background:#fff6fa;border:1px solid var(--rose-line)}
+.compare-item.good{background:#ffffff;border:1px solid var(--green-line)}
+.compare-item b{display:block;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.compare-item.bad b{color:var(--rose)}
+.compare-item.good b{color:var(--green)}
+.dossier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.output{padding:20px 22px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.output strong{display:block;font-size:18px;font-weight:800;line-height:1.25;color:#263c59;letter-spacing:-.024em;margin:0 0 7px}
+.output p{font-size:15px;line-height:1.55;margin:0;color:var(--muted)}
+.formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.format{border:1px solid var(--blue-line);border-radius:7px;background:#fff;padding:8px 12px;color:#405c7b;font-size:14px;font-weight:650}
+.quality{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{padding:22px 24px}.panel h3,.panel h4{margin-bottom:12px}.panel li{margin:7px 0}
+.panel.accent{--accent:var(--green);--tint:var(--green-light);--colorline:var(--green-line)}
+.two-col>.panel:last-child{--accent:var(--rose);--tint:var(--rose-light);--colorline:var(--rose-line)}
+.principle{background:linear-gradient(155deg,var(--rose-light),white 75%);border:1px solid var(--rose-line);border-top:4px solid var(--rose);border-radius:16px;padding:22px 24px;margin-top:16px;color:#263c59;font-weight:650;font-size:17px;line-height:1.6}
+.cta-box{margin-top:16px;background:linear-gradient(155deg,var(--blue-light),white 75%);border:1px solid var(--blue-line);border-top:4px solid var(--blue);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow)}
+.cta-box h3{margin:0 0 6px;font-size:21px;font-weight:800;color:#172d4a;letter-spacing:-.025em}
+.cta-box p{margin:0;color:var(--text);font-size:15px;line-height:1.55;max-width:760px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.cta-btn:hover{background:#244fb5}
+.edit-showcase{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.edit-card{padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:var(--white);box-shadow:var(--shadow)}
+.edit-card.draft{border-color:var(--rose-line);border-top:4px solid var(--rose);background:linear-gradient(155deg,var(--rose-light),white 70%)}
+.edit-card.final{border-color:var(--green-line);border-top:4px solid var(--green);background:linear-gradient(155deg,var(--green-light),white 70%)}
+.edit-card h4{margin:0 0 10px;font-size:17px;font-weight:800;color:#172d4a;letter-spacing:-.02em}
+.edit-card p{margin:0;font-size:15px;line-height:1.6;color:var(--text)}
+.edit-notes{margin-top:12px;padding:16px 20px;border-radius:14px;background:var(--white);border:1px solid var(--line)}
+.edit-notes strong{display:block;font-size:15px;font-weight:800;color:#263c59;margin-bottom:8px}
+.edit-notes ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:var(--text)}
+@media(max-width:800px){.edit-showcase{grid-template-columns:1fr}}
+footer{max-width:var(--max);margin:auto;padding:0 clamp(18px,4vw,54px) 36px;color:#77869c;font-size:13px}.footer-inner{border-top:1px solid #d9e1ed;padding-top:16px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:1100px){.pf-global-menu ul{justify-content:flex-start}.impact{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-node:nth-child(3):after{display:none}}
+@media(max-width:800px){main{padding-top:24px}.hero h1{font-size:clamp(32px,5.4vw,46px)}.hero p{font-size:17px}.module-head{grid-template-columns:1fr;gap:14px}.modes,.dossier{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:1fr}.example{grid-template-columns:1fr}.cta-box{flex-direction:column;align-items:flex-start}}
+@media(max-width:620px){html{scroll-padding-top:68px}body{font-size:15px}.pf-global-menu ul{gap:3px;padding:9px 10px;justify-content:flex-start}.pf-global-menu a{font-size:12px;padding:8px 9px;gap:5px}.breadcrumbs{padding:12px 16px 0;font-size:11px}main{padding:20px 16px 44px}.hero h1{font-size:35px;line-height:1.11;letter-spacing:-.045em}.hero p{font-size:16px;line-height:1.55;margin-top:12px}.page-toc{gap:6px;margin-top:18px}.page-toc a{font-size:12px;padding:6px 12px}.hero .modules{grid-template-columns:1fr;gap:12px;margin-top:21px}.impact{grid-template-columns:1fr;gap:10px}.hero-module{padding:19px 20px}.hero-module strong{font-size:22px}.section-header h2,.module-head h2{font-size:26px}.section-header p,.module-head p,.intro{font-size:15px}section{margin-top:29px}.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flow-node{padding:14px 13px;min-height:100px}.flow-node:nth-child(3):after{display:block}.flow-node:nth-child(2n):after{display:none}.two-col,.modes,.dossier,.quality,.questions{grid-template-columns:1fr;gap:12px}.step,.panel,.summary,.conversation,.observations,.cta-box{padding:18px 19px}.step h3,.step h4,.panel h3{font-size:20px}.mode,.output,.question,.loop-unit{padding:17px 19px}.subhead{font-size:23px;margin-top:25px}.principle{padding:17px 19px;font-size:16px}.footer-inner{flex-direction:column;gap:5px}}
+@media print{body{background:white}.pf-global-menu,.breadcrumbs,.page-toc,.cta-btn{display:none}main{padding:0;max-width:none}.hero h1{font-size:32px}.hero p{font-size:15px}.hero .modules{margin-top:15px}section{margin-top:21px}.step,.output,.panel,.question,.mode,.hero-module,.impact-card,.cta-box{break-inside:avoid;box-shadow:none}footer{padding:0}}
+</style>
+<meta content="noindex" name="robots"/><style data-portfolio-global-menu="expanded-navigation">
+.pf-global-menu,.pf-global-menu *{box-sizing:border-box}
+.pf-global-menu{position:sticky;top:0;z-index:10000;width:100%;margin:0;padding:0;background:rgba(255,255,255,.99);border-bottom:1px solid #d9e3f1;box-shadow:0 4px 15px #20314c06;color:#405c7b;font:14px/1.4 Arial,sans-serif}
+.pf-global-menu .pf-global-links{display:flex;align-items:stretch;justify-content:center;gap:3px;max-width:1720px;padding:10px 16px;margin:0 auto;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.pf-global-menu .pf-global-links li{display:flex;flex:0 0 auto;min-width:0;margin:0;padding:0}
+.pf-global-menu .pf-global-link{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:8px;color:#536e90;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:12px;line-height:1.35;font-weight:650;white-space:nowrap;background:none}
+.pf-global-menu .pf-global-num{color:#9aabc0;font-size:10px;font-weight:700;letter-spacing:.015em}
+.pf-global-menu .pf-global-link:hover{background:#f0f4fb;border-color:#e1e8f3;color:#315eaa}
+.pf-global-menu .pf-global-link[aria-current="page"]{background:#e9f0ff;border-color:#cbdaf5;color:#2856a5;box-shadow:inset 0 -2px 0 #2f62d8}
+.pf-global-menu .pf-global-link.pf-global-other{color:#806497;background:#faf7fd}
+.pf-global-menu .pf-global-link.pf-global-other[aria-current="page"]{background:#f0e7f9;border-color:#d7c4e7;box-shadow:inset 0 -2px 0 #9872b8;color:#714e8d}
+.pf-global-menu .pf-global-link:focus-visible{outline:3px solid #2f62d8;outline-offset:2px}
+.pf-global-menu .pf-global-short{display:none}
+@media(max-width:1500px){.pf-global-menu .pf-global-long{display:none}.pf-global-menu .pf-global-short{display:inline}.pf-global-menu .pf-global-num{display:none!important}}
+@media(max-width:1100px){.pf-global-menu .pf-global-links{display:flex;justify-content:flex-start;padding:8px 12px;gap:4px}.pf-global-menu .pf-global-link{padding:8px 10px;font-size:12px;min-height:34px}.pf-global-menu .pf-global-short{display:inline}}
+@media print{.pf-global-menu{display:none!important}}
+</style></head>
+<body>
+<nav aria-label="Все разделы портфолио" class="pf-global-menu" data-portfolio-global-menu="navigation"><ul class="pf-global-links"><li><a class="pf-global-link" href="index.html" title="Резюме"><span aria-hidden="true" class="pf-global-num">01</span><span class="pf-global-long">Резюме</span><span class="pf-global-short">Резюме</span></a></li><li><a class="pf-global-link" href="content.html" title="Контент и AI-продакшн"><span aria-hidden="true" class="pf-global-num">02</span><span class="pf-global-long">Контент и AI-продакшн</span><span class="pf-global-short">Контент и AI</span></a></li><li><a class="pf-global-link" href="email.html" title="Email-маркетинг"><span aria-hidden="true" class="pf-global-num">03</span><span class="pf-global-long">Email-маркетинг</span><span class="pf-global-short">Email</span></a></li><li><a class="pf-global-link" href="smm.html" title="SMM"><span aria-hidden="true" class="pf-global-num">04</span><span class="pf-global-long">SMM</span><span class="pf-global-short">SMM</span></a></li><li><a class="pf-global-link" href="seo-organic-growth-v3.html" title="SEO, GEO, AEO"><span aria-hidden="true" class="pf-global-num">05</span><span class="pf-global-long">SEO, GEO, AEO</span><span class="pf-global-short">SEO, GEO, AEO</span></a></li><li><a class="pf-global-link" href="SpetsProject.html" title="Спецпроект"><span aria-hidden="true" class="pf-global-num">06</span><span class="pf-global-long">Спецпроект</span><span class="pf-global-short">Спецпроект</span></a></li><li><a class="pf-global-link pf-global-other" href="nasledie-landing.html" title="Nasledie Digital"><span aria-hidden="true" class="pf-global-num">07</span><span class="pf-global-long">Nasledie Digital</span><span class="pf-global-short">Nasledie Digital</span></a></li><li><a class="pf-global-link pf-global-other" href="Azbuka.html" title="Азбука"><span aria-hidden="true" class="pf-global-num">08</span><span class="pf-global-long">Азбука</span><span class="pf-global-short">Азбука</span></a></li><li><a class="pf-global-link" href="expert-b2b-content.html" title="Экспертные тексты"><span aria-hidden="true" class="pf-global-num">09</span><span class="pf-global-long">Экспертные тексты</span><span class="pf-global-short">Экспертные тексты</span></a></li><li><a aria-current="page" class="pf-global-link" href="ai-skill-b2b.html" title="AI-скилл"><span aria-hidden="true" class="pf-global-num">10</span><span class="pf-global-long">AI-скилл</span><span class="pf-global-short">AI-скилл</span></a></li><li><a class="pf-global-link" href="b2b-content-funnel.html" title="Контентная B2B-воронка"><span aria-hidden="true" class="pf-global-num">11</span><span class="pf-global-long">Контентная B2B-воронка</span><span class="pf-global-short">B2B-воронка</span></a></li></ul></nav>
+<div class="breadcrumbs">
+<div class="trail"><a href="index.html#portfolio-catalog">Портфолио</a><span>/</span><a href="content.html">Контент и AI-продакшн</a><span>/</span><b>AI-скилл</b></div>
+</div>
+<main>
+<div class="hero">
+<div><h1>Многоуровневый AI-скилл для экспертного B2B-контента</h1>
+<p>Разработала редакционную систему, которая объединяет исследование отрасли и личности эксперта, извлечение профессиональной экспертизы, моделирование авторского голоса, фактчекинг, подготовку текста и многоуровневый контроль качества.</p>
+</div>
+<nav aria-label="Разделы страницы" class="page-toc">
+<a href="#architecture">Архитектура</a>
+<a href="#tech-layer">Как работает</a>
+<a href="#content">Expert Content</a>
+<a href="#selling">Продающие тексты</a>
+<a href="#interview">Expert Interview</a>
+<a href="#outputs">Досье</a>
+<a href="#quality">Контроль и анти-ИИ</a>
+</nav>
+<div class="modules">
+<div class="hero-module"><a href="#content"><strong>Expert Content</strong><span>Полный цикл создания экспертных, аналитических и продающих материалов.</span></a></div>
+<div class="hero-module"><a href="#interview"><strong>Expert Interview</strong><span>Отдельный рабочий модуль подготовки и проведения адаптивных глубинных интервью.</span></a></div>
+</div>
+<div aria-label="Что это дает бизнесу и редакции" class="impact">
+<article class="impact-card"><strong>Время редакции</strong><p>Первичная расшифровка, сбор тезисов и поиск противоречий занимают минуты вместо нескольких часов ручной работы.</p></article>
+<article class="impact-card"><strong>Масштаб из 1 интервью</strong><p>Одно глубинное интервью раскладывается на статью, колонку, кейс, рассылку и посты без потери смысла.</p></article>
+<article class="impact-card"><strong>Ноль выдуманных фактов</strong><p>Каждый тезис в досье получает статус проверки, гипотезы отделены от подтвержденных цифр и цитат.</p></article>
+<article class="impact-card"><strong>Живой голос эксперта</strong><p>Текст опирается на реальную лексику и логику спикера, а не на усредненный нейросетевой стиль.</p></article>
+</div>
+</div>
+<section id="architecture">
+<div class="section-header"><h2>Архитектура редакционного процесса</h2><p>Скилл последовательно накапливает и проверяет фактуру. При обнаружении пробелов возвращается к исследованию или дополнительному интервью.</p></div>
+<div aria-label="Последовательность этапов" class="flow">
+<div class="flow-node"><strong>Исследование</strong><span>Отрасль, аудитория, эксперт</span></div>
+<div class="flow-node"><strong>Интервью</strong><span>Извлечение уникальных знаний</span></div>
+<div class="flow-node"><strong>Досье</strong><span>Тезисы, цитаты, кейсы, источники</span></div>
+<div class="flow-node"><strong>Концепция</strong><span>Идея, конфликт, композиция</span></div>
+<div class="flow-node"><strong>Текст</strong><span>Авторский голос, аргументация</span></div>
+<div class="flow-node"><strong>Контроль</strong><span>Фактчекинг, редактура, согласование</span></div>
+</div>
+<p class="note">Если прямое интервью недоступно, система использует публичные источники, явно разграничивая документированные взгляды эксперта и редакционные гипотезы.</p>
+</section>
+<section id="tech-layer">
+<div class="section-header">
+<h2>Как скилл устроен и запускается на практике</h2>
+<p>Это не один длинный промпт, а модульная редакционная система. Она собирается из связанных файлов-инструкций и запускается в рабочей среде (Claude, ChatGPT, Claude Code или Codex) с обязательными паузами на проверку фактуры.</p>
+</div>
+<div class="two-col">
+<article class="step">
+<h3>Среда и модульная сборка</h3>
+<p>Скилл оформлен как набор связанных инструкций: файлы правил, шаблоны досье, чек-листы фактчекинга и анти-ИИ фильтра. Вместо попытки сгенерировать статью одним запросом система вызывает нужный модуль под конкретный этап: исследование, интервью, сборку досье, черновик или редакционный аудит.</p>
+<div class="result">Стек: Claude, ChatGPT, Claude Code, Codex.</div>
+</article>
+<article class="step">
+<h3>Входные данные и контекст</h3>
+<p>На старте человек загружает только фактуру: короткий бриф, ссылки на сайт или публикации, имя эксперта и сырую стенограмму или аудио разговора. Сюда же подтягивается накопленный профиль авторского голоса, чтобы текст сразу строился на живой лексике спикера.</p>
+<div class="result">Вход: бриф, источники, стенограмма, профиль голоса.</div>
+</article>
+<article class="step">
+<h3>Контрольные точки (работа с паузами)</h3>
+<p>Скилл не переходит к написанию текста сам по себе. Он останавливается после сборки досье, подсвечивает пробелы и противоречия, предлагает вопросы для доинтервью и 2–3 угла подачи. Только после подтверждения от редактора система запускает генерацию черновика.</p>
+<div class="result">Управление: редактор подтверждает каждый переход.</div>
+</article>
+<article class="step">
+<h3>Анти-ИИ аудит и выдача</h3>
+<p>Перед передачей текста человеку черновик автоматически прогоняется через реестр фактчекинга и жесткий анти-ИИ фильтр (чистка синтаксиса, ритма, штампов и ложной глубины). На выходе редактор получает не просто текст, а готовый пакет артефактов для статьи, кейса, рассылки и постов.</p>
+<div class="result">Выход: проверенный черновик + досье для дистрибуции.</div>
+</article>
+</div>
+</section>
+<section class="module" id="content">
+<div class="module-head">
+<div><h2>Expert Content</h2><p>Многоэтапный редакционный скилл для сложных экспертных статей, аналитических материалов, авторских колонок, клиентских кейсов и продающих B2B-текстов.</p></div>
+<div class="summary">От задачи читателя и подтвержденной экспертизы — к оригинальному тексту с выраженной авторской позицией.</div>
+</div>
+<div class="two-col">
+<article class="step"><h3>Редакционная постановка задачи</h3><p>Определение целевой аудитории, формата публикации, бизнес-задачи, потребностей читателя и ожидаемого целевого действия.</p><ul><li>Уровень осведомленности аудитории и профессиональный контекст.</li><li>Информационные потребности, возражения и поисковый интент.</li><li>Редакционный формат, канал публикации, глубина проработки.</li></ul><div class="result">Результат: редакционный бриф.</div></article>
+<article class="step"><h3>Глубокое исследование отрасли</h3><p>Изучение предметной области до написания текста.</p><ul><li>Рынок, технологии, конкуренты, экономика и бизнес-модели.</li><li>Научные публикации, отраслевые отчеты, исследования и статистика.</li><li>Русскоязычные и англоязычные первоисточники, международный опыт.</li><li>Исторический и нормативный контекст, профессиональные дискуссии.</li></ul><div class="result">Результат: исследовательское досье и карта источников.</div></article>
+<article class="step"><h3>Исследование эксперта</h3><p>Анализ человека как носителя конкретной, индивидуальной экспертизы.</p><ul><li>Профессиональная биография, опыт, проекты и достижения.</li><li>Интервью, выступления, авторские публикации, публичные позиции.</li><li>Подходы к принятию решений, профессиональные убеждения и аргументация.</li><li>Различение подтвержденных сведений и редакционных гипотез.</li></ul><div class="result">Результат: профиль эксперта и гипотезы для интервью.</div></article>
+<article class="step"><h3>Извлечение уникальной фактуры</h3><p>Интеграция с модулем Expert Interview. Обработка интервью, документов, конспектов и публичных материалов.</p><ul><li>Неочевидные знания, профессиональные наблюдения, кейсы, механизмы.</li><li>Аргументы, контраргументы, ошибки, противоречия и ограничения.</li><li>Цифры, показатели, конкретные решения и условия их применимости.</li></ul><div class="result">Результат: редакционное досье с доказательной основой.</div></article>
+<article class="step"><h3>Моделирование авторского голоса</h3><p>Анализ индивидуальной манеры мышления и речи на основе реальных материалов эксперта.</p><ul><li>Лексика, профессиональная терминология, синтаксис и речевой ритм.</li><li>Метафоры, аналогии, юмор, степень категоричности, способы объяснения сложного.</li><li>Характер аргументации, авторская позиция, различие устной и письменной речи.</li></ul><div class="result">Результат: профиль авторского голоса с реальными примерами.</div></article>
+<article class="step"><h3>Фактчекинг и работа с доказательствами</h3><p>Проверка ключевых утверждений по доступным первоисточникам.</p><ul><li>Цифры, даты, цитаты, авторство, определения метрик и контекст.</li><li>Причинно-следственные связи, сопоставимость данных и альтернативные объяснения.</li><li>Разграничение фактов, свидетельств, мнений, гипотез и модельных примеров.</li><li>Фиксация непроверенного и запрос недостающей информации.</li></ul><div class="result">Результат: реестр утверждений и статусов проверки.</div></article>
+<article class="step"><h3>Редакционная концепция</h3><p>Поиск содержательного ракурса, который нельзя получить обычным пересказом открытых источников.</p><ul><li>Центральная мысль, интеллектуальный конфликт, авторская позиция.</li><li>Композиция, логика аргументации и подбор доказательств.</li><li>Несколько действительно различных ракурсов под разные форматы и аудитории.</li><li>Связь материала с коммерческой задачей без рекламных штампов.</li></ul><div class="result">Результат: концепция и структура будущего текста.</div></article>
+<article class="step"><h3>Написание и редакционный контроль</h3><p>Создание материала на основе проверенной фактуры и согласованной концепции.</p><ul><li>Сохранение индивидуального авторского голоса и смысла экспертных высказываний.</li><li>Проверка композиции, аргументации, практической ценности и качества языка.</li><li>Автоматический анти-ИИ аудит: жесткий поиск и зачистка синтаксических, лексических и структурных маркеров нейросети.</li><li>Финальная ручная редактура и согласование материала с экспертом.</li></ul><div class="result">Результат: экспертный материал, готовый к редакторской приемке.</div></article>
+</div>
+<section aria-labelledby="selling-title" class="selling-module" id="selling">
+<div class="section-header">
+<h3 class="subhead" id="selling-title" style="margin-top:0">Продающие B2B-тексты</h3>
+<p>Скилл связывает экспертизу о продукте с задачей покупателя: помогает сформулировать предложение, выстроить аргументацию, ответить на возражения и подвести читателя к следующему действию.</p>
+</div>
+<div class="two-col">
+<article class="step"><h4>Кто принимает решение</h4><p>Разбор аудитории с учетом того, кто пользуется продуктом, выбирает решение и согласует покупку.</p><ul><li>Задачи клиента и ситуация, в которой возникает потребность.</li><li>Критерии выбора, ожидания, ограничения и причины откладывать решение.</li><li>Аргументы для разных участников покупки.</li></ul><div class="result">Результат: понимание того, кому адресован текст и в чем его нужно убедить.</div></article>
+<article class="step"><h4>От свойств продукта к пользе</h4><p>Перевод технических характеристик и экспертного описания в понятные клиенту преимущества.</p><ul><li>Как продукт решает конкретную рабочую задачу.</li><li>Что меняется для клиента: сроки, затраты, удобство, управляемость или риски.</li><li>Какие факты и примеры подтверждают заявленную пользу.</li></ul><div class="result">Результат: аргументация, связывающая возможности продукта с потребностями покупателя.</div></article>
+<article class="step"><h4>Предложение и альтернативы</h4><p>Формулировка предложения и причин выбрать его в конкретной ситуации.</p><ul><li>Сопоставление с конкурентами, внутренними решениями клиента и привычным способом работы.</li><li>Выделение значимых отличий и условий, при которых они важны.</li><li>Понятное объяснение состава предложения и условий сотрудничества.</li></ul><div class="result">Результат: предложение с конкретными преимуществами для выбранной аудитории.</div></article>
+<article class="step"><h4>Возражения и доказательства</h4><p>Выявление сомнений, которые мешают перейти от интереса к обсуждению покупки.</p><ul><li>Цена, сложность внедрения, сроки, надежность и прошлый неудачный опыт.</li><li>Ответы через факты, клиентские кейсы, устройство продукта и условия работы.</li><li>Подбор доказательств к каждому существенному обещанию.</li></ul><div class="result">Результат: карта возражений и подтвержденных ответов для будущего текста.</div></article>
+<article class="step"><h4>Композиция продающего текста</h4><p>Выстраивание материала вокруг вопросов, которые возникают у клиента при выборе решения.</p><ul><li>Задача клиента, предложение, принцип работы, доказательства и ответы на сомнения.</li><li>Последовательность и глубина блоков с учетом осведомленности аудитории.</li><li>Заголовки, примеры и переходы, которые помогают разобраться и принять решение.</li></ul><div class="result">Результат: структура текста с последовательной коммерческой аргументацией.</div></article>
+<article class="step"><h4>Формат и целевое действие</h4><p>Адаптация аргументации к площадке и этапу знакомства клиента с продуктом.</p><ul><li>Лендинги, продуктовые страницы, коммерческие статьи, кейсы, письма и презентации.</li><li>Выбор следующего шага: заявка, консультация, демонстрация или запрос предложения.</li><li>Понятный призыв с объяснением того, что произойдет после обращения.</li></ul><div class="result">Результат: продающий материал с ясной целью и логичным следующим действием.</div></article>
+</div>
+</section>
+</section>
+<section class="module interview" id="interview">
+<div class="module-head">
+<div><h2>Expert Interview</h2><p>Самостоятельный AI-скилл для работы с отраслевыми экспертами, предпринимателями, первыми лицами компаний и B2B-клиентами.</p></div>
+</div>
+<h3 class="subhead" style="margin-top:0">Режимы работы</h3>
+<div class="modes">
+<article class="mode"><h3>Подготовка к интервью</h3><p>Исследование эксперта и темы, сценарий разговора для журналиста, приоритетные смысловые ветви.</p></article>
+<article class="mode"><h3>Адаптивное интервью в диалоге</h3><p>Эксперт отвечает в чате или журналист передает его ответы. Вопросы формируются последовательно.</p></article>
+<article class="mode"><h3>Письменное интервью</h3><p>Компактный пакет адресных вопросов, анализ ответов, формирование точечных уточнений.</p></article>
+<article class="mode"><h3>Обработка записей и стенограмм</h3><p>Разбор транскрипций, интервью, письменных ответов, конспектов и дополнительных документов.</p></article>
+<article class="mode"><h3>Дополнительное интервью</h3><p>Повторное обращение к эксперту только по существенным пробелам, противоречиям и неподтвержденным тезисам.</p></article>
+<article class="mode"><h3>Работа без прямого доступа</h3><p>Исследование опубликованных выступлений и текстов. Редакционная реконструкция без придуманных интервью и цитат.</p></article>
+</div>
+<h3 class="subhead">Что входит в интервью-модуль</h3>
+<div class="two-col">
+<article class="step"><h3>Предварительное исследование</h3><p>Сбор и анализ источников, профиль эксперта, его документированные позиции, контекст отрасли и карта информационных пробелов. Выявление вопросов, ответы на которые может дать только сам собеседник.</p></article>
+<article class="step"><h3>Индивидуальный сценарий</h3><p>Центральная тема, смысловые ветви, ключевые вопросы и возможные уточнения. Приоритизация по времени и ожидаемой ценности ответа, а не механический опрос по анкете.</p></article>
+<article class="step"><h3>Глубинное извлечение экспертизы</h3><p>Восстановление реальных эпизодов, решений, альтернатив и результатов. Извлечение неявных знаний: профессиональных критериев, сигналов, приемов и алгоритмов принятия решений.</p></article>
+<article class="step"><h3>Динамическое управление диалогом</h3><p>Анализ каждого нового ответа и накопленного контекста. Определение следующего вопроса по ценности новой фактуры, развитие неожиданных тем, возврат к незакрытым вопросам.</p></article>
+<article class="step"><h3>Работа с оригинальной речью</h3><p>Дословная транскрипция при доступном распознавании речи, разделение спикеров и таймкоды. Сохранение исходника отдельно от литературно отредактированного текста; маркировка неразборчивых фрагментов.</p></article>
+<article class="step"><h3>Аналитическая постобработка</h3><p>Выделение тезисов, аргументов, кейсов, метрик и цитат. Построение карты знаний, профиля авторской речи и реестра утверждений. Подготовка дополнительных вопросов и редакционного досье.</p></article>
+</div>
+<h3 class="subhead">Логика адаптивного интервью</h3>
+<p class="intro">Вместо движения по готовому списку вопросов скилл формирует следующий вопрос с учетом конкретного ответа, цели материала и накопленной экспертизы.</p>
+<div class="loop">
+<div class="loop-unit"><h3>Ответ эксперта</h3><p>Конкретный эпизод, оценка, убеждение, число или новое профессиональное наблюдение.</p></div>
+<div class="loop-unit middle"><h3>Анализ контекста</h3><ul><li>Что узнали нового?</li><li>Что осталось недоказанным?</li><li>Что противоречит предыдущим ответам?</li><li>Какая ветвь даст наиболее ценную фактуру?</li></ul></div>
+<div class="loop-unit"><h3>Следующий вопрос</h3><p>Запрос примера, уточнение цифр, раскрытие механизма, проверка исключений или развитие новой темы.</p></div>
+</div>
+<div class="return">↺ Обновление карты знаний и открытых вопросов после каждого ответа</div>
+<h3 class="subhead">Направления глубинных вопросов</h3>
+<div class="questions">
+<article class="question"><strong>Личный профессиональный опыт</strong><p>Восстановление конкретного эпизода, а не общих рассуждений об отрасли.</p></article>
+<article class="question"><strong>Механизм решения</strong><p>Как и почему оно сработало, какие условия повлияли на результат.</p></article>
+<article class="question"><strong>Альтернативы и критерии выбора</strong><p>Что рассматривалось, какие варианты были отвергнуты и почему.</p></article>
+<article class="question"><strong>Экономика и результаты</strong><p>Затраты, ресурсы, сроки, метрики, значение показателей и база сравнения.</p></article>
+<article class="question"><strong>Ошибки, ограничения и компромиссы</strong><p>Где решение не работает, какие риски были недооценены.</p></article>
+<article class="question"><strong>Авторская позиция</strong><p>С чем эксперт не согласен, что изменило его точку зрения, на чем она основана.</p></article>
+<article class="question"><strong>Неявные профессиональные знания</strong><p>Критерии, эвристики, профессиональные приемы и практические рекомендации для читателя.</p></article>
+<article class="question"><strong>Противоречия и контрпримеры</strong><p>Уточнение различающихся условий, хронологии, границ применимости выводов.</p></article>
+</div>
+<h3 class="subhead">Пример работы модуля</h3>
+<div class="example">
+<div class="conversation">
+<h3>Диалог с B2B-экспертом</h3>
+<div class="message"><b>Вопрос</b>Что стало главным ограничением, когда вы начали масштабировать внедрение продукта?</div>
+<div class="message answer"><b>Ответ эксперта</b>Технически подключить нового клиента было проще, чем согласовать порядок работы с его подразделениями.</div>
+<div class="message"><b>Уточнение</b>Вспомните один такой эпизод: какое именно согласование задержало внедрение и как вы изменили процесс?</div>
+<div class="message answer"><b>Ответ эксперта</b>У нас тормозила служба безопасности клиента, ждали 3 недели. Потом мы собрали шаблон документации заранее и сократили цикл до 4 дней.</div>
+</div>
+<div class="observations">
+<h3>Что извлекает скилл + результат</h3>
+<ul>
+<li><b>Тезис:</b> организационные ограничения влияют на экономику масштабирования сильнее технических. <i>Статус: подтверждено эпизодом.</i></li>
+<li><b>Фактура:</b> причина задержки — служба безопасности; цикл сокращен с 3 недель до 4 дней через шаблон документации. <i>Статус: нужна проверка метрики.</i></li>
+</ul>
+<div class="compare-box">
+<div class="compare-item bad"><b>Обычный ИИ</b>Масштабирование требует гибкости и тесного взаимодействия с подразделениями клиента.</div>
+<div class="compare-item good"><b>Expert Content</b>Техническая интеграция занимала пару дней, а цикл тормозило согласование со службой безопасности — до трех недель. Проблему снял готовый пакет документации, который мы начали отправлять до старта пилота: срок сократился до четырех дней.</div>
+</div>
+</div>
+</div>
+<p class="note">Демонстрационный сценарий, не реальная цитата или запись интервью.</p>
+</section>
+<section id="outputs">
+<div class="section-header"><h2>Редакционное досье на выходе</h2><p>Структурированный набор материалов, который можно передавать автору, редактору, фактчекеру или другому AI-агенту.</p></div>
+<div class="dossier">
+<article class="output"><strong>Паспорт материала</strong><p>Эксперт, аудитория, задача, исторический контекст, формат и ограничения.</p></article>
+<article class="output"><strong>Исходная транскрипция</strong><p>Разделение спикеров, оригинальные реплики, таймкоды и пометки неразборчивого.</p></article>
+<article class="output"><strong>Карта экспертных знаний</strong><p>Тезисы, аргументы, доказательства, оговорки, источники и статус проверки.</p></article>
+<article class="output"><strong>Банк дословных цитат</strong><p>Цитаты с контекстом и привязкой к первоисточникам; литературная правка хранится отдельно.</p></article>
+<article class="output"><strong>Кейсы и количественная фактура</strong><p>Исходное положение, решения, альтернативы, затраты, результаты и база сравнения.</p></article>
+<article class="output"><strong>Профиль авторского голоса</strong><p>Лексика, стиль аргументации, аналогии, интонация, особенности мышления с примерами.</p></article>
+<article class="output"><strong>Реестр фактчекинга</strong><p>Проверенные факты, источники, спорные утверждения, пробелы и необходимые доказательства.</p></article>
+<article class="output"><strong>Редакционные концепции</strong><p>Различные ракурсы, центральные идеи, аргументация, аудитория и связь с задачей бизнеса.</p></article>
+<article class="output"><strong>Вопросы для доинтервью</strong><p>Короткий приоритетный список уточнений и необходимых документов.</p></article>
+</div>
+<div class="subhead">Контентные форматы</div>
+<p class="intro">Одно качественное интервью может служить источником для нескольких самостоятельных материалов при наличии достаточной фактуры.</p>
+<div class="formats"><span class="format">Экспертная статья</span><span class="format">Авторская колонка</span><span class="format">Аналитический материал</span><span class="format">Клиентский кейс</span><span class="format">Продающий B2B-текст</span><span class="format">Практическое руководство</span><span class="format">Рассылка</span><span class="format">Публикации в соцсетях</span><span class="format">Выступление</span></div>
+</section>
+<section id="quality">
+<div class="section-header"><h2>Контроль качества и распределение ответственности</h2><p>Редакционная система масштабирует работу с экспертизой, не подменяя ее генерацией.</p></div>
+<div class="quality">
+<article class="panel"><h3>ИИ</h3><ul><li>Поиск и систематизация доступных первоисточников.</li><li>Исследование эксперта и подготовка интервью.</li><li>Анализ ответов, выявление противоречий и формирование уточнений.</li><li>Структурирование фактуры, цитат и редакционных концепций.</li><li>Подготовка черновика, фактчекинг и многоуровневая самопроверка.</li><li>Жесткий анти-ИИ фильтр: поиск и вычистка маркеров генерации до передачи текста человеку.</li></ul></article>
+<article class="panel accent"><h3>Человек</h3><ul><li>Постановка редакционной и бизнес-задачи.</li><li>Работа с носителями экспертизы и оценка ценности полученных знаний.</li><li>Ответственность за авторскую позицию, спорные выводы и проверку фактов.</li><li>Согласование содержания и корректное использование цитат.</li><li>Ручная редактура, качество финального результата и решение о публикации.</li></ul></article>
+</div>
+<div class="subhead">Критерии приемки материала</div>
+<div class="two-col">
+<div class="panel"><h3>Смысл и достоверность</h3><ul><li>Оригинальность центральной идеи и глубина отраслевой экспертизы.</li><li>Проверяемость ключевых фактов, цифр и цитат.</li><li>Доказательность аргументации, учет условий и ограничений.</li><li>Практическая ценность для читателя и соответствие бизнес-задаче.</li></ul></div>
+<div class="panel"><h3>Редакционное качество</h3><ul><li>Индивидуальность авторского голоса без карикатурной имитации.</li><li>Сильная композиция, логичная аргументация и качественный язык.</li><li>Отсутствие шаблонных нейросетевых конструкций и искусственной экспертности.</li><li>Отсутствие придуманных цитат, кейсов, цифр и приписанных эксперту убеждений.</li></ul></div>
+</div>
+<div class="subhead">Глубина ручной переработки AI-черновика</div>
+<p class="intro">Наглядный пример того, что именно редактор делает руками после генерации: убирает искусственную гладкость, возвращает конкретику и проверяет каждый тезис на честность.</p>
+<div class="edit-showcase">
+<div class="edit-card draft">
+<h4>AI-черновик (до правок)</h4>
+<p>«В современных условиях масштабирование B2B-решения представляет собой комплексную задачу, требующую тесного взаимодействия между всеми подразделениями. Наша команда успешно преодолела барьеры согласования и смогла существенно ускорить процесс подключения новых клиентов благодаря проактивному подходу к подготовке документации.»</p>
+</div>
+<div class="edit-card final">
+<h4>Финальный абзац (после ручной переработки)</h4>
+<p>«Технически подключить клиента занимало пару дней, а цикл тормозило согласование со службой безопасности — до трех недель. Проблему снял готовый пакет документации, который мы начали отправлять до старта пилота. В итоге срок сократился до четырех дней.»</p>
+</div>
+</div>
+<div class="edit-notes">
+<strong>Что вырезано и переработано вручную:</strong>
+<ul>
+<li><b>Вода и канцелярит:</b> удалены штампы «в современных условиях», «представляет собой комплексную задачу», «проактивный подход».</li>
+<li><b>Смысловая точность:</b> вместо размытого «барьеры согласования» указана конкретная точка торможения — служба безопасности.</li>
+<li><b>Доказательность:</b> абстрактное «существенно ускорить» заменено на реальные сроки из интервью (3 недели → 4 дня), которые затем уходят на проверку в реестр фактчекинга.</li>
+<li><b>Интонация и ритм:</b> убрана рекламная самопохвала («успешно преодолела»), возвращена живая спокойная речь эксперта.</li>
+</ul>
+</div>
+<h3 class="subhead">Анти-ИИ фильтр: жесткая зачистка маркеров генерации</h3>
+<p class="intro">Перед передачей черновика редактору скилл прогоняет текст по чек-листу признаков, по которым читатель и редакторы считывают нейросеть, и принудительно их вычищает.</p>
+<div class="two-col">
+<article class="panel">
+<h4>Синтаксис и ритм:</h4>
+<ul>
+<li>Одинаковая длина предложений и «ровный», убаюкивающий ритм абзацев.</li>
+<li>Однотипные связки и зачины («Более того», «Кроме того», «В итоге», «Важно отметить»).</li>
+<li>Злоупотребление списками с жирными заголовками и двоеточиями там, где нужна живая проза.</li>
+<li>Искусственные финалы-резюме, повторяющие уже сказанное в тексте.</li>
+</ul>
+</article>
+<article class="panel">
+<h4>Лексика и фальшивая глубина:</h4>
+<ul>
+<li>Канцелярит и маркеры-штампы («в современных условиях», «ключевой фактор», «комплексный подход», «синергия»).</li>
+<li>Пустые усилители без фактуры («значительно», «уникальный», «максимально эффективно»).</li>
+<li>Ложные противопоставления по шаблону «Это не просто X, а Y».</li>
+<li>Стерильная нейтральность и попытка угодить всем вместо четкой авторской позиции.</li>
+</ul>
+</article>
+</div>
+<div class="principle">Я не автоматизирую замену редактора. Я автоматизирую рутину вокруг экспертизы — сбор фактуры, первичную структуру и поиск противоречий, — чтобы человек тратил время на смыслы, позицию и финальное качество текста.</div>
+<div class="cta-box">
+<div>
+<h3>Адаптирую систему под вашу редакцию или продукт</h3>
+<p>Помогу выстроить процесс сбора экспертизы, настроить промпты и критерии приемки под ваши форматы и команду.</p>
+</div>
+<a class="cta-btn" href="index.html">Вернуться к резюме и контактам</a>
+</div>
+</section>
+</main>
+<footer><div class="footer-inner"><span>Татьяна Прудинник</span><span>Контент-маркетинг · AI-внедрение · Редакционная архитектура</span></div></footer>
+<script data-portfolio-global-menu="height">(()=>{const m=document.querySelector(".pf-global-menu");const u=()=>document.documentElement.style.setProperty("--pf-bar-height",Math.ceil(m.getBoundingClientRect().height)+"px");u();if(window.ResizeObserver)new ResizeObserver(u).observe(m);else addEventListener("resize",u)})();</script></body>
+</html>
